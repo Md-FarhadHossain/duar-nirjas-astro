@@ -2,6 +2,7 @@ import { getCookie, normalizePhone, type UserDataInput } from '@/lib/fbcapi';
 import { setFbcCookie } from '@/lib/fbParams';
 import { trackCustomEvent, trackPageView, trackViewContent } from '@/lib/fbEvents';
 import {
+  BOOK_INFO,
   BOOK_PRICE,
   CURRENCY,
   POST_ID,
@@ -153,9 +154,9 @@ export async function initPageTracking(isLandingPage: boolean) {
     content_name: PRODUCT_NAME,
     content_type: 'product',
     content_ids: [PRODUCT_ID],
-    post_id: POST_ID.toString(),
+    post_id: String(POST_ID),
     post_type: POST_TYPE,
-    tags: ['f-commerce', 'book'],
+    tags: [...BOOK_INFO.tags],
   };
 
   window.setTimeout(() => {

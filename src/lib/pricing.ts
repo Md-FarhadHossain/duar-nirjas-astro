@@ -1,21 +1,32 @@
-// Single source of truth for landing page book pricing & delivery charges.
-// Keep in sync with `dashboard/lib/pricing.js`.
+// Re-exports from the single source of truth `offerConfig.ts`
+// so no pricing constant is ever duplicated across client/server files.
+import {
+  BOOK_INFO,
+  OFFER_CONFIG,
+  calculateOfferPricing,
+  type CalculatedOfferPricing,
+} from './offerConfig';
 
-export const BOOK_PRICE = 550;
-export const REGULAR_BOOK_PRICE = 790;
-export const DISCOUNT_BADGE_TEXT = "৩০% ছাড়!";
-export const DELIVERY_CHARGE = 49;
-export const TOTAL_SINGLE_BOOK = BOOK_PRICE + DELIVERY_CHARGE; // 599
+export {
+  BOOK_INFO,
+  OFFER_CONFIG,
+  calculateOfferPricing,
+  type CalculatedOfferPricing,
+};
 
-export const CURRENCY = "BDT";
-export const DEFAULT_SHIPPING_METHOD_BN = "সারাদেশে হোম ডেলিভারি";
-export const DEFAULT_SHIPPING_METHOD_EN = "Nationwide Delivery";
+const baseline = calculateOfferPricing();
 
-export const PRODUCT_ID = "973";
-export const PRODUCT_NAME = "Profit First for F-Commerce";
-export const PRODUCT_CATEGORY = "Books";
-export const POST_ID = 913;
-export const POST_TYPE = "product";
+export const BOOK_PRICE = baseline.bookSubtotal; // 350
+export const DELIVERY_CHARGE = baseline.shippingCost; // 49
+export const TOTAL_SINGLE_BOOK = baseline.totalValue; // 399
+
+export const CURRENCY = OFFER_CONFIG.currency;
+export const DEFAULT_SHIPPING_METHOD_BN = baseline.deliveryLabel;
+export const PRODUCT_ID = BOOK_INFO.productId;
+export const PRODUCT_NAME = BOOK_INFO.fullTitle;
+export const PRODUCT_CATEGORY = BOOK_INFO.category;
+export const POST_ID = BOOK_INFO.postId;
+export const POST_TYPE = BOOK_INFO.postType;
 
 export interface OrderItemInput {
   item_id?: string;
@@ -27,67 +38,27 @@ export interface OrderItemInput {
   [key: string]: unknown;
 }
 
-export interface NormalizedOrderItem {
-  item_id: string;
-  item_name: string;
-  item_category: string;
-  price: number;
-  quantity: number;
-  [key: string]: unknown;
-}
-
 /**
- * Calculates authoritative order pricing on the server/client from item quantities.
- * Never trusts arbitrary unit prices or delivery charges submitted by untrusted clients.
+ * Backward-compatible wrapper used by API endpoints.
  */
-export function calculateOrderPricing({
-  items,
-  quantity,
-}: { items?: OrderItemInput[]; quantity?: number | string } = {}) {
-  let totalQuantity = 0;
-  let normalizedItems: NormalizedOrderItem[] = [];
-
-  if (Array.isArray(items) && items.length > 0) {
-    normalizedItems = items.map((item) => {
-      const parsedQty = parseInt(String(item?.quantity ?? ''), 10);
-      const itemQty = Number.isFinite(parsedQty) && parsedQty > 0 ? parsedQty : 1;
-      totalQuantity += itemQty;
-      return {
-        ...item,
-        item_id: String(item?.item_id || item?.postId || PRODUCT_ID),
-        item_name: item?.item_name || PRODUCT_NAME,
-        item_category: item?.item_category || PRODUCT_CATEGORY,
-        price: BOOK_PRICE,
-        quantity: itemQty,
-      };
-    });
+export function calculateOrderPricing(input: {
+  packageId?: string;
+  deliveryArea?: string;
+  includeAddon?: boolean;
+  items?: OrderItemInput[];
+  quantity?: number | string;
+} = {}) {
+  let qty = input.quantity;
+  if (!qty && Array.isArray(input.items) && input.items.length > 0) {
+    qty = input.items.reduce((sum, i) => {
+      const q = parseInt(String(i?.quantity ?? '1'), 10);
+      return sum + (Number.isFinite(q) && q > 0 ? q : 1);
+    }, 0);
   }
-
-  if (totalQuantity <= 0) {
-    const parsedQty = parseInt(String(quantity ?? ''), 10);
-    totalQuantity = Number.isFinite(parsedQty) && parsedQty > 0 ? parsedQty : 1;
-    normalizedItems = [
-      {
-        item_id: PRODUCT_ID,
-        item_name: PRODUCT_NAME,
-        price: BOOK_PRICE,
-        item_category: PRODUCT_CATEGORY,
-        quantity: totalQuantity,
-      },
-    ];
-  }
-
-  const bookSubtotal = totalQuantity * BOOK_PRICE;
-  const shippingCost = DELIVERY_CHARGE;
-  const totalValue = bookSubtotal + shippingCost;
-
-  return {
-    unitPrice: BOOK_PRICE,
-    quantity: totalQuantity,
-    bookSubtotal,
-    shippingCost,
-    totalValue,
-    items: normalizedItems,
-    currency: CURRENCY,
-  };
+  return calculateOfferPricing({
+    packageId: input.packageId,
+    deliveryArea: input.deliveryArea,
+    includeAddon: input.includeAddon,
+    quantity: qty,
+  });
 }

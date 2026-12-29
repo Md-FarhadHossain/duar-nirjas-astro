@@ -1,4 +1,5 @@
 import { getEnv } from './env';
+import { BOOK_INFO } from './offerConfig';
 
 const BASE_URL = 'https://msg.mram.com.bd/smsapi';
 
@@ -18,7 +19,7 @@ export async function sendConfirmationSMS(
   orderId: string
 ): Promise<string | null> {
   const apiKey = getEnv('SMS_API_KEY');
-  const senderId = getEnv('SMS_SENDER_ID') || '8809612443871';
+  const senderId = getEnv('SMS_SENDER_ID') || '8809601017175';
 
   if (!apiKey) {
     console.warn(`[SMS] Skipping confirmation SMS for ${orderId}: SMS_API_KEY not set.`);
@@ -31,8 +32,7 @@ export async function sendConfirmationSMS(
     return null;
   }
 
-  const rawMessage = `ধন্যবাদ!
-"প্রফিট ফাস্ট ফর-এফ কমার্স" বইটির অর্ডার কনফার্ম করা হয়েছে✅`;
+  const rawMessage = `ধন্যবাদ! ${BOOK_INFO.storefrontBn} থেকে "${BOOK_INFO.title}" বইটির আপনার অর্ডার (${orderId}) গৃহীত হয়েছে। প্রয়োজনে: ${BOOK_INFO.helplineDisplay}`;
 
   const url = new URL(BASE_URL);
   url.searchParams.append('api_key', apiKey);

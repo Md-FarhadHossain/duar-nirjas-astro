@@ -6,9 +6,8 @@ import { parseAddress } from '@/lib/addressParser';
 import { sendConfirmationSMS } from '@/lib/smsProvider';
 import { detectGenderWithTimeout } from '@/lib/genderDetector';
 import { getEnv } from '@/lib/env';
+import { BOOK_INFO } from '@/lib/offerConfig';
 import {
-  BOOK_PRICE,
-  DEFAULT_SHIPPING_METHOD_BN,
   POST_ID,
   POST_TYPE,
   PRODUCT_CATEGORY,
@@ -48,6 +47,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
       name?: string;
       number?: string;
       address?: string;
+      packageId?: string;
+      deliveryArea?: string;
+      includeAddon?: boolean;
       shipping?: string;
       items?: OrderItemInput[];
       quantity?: number | string;
@@ -73,7 +75,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     if (!data.name?.trim() || !data.number?.trim() || !data.address?.trim()) {
       return Response.json(
-        { success: false, message: 'Name, phone number, and address are required.' },
+        { success: false, message: 'অনুগ্রহ করে নাম, মোবাইল নম্বর এবং সম্পূর্ণ ঠিকানা দিন।' },
         { status: 400 }
       );
     }
@@ -83,15 +85,27 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const cleanNumber = data.number.trim();
     const cleanAddress = data.address.trim();
 
-    // 1. Authoritative Server-Side Pricing
+    // Validate Bangladesh mobile number on the server too
+    const digitsOnly = cleanNumber.replace(/\D/g, '');
+    if (!/(?:^880|^0)1[3-9]\d{8}$/.test(digitsOnly)) {
+      return Response.json(
+        { success: false, message: 'সঠিক বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 01XXXXXXXXX)।' },
+        { status: 400 }
+      );
+    }
+
+    // 1. Authoritative Server-Side Pricing from OFFER_CONFIG
     const pricing = calculateOrderPricing({
+      packageId: data.packageId,
+      deliveryArea: data.deliveryArea,
+      includeAddon: data.includeAddon,
       items: data.items,
       quantity: data.quantity,
     });
     const shippingLabel =
       typeof data.shipping === 'string' && data.shipping.trim()
         ? data.shipping.trim()
-        : DEFAULT_SHIPPING_METHOD_BN;
+        : pricing.deliveryLabel;
 
     // 2. Duplicate Active Order Prevention
     const existingActiveOrder = await db
@@ -110,7 +124,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         {
           success: false,
           reason: 'active_order_exists',
-          message: 'An active order already exists for this phone number.',
+          message: 'এই নম্বরে একটি অর্ডার ইতিমধ্যে প্রসেসিং-এ রয়েছে।',
         },
         { status: 409 }
       );
@@ -171,11 +185,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const canSendServerPurchase = Boolean(pixelId && accessToken && createdOrder?.orderId);
 
     // 4. Non-blocking background tasks via Cloudflare ctx.waitUntil():
-    //    (a) True Server-Side Purchase CAPI (guaranteed even if user closes tab before /thank-you)
+    //    (a) Server-Side Meta CAPI Purchase (event_id: `purchase_${orderId}`)
     //    (b) Order Confirmation SMS
     //    (c) Abandoned Cart (partial_orders) cleanup
     const backgroundWork = async () => {
-      // (a) Server-Side Meta CAPI Purchase (matches Browser Pixel eventID: `purchase_${orderId}`)
       if (canSendServerPurchase) {
         try {
           const cf = (request as Request & { cf?: CfProperties }).cf;
@@ -240,7 +253,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
                   contents: pricing.items.map((item) => ({
                     id: item.item_id || PRODUCT_ID,
                     quantity: item.quantity || 1,
-                    item_price: BOOK_PRICE,
+                    item_price: item.price,
                   })),
                   average_order: pricing.totalValue,
                   category_name: PRODUCT_CATEGORY,
@@ -255,7 +268,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
                   transactions_count: 1,
                   post_id: String(POST_ID),
                   post_type: POST_TYPE,
-                  tags: ['f-commerce', 'book', 'purchase'],
+                  tags: [...BOOK_INFO.tags, 'purchase'],
                 },
               },
             ],
@@ -280,7 +293,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
         }
       }
 
-      // (b) Confirmation SMS
       try {
         if (createdOrder?.orderId) {
           await sendConfirmationSMS(cleanNumber, cleanName, createdOrder.orderId);
@@ -289,7 +301,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
         console.error('[API /orders] SMS Failed:', smsError);
       }
 
-      // (c) Abandoned Cart cleanup
       try {
         const deviceId = data.deviceId || data.clientInfo?.deviceId;
         if (deviceId && cleanNumber) {
@@ -322,8 +333,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
       district: parsedLocation.district,
       thana: parsedLocation.thana,
       zip: parsedLocation.postal_code,
+      packageId: pricing.packageId,
+      packageLabel: pricing.packageLabel,
+      deliveryArea: pricing.deliveryArea,
+      deliveryLabel: pricing.deliveryLabel,
       bookPrice: pricing.unitPrice,
       bookSubtotal: pricing.bookSubtotal,
+      addonAmount: pricing.addonAmount,
       shippingCost: pricing.shippingCost,
       totalValue: pricing.totalValue,
       quantity: pricing.quantity,

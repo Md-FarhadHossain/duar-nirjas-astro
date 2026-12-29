@@ -5,6 +5,7 @@ import {
   sendServerEvent,
   type UserDataInput,
 } from './fbcapi';
+import { BOOK_INFO } from './offerConfig';
 
 export const trackPageView = (userData: UserDataInput = {}) => {
   const eventId = generateEventId();
@@ -60,9 +61,9 @@ export const trackAddToCart = (
         ? localStorage.getItem('landing_page') || window.location.href
         : '',
     page_title: typeof document !== 'undefined' ? document.title : '',
-    post_id: extraParams.post_id || '913',
-    post_type: extraParams.post_type || 'product',
-    tags: extraParams.tags || ['f-commerce', 'book'],
+    post_id: extraParams.post_id || BOOK_INFO.postId,
+    post_type: extraParams.post_type || BOOK_INFO.postType,
+    tags: extraParams.tags || [...BOOK_INFO.tags],
     traffic_source:
       typeof document !== 'undefined' ? document.referrer || 'direct' : 'direct',
     user_role: 'guest',
@@ -103,10 +104,10 @@ export const trackInitiateCheckout = (
         ? localStorage.getItem('landing_page') || window.location.href
         : '',
     page_title: typeof document !== 'undefined' ? document.title : '',
-    post_id: extraParams.post_id || '913',
-    post_type: extraParams.post_type || 'product',
+    post_id: extraParams.post_id || BOOK_INFO.postId,
+    post_type: extraParams.post_type || BOOK_INFO.postType,
     subtotal: extraParams.subtotal || value,
-    tags: extraParams.tags || ['f-commerce', 'book'],
+    tags: extraParams.tags || [...BOOK_INFO.tags],
     traffic_source:
       typeof document !== 'undefined' ? document.referrer || 'direct' : 'direct',
     user_role: 'guest',
@@ -153,12 +154,12 @@ export const trackPurchase = (
         : '',
     new_customer: extraParams.new_customer !== undefined ? extraParams.new_customer : true,
     page_title: typeof document !== 'undefined' ? document.title : '',
-    post_id: extraParams.post_id || '913',
-    post_type: extraParams.post_type || 'product',
+    post_id: extraParams.post_id || BOOK_INFO.postId,
+    post_type: extraParams.post_type || BOOK_INFO.postType,
     predicted_ltv: extraParams.predicted_ltv,
     shipping: extraParams.shipping_cost,
     shipping_cost: extraParams.shipping_cost,
-    tags: extraParams.tags || ['f-commerce', 'book', 'purchase'],
+    tags: extraParams.tags || [...BOOK_INFO.tags, 'purchase'],
     tax: extraParams.tax,
     total: extraParams.total || value,
     traffic_source:

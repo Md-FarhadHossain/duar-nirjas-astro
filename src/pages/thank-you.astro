@@ -1,11 +1,117 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import ThankYouView from '@/components/ThankYouView';
+import { BOOK_INFO } from '@/lib/offerConfig';
 ---
 
 <Layout
-  title="অর্ডার সফল হয়েছে! | Profit First for F-Commerce"
+  title={`অর্ডার সফল হয়েছে! | ${BOOK_INFO.storefrontBn} (${BOOK_INFO.storefrontEn})`}
   isLandingPage={false}
 >
-  <ThankYouView client:load />
+  <main class="min-h-screen bg-[#F6F8F6] flex items-center justify-center py-10 px-4">
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-lg max-w-lg w-full p-6 sm:p-8 space-y-6">
+      <div class="text-center space-y-3">
+        <div
+          class="w-14 h-14 mx-auto rounded-full bg-emerald-100 flex items-center justify-center text-[#16A34A]"
+          aria-hidden="true"
+        >
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+
+        <p class="text-sm font-bold text-[#14533C] m-0">
+          {BOOK_INFO.storefrontBn} ({BOOK_INFO.storefrontEn})
+        </p>
+
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-gray-900 m-0">
+          অর্ডার সফল হয়েছে! 🎉
+        </h1>
+
+        <p class="text-base text-gray-600 m-0">
+          খুব শীঘ্রই আপনাকে কল করে অর্ডারটি কনফার্ম করা হবে।
+        </p>
+      </div>
+
+      <!-- Confirmed Order Summary -->
+      <div
+        id="ty-summary-card"
+        hidden
+        class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4 space-y-2 text-base"
+      >
+        <div class="flex justify-between items-center pb-2 border-b border-emerald-200/80">
+          <span class="text-gray-600">অর্ডার নম্বর:</span>
+          <span id="ty-order-id" class="font-bold text-gray-900">—</span>
+        </div>
+
+        <div class="flex justify-between items-start gap-3">
+          <span class="text-gray-600">প্যাকেজ:</span>
+          <span id="ty-package-label" class="font-semibold text-gray-900 text-right">—</span>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <span class="text-gray-600">বই মূল্য:</span>
+          <span id="ty-subtotal" class="font-medium text-gray-900">—</span>
+        </div>
+
+        <div id="ty-addon-row" hidden class="flex justify-between items-center">
+          <span class="text-gray-600">ঘরোয়া দু’আ স্টিকার (১০টি):</span>
+          <span id="ty-addon" class="font-medium text-gray-900">—</span>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <span id="ty-delivery-label" class="text-gray-600">ডেলিভারি চার্জ:</span>
+          <span id="ty-shipping" class="font-medium text-gray-900">—</span>
+        </div>
+
+        <div class="border-t border-emerald-200 pt-2.5 mt-1 flex justify-between items-center">
+          <span class="font-bold text-gray-900">মোট পরিশোধযোগ্য:</span>
+          <span id="ty-total" class="text-2xl font-extrabold text-[#16A34A]">—</span>
+        </div>
+      </div>
+
+      <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 text-center space-y-2 text-sm text-gray-700">
+        <div class="flex items-center justify-center gap-5 flex-wrap font-medium">
+          <span>✅ ক্যাশ অন ডেলিভারি</span>
+          <span>✅ ২-৩ কর্মদিবসে ডেলিভারি</span>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <a
+          href={`tel:${BOOK_INFO.helplineTel}`}
+          class="flex items-center justify-center w-full py-3 px-4 rounded-xl bg-[#14533C] hover:bg-[#0D3D2B] text-white font-bold no-underline transition-colors"
+        >
+          📞 কিতাফা হেল্পলাইন: {BOOK_INFO.helplineDisplay}
+        </a>
+        <a
+          href={BOOK_INFO.communityUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold no-underline transition-colors"
+        >
+          কিতাফা Facebook কমিউনিটিতে যুক্ত হন
+        </a>
+        <a
+          href="/"
+          class="flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold no-underline transition-colors"
+        >
+          হোম পেজে ফিরে যান
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    import { initThankYouPage } from '@/scripts/thankYouController';
+    initThankYouPage();
+  </script>
 </Layout>

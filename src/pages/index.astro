@@ -1,138 +1,735 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import OrderSection from '@/components/OrderSection';
+import BookImageSlot from '@/components/BookImageSlot.astro';
 import {
-  BOOK_PRICE,
-  DELIVERY_CHARGE,
-  DISCOUNT_BADGE_TEXT,
-  REGULAR_BOOK_PRICE,
-  TOTAL_SINGLE_BOOK,
-} from '@/lib/pricing';
+  BOOK_CHAPTERS,
+  BOOK_IMAGES,
+  BOOK_INFO,
+  BOOK_SPECS,
+  FAQ_ITEMS,
+  OFFER_CONFIG,
+  calculateOfferPricing,
+  formatBdt,
+  getActivePackages,
+} from '@/lib/offerConfig';
+
+const activePackages = getActivePackages();
+const defaultPricing = calculateOfferPricing();
+// Show 3-copy (BEST DEAL) first in the hero bundle grid just like the "After" funnel
+const heroPackages = [...activePackages].reverse();
 ---
 
 <Layout isLandingPage={true}>
+  <!-- ======================================================================= -->
+  <!-- TOP URGENCY BAR + LIVE COUNTDOWN TIMER (After Funnel Style)             -->
+  <!-- ======================================================================= -->
+  <div class="bg-[#14533C] text-white py-2 px-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs sm:text-sm font-bold tracking-wide">
+      <div class="flex items-center gap-2">
+        <span>আজকের অফার: ৩১% পর্যন্ত ছাড় + ৩টি ফ্রি গিফট!</span>
+      </div>
+      <div class="flex items-center gap-1.5" aria-label="অফার শেষ হতে বাকি সময়">
+        <div class="bg-white text-[#14533C] rounded px-1.5 py-0.5 text-center leading-none min-w-[30px]">
+          <div id="cd-hours" class="text-sm font-extrabold">০৮</div>
+          <div class="text-[9px] font-semibold">ঘণ্টা</div>
+        </div>
+        <span class="font-bold">:</span>
+        <div class="bg-white text-[#14533C] rounded px-1.5 py-0.5 text-center leading-none min-w-[30px]">
+          <div id="cd-mins" class="text-sm font-extrabold">৩৩</div>
+          <div class="text-[9px] font-semibold">মিনিট</div>
+        </div>
+        <span class="font-bold">:</span>
+        <div class="bg-white text-[#14533C] rounded px-1.5 py-0.5 text-center leading-none min-w-[30px]">
+          <div id="cd-secs" class="text-sm font-extrabold">৩২</div>
+          <div class="text-[9px] font-semibold">সেকেন্ড</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warm Amber Sub-Banner -->
+  <div class="bg-[#FEF3C7] text-[#92400E] text-center py-1.5 px-3 text-xs sm:text-sm font-bold border-b border-amber-200">
+    সীমিত সময়ের বিশেষ অফার &bull; {BOOK_INFO.publisher} | পরিবেশনায়: {BOOK_INFO.storefrontBn} ({BOOK_INFO.storefrontEn})
+  </div>
+
   <main class="overflow-x-hidden">
     <!-- ===================================================================== -->
-    <!-- DEMO LANDING PAGE SECTIONS (Zero-JS static Astro HTML/CSS)            -->
-    <!-- Replace or expand these sections freely once tracking & orders pass.  -->
+    <!-- ABOVE-THE-FOLD "AFTER" CONVERSION FUNNEL HERO                         -->
     <!-- ===================================================================== -->
+    <section class="bg-white pt-6 pb-10 sm:pt-10 sm:pb-14 border-b border-gray-200">
+      <div class="max-w-5xl mx-auto px-4">
+        <!-- Centered Offer Hook -->
+        <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+          <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-gray-900 leading-tight mb-2">
+            ৩১% পর্যন্ত ছাড় <span class="text-[#16A34A]">+ ফ্রি ডেলিভারি ও গিফট!</span>
+          </h1>
+          <p class="text-base sm:text-lg text-gray-600 font-medium m-0">
+            <strong class="text-gray-900">{BOOK_INFO.title}</strong> ({BOOK_INFO.subtitle}) — সকাল থেকে ঘুম পর্যন্ত ১৩০+ দু’আ ও যিকির এক মলাটে
+          </p>
+        </div>
 
-    <!-- Top Offer Banner -->
-    <div class="bg-slate-900 text-white text-center py-2.5 px-4 text-sm sm:text-base font-medium">
-      <span class="inline-block bg-orange-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mr-2">
-        {DISCOUNT_BADGE_TEXT}
-      </span>
-      আজকের বিশেষ অফার: <strong class="text-amber-300">৳{BOOK_PRICE}</strong> + ডেলিভারি ৳{DELIVERY_CHARGE} — ক্যাশ অন ডেলিভারি!
-    </div>
+        <!-- 2-Col Desktop / Stacked Mobile Conversion Card -->
+        <div class="grid md:grid-cols-12 gap-7 md:gap-9 items-start">
+          <!-- LEFT: Hero Book Showcase + 4 Key Stats + Star Trust Bar -->
+          <div class="md:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-[#EEF4F0] p-4 sm:p-5 border border-[#D8E6DD]">
+              <BookImageSlot
+                src={BOOK_IMAGES.heroCover.src}
+                alt={BOOK_IMAGES.heroCover.alt}
+                aspect={BOOK_IMAGES.heroCover.aspect}
+                placeholderLabel={BOOK_IMAGES.heroCover.placeholderLabel}
+                eager={true}
+              />
+            </div>
 
-    <!-- Hero Section -->
-    <section class="bg-gradient-to-b from-amber-50 via-white to-white py-12 md:py-20">
-      <div class="container mx-auto px-4 max-w-5xl">
-        <div class="grid md:grid-cols-2 gap-10 items-center">
-          <div class="space-y-6 text-center md:text-left">
-            <span class="inline-flex items-center gap-2 rounded-full bg-green-100 text-green-800 px-4 py-1.5 text-sm font-semibold">
-              ✨ ডেমো অ্যাস্ট্রো ল্যান্ডিং পেজ (রিয়েল CAPI + Turso অর্ডার)
-            </span>
-
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-tight">
-              প্রফিট ফার্স্ট ফর এফ-কমার্স
-            </h1>
-
-            <p class="text-lg sm:text-xl text-slate-600 leading-relaxed">
-              ফেসবুক বিজনেস করে সেল হচ্ছে কিন্তু মাস শেষে হাতে প্রফিট থাকছে না? ক্যাশ-ফ্লো, অ্যাড কস্ট এবং নিট প্রফিট নিয়ন্ত্রণের প্র্যাকটিক্যাল বাংলাদেশি গাইডবুক।
-            </p>
-
-            <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
-              <div class="flex items-baseline gap-2">
-                <span class="text-3xl sm:text-4xl font-bold text-green-600">৳{BOOK_PRICE}</span>
-                <span class="text-xl text-slate-400 line-through">৳{REGULAR_BOOK_PRICE}</span>
+            <!-- 4-Column Key Stats Strip (Exact After-funnel visual block) -->
+            <div class="grid grid-cols-4 gap-2 text-center bg-gray-50 border border-gray-200 rounded-xl py-3 px-2">
+              <div>
+                <div class="text-lg sm:text-xl font-extrabold text-[#14533C] leading-tight">১৩০+</div>
+                <div class="text-[11px] sm:text-xs font-medium text-gray-600">দু’আ ও যিকির</div>
               </div>
-              <span class="text-sm text-slate-600 bg-slate-100 px-3 py-1 rounded-lg">
-                সারাদেশে ডেলিভারি মাত্র ৳{DELIVERY_CHARGE} (মোট ৳{TOTAL_SINGLE_BOOK})
-              </span>
+              <div class="border-l border-gray-200">
+                <div class="text-lg sm:text-xl font-extrabold text-[#14533C] leading-tight">২০৮</div>
+                <div class="text-[11px] sm:text-xs font-medium text-gray-600">পৃষ্ঠা</div>
+              </div>
+              <div class="border-l border-gray-200">
+                <div class="text-lg sm:text-xl font-extrabold text-[#14533C] leading-tight">৬টি</div>
+                <div class="text-[11px] sm:text-xs font-medium text-gray-600">অধ্যায়</div>
+              </div>
+              <div class="border-l border-gray-200">
+                <div class="text-lg sm:text-xl font-extrabold text-[#14533C] leading-tight">২৪ ঘণ্টা</div>
+                <div class="text-[11px] sm:text-xs font-medium text-gray-600">আমল গাইড</div>
+              </div>
             </div>
 
-            <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-              <a
-                href="#order"
-                class="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xl px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all"
-              >
-                এখনই অর্ডার করুন — ৳{TOTAL_SINGLE_BOOK}
-              </a>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2 text-sm text-slate-600 pt-1">
-              <span>✅ অগ্রিম ১ টাকাও লাগবে না</span>
-              <span>✅ বই হাতে পেয়ে টাকা পরিশোধ</span>
-              <span>✅ ২-৩ দিনে হোম ডেলিভারি</span>
+            <!-- Star Rating & Trust Bar -->
+            <div class="flex items-center justify-center gap-2 text-sm text-gray-700">
+              <span class="text-amber-500 text-base tracking-tight" aria-label="৫ স্টার">★★★★★</span>
+              <span class="font-bold text-gray-900">পাঠকদের পছন্দের সংকলন</span>
+              <span class="text-gray-400">|</span>
+              <span class="text-gray-600">{BOOK_INFO.publisher}</span>
             </div>
           </div>
 
-          <div class="flex justify-center">
-            <div class="relative max-w-sm w-full">
-              <div class="absolute -inset-3 bg-gradient-to-tr from-orange-200/60 to-amber-100/60 rounded-3xl blur-xl -z-10"></div>
-              <img
-                src="/bookCover.png"
-                alt="Profit First for F-Commerce Book Cover"
-                width="480"
-                height="620"
-                fetchpriority="high"
-                decoding="async"
-                class="w-full h-auto rounded-2xl shadow-2xl border border-slate-200"
-              />
+          <!-- RIGHT: Live Availability Pill + Bundle Picker + Free Gifts + Green CTA -->
+          <div class="md:col-span-7 space-y-5">
+            <!-- Green Pulsing Dot Guarantee Strip -->
+            <div class="flex items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 py-2 px-3 text-xs sm:text-sm font-semibold text-[#14533C]">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>আজই অর্ডার করলে নিশ্চিত <strong>ফ্রি বুকমার্ক</strong> ও দ্রুত হোম ডেলিভারি!</span>
+            </div>
+
+            <!-- Interactive Multi-Copy Bundle Selector (Synced Live with #order Form!) -->
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-sm font-bold text-gray-800">আপনার প্যাকেজ বেছে নিন:</span>
+                <span class="text-xs font-semibold text-[#16A34A]">বেশি কপিতে বেশি সাশ্রয়</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {heroPackages.map((pkg) => (
+                  <button
+                    type="button"
+                    class="bundle-card"
+                    data-select-package={pkg.id}
+                    data-selected={pkg.id === OFFER_CONFIG.defaultPackageId ? 'true' : 'false'}
+                    aria-pressed={pkg.id === OFFER_CONFIG.defaultPackageId ? 'true' : 'false'}
+                  >
+                    {pkg.badge && (
+                      <span
+                        class={`absolute -top-2.5 left-3 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full text-white shadow-xs ${
+                          pkg.badgeType === 'best' ? 'bg-red-600' : 'bg-[#14533C]'
+                        }`}
+                      >
+                        {pkg.badge}
+                      </span>
+                    )}
+                    <div class="flex items-center gap-2 pt-1">
+                      <span class="bundle-radio-dot" aria-hidden="true"></span>
+                      <span class="font-bold text-base text-gray-900">{pkg.shortTitle}</span>
+                    </div>
+                    <div class="mt-2">
+                      <div class="flex items-baseline gap-1.5">
+                        <span class="text-xl font-extrabold text-[#14533C]">{formatBdt(pkg.price)}</span>
+                        <span class="text-xs text-gray-400 line-through">{formatBdt(pkg.regularPrice)}</span>
+                      </div>
+                      <div class="text-xs font-medium text-gray-600">
+                        মাত্র {formatBdt(pkg.perCopyPrice)} / কপি
+                      </div>
+                      <div class="text-[11px] font-semibold text-emerald-700 mt-1 leading-snug">
+                        {pkg.subtitle}
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- EXCLUSIVE FREE GIFTS STRIP (Exact After-funnel 4-box gift row!) -->
+            <div class="rounded-xl border border-amber-200/80 bg-[#FFFDF7] p-3.5">
+              <p class="text-center text-xs sm:text-sm font-extrabold text-red-600 mb-3 m-0">
+                বিশেষ অফার! অর্ডারের সাথে যে সুবিধা ও ফ্রি গিফট থাকছে
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                <div class="bg-white rounded-lg border border-gray-200 p-2.5">
+                  <div class="text-[10px] font-extrabold text-emerald-700 mb-1">
+                    ফ্রি <span class="text-gray-400 line-through font-normal">৳৩০</span>
+                  </div>
+                  <div class="text-2xl mb-1" aria-hidden="true">🔖</div>
+                  <div class="text-xs font-bold text-gray-800 leading-tight">প্রিমিয়াম বুকমার্ক</div>
+                  <div class="text-[10px] text-gray-500 mt-0.5">প্রতি বইয়ে</div>
+                </div>
+
+                <div class="bg-white rounded-lg border border-gray-200 p-2.5">
+                  <div class="text-[10px] font-extrabold text-emerald-700 mb-1">
+                    ফ্রি <span class="text-gray-400 line-through font-normal">৳৪৯</span>
+                  </div>
+                  <div class="text-2xl mb-1" aria-hidden="true">🚚</div>
+                  <div class="text-xs font-bold text-gray-800 leading-tight">ফ্রি ডেলিভারি</div>
+                  <div class="text-[10px] text-gray-500 mt-0.5">২ ও ৩ কপিতে</div>
+                </div>
+
+                <div class="bg-white rounded-lg border border-gray-200 p-2.5">
+                  <div class="text-[10px] font-extrabold text-emerald-700 mb-1">
+                    ফ্রি <span class="text-gray-400 line-through font-normal">৳৯৯</span>
+                  </div>
+                  <div class="text-2xl mb-1" aria-hidden="true">✨</div>
+                  <div class="text-xs font-bold text-gray-800 leading-tight">১০টি দু’আ স্টিকার</div>
+                  <div class="text-[10px] text-gray-500 mt-0.5">৩ কপিতে ফ্রি</div>
+                </div>
+
+                <div class="bg-white rounded-lg border border-gray-200 p-2.5">
+                  <div class="text-[10px] font-extrabold text-emerald-700 mb-1">
+                    অগ্রিম ৳০
+                  </div>
+                  <div class="text-2xl mb-1" aria-hidden="true">📦</div>
+                  <div class="text-xs font-bold text-gray-800 leading-tight">ক্যাশ অন ডেলিভারি</div>
+                  <div class="text-[10px] text-gray-500 mt-0.5">হাতে পেয়ে টাকা</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BIG VIBRANT GREEN PRIMARY CTA (Exact After-funnel CTA button!) -->
+            <a
+              id="hero-cta"
+              href="#order"
+              class="flex items-center justify-center gap-2 w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-lg sm:text-xl py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all no-underline"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+              </svg>
+              <span>এখনই দু’আর নির্যাস অর্ডার করুন (<span id="hero-cta-price">{formatBdt(defaultPricing.totalValue)}</span>) &rarr;</span>
+            </a>
+
+            <!-- Clean Checkmark Benefits Row underneath CTA -->
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-3.5 space-y-1.5 text-sm text-gray-700">
+              <div class="flex items-center gap-2">
+                <span class="text-[#16A34A] font-bold">✓</span>
+                <span>অগ্রিম কোনো টাকা দিতে হবে না — বই হাতে পেয়ে পেমেন্ট করুন</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[#16A34A] font-bold">✓</span>
+                <span>আরবি, বাংলা উচ্চারণ, সহজ বাংলা অর্থ ও হাদিসের রেফারেন্সসহ</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[#16A34A] font-bold">✓</span>
+                <span>সারাদেশে দ্রুত ও নিরাপদ হোম ডেলিভারি</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Quick Highlights (gives realistic scroll depth for testing scroll_50 & scroll_90 events) -->
-    <section class="py-12 md:py-16 bg-slate-50 border-y border-slate-200">
-      <div class="container mx-auto px-4 max-w-5xl">
-        <h2 class="text-2xl sm:text-3xl font-bold text-center text-slate-900 mb-10">
-          এই বইটি থেকে আপনি যা শিখবেন
-        </h2>
+    <!-- ===================================================================== -->
+    <!-- WHY THIS BOOK: 3 RELATABLE PAIN POINTS + 2×2 VALUE GRID               -->
+    <!-- ===================================================================== -->
+    <section class="bg-[#F6F8F6] py-10 sm:py-14 border-b border-gray-200">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-block bg-emerald-100 text-[#14533C] text-xs font-bold px-3 py-1 rounded-full mb-2">
+            কেন প্রতিটি ঘরে এই বইটি থাকা প্রয়োজন
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-gray-900">
+            প্রতিদিনের দু’আ ও যিকির এখন হবে আরও সহজ ও নিয়মিত
+          </h2>
+        </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
-            <div class="text-2xl">📊</div>
-            <h3 class="text-xl font-bold text-slate-900">প্রফিট ফার্স্ট ফর্মুলা</h3>
-            <p class="text-slate-600">
-              প্রতিটি অর্ডার থেকেই আগে নিজের প্রফিট আলাদা করে রাখার বাস্তবসম্মত ব্যাংক অ্যাকাউন্ট সিস্টেম।
-            </p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl border border-gray-200 p-5 flex items-start gap-3.5">
+            <span class="w-9 h-9 rounded-lg bg-emerald-100 text-[#14533C] font-extrabold flex items-center justify-center shrink-0">১</span>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 mb-1">সহজ আরবি উচ্চারণ সহায়িকা</h3>
+              <p class="text-sm sm:text-base text-gray-600 m-0">আরবি হরফের সঠিক উচ্চারণ নির্দেশিকা থাকায় দ্বিধাহীনভাবে ও শুদ্ধভাবে প্রতিটি দু’আ পড়তে পারবেন।</p>
+            </div>
           </div>
 
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
-            <div class="text-2xl">🎯</div>
-            <h3 class="text-xl font-bold text-slate-900">অ্যাড বাজেট ও ROAS কন্ট্রোল</h3>
-            <p class="text-slate-600">
-              ফেসবুক অ্যাডে অযথা টাকা নষ্ট না করে লাভজনক স্কেলিং ও কস্ট-পার-পারচেজ হিসাব করার কৌশল।
-            </p>
+          <div class="bg-white rounded-xl border border-gray-200 p-5 flex items-start gap-3.5">
+            <span class="w-9 h-9 rounded-lg bg-emerald-100 text-[#14533C] font-extrabold flex items-center justify-center shrink-0">২</span>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 mb-1">আরবি + বাংলা উচ্চারণ + অর্থ + রেফারেন্স</h3>
+              <p class="text-sm sm:text-base text-gray-600 m-0">শুধু মুখস্থ নয়—অর্থ ও ফজিলত বুঝে মনোযোগের সাথে দু’আ ও যিকির করার পূর্ণাঙ্গ বিন্যাস।</p>
+            </div>
           </div>
 
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
-            <div class="text-2xl">🚚</div>
-            <h3 class="text-xl font-bold text-slate-900">রিটার্ন কমানো ও ক্যাশ-ফ্লো</h3>
-            <p class="text-slate-600">
-              COD বিজনেসে রিটার্ন রেট কমিয়ে ডেলিভারি সাকসেস বাড়ানো এবং কুরিয়ার সেটেলমেন্ট ম্যানেজমেন্ট।
-            </p>
+          <div class="bg-white rounded-xl border border-gray-200 p-5 flex items-start gap-3.5">
+            <span class="w-9 h-9 rounded-lg bg-emerald-100 text-[#14533C] font-extrabold flex items-center justify-center shrink-0">৩</span>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 mb-1">মোবাইল ছাড়াই মনোযোগী আমল</h3>
+              <p class="text-sm sm:text-base text-gray-600 m-0">নোটিফিকেশনের ঝামেলা ছাড়াই নামাজের পাটি বা বিছানার পাশে রেখে শান্ত মনে সকাল-সন্ধ্যা ও ঘুমের আমল।</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-gray-200 p-5 flex items-start gap-3.5">
+            <span class="w-9 h-9 rounded-lg bg-emerald-100 text-[#14533C] font-extrabold flex items-center justify-center shrink-0">৪</span>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 mb-1">বাবা-মা ও পরিবারের জন্য সেরা উপহার</h3>
+              <p class="text-sm sm:text-base text-gray-600 m-0">নিজের পাশাপাশি বাবা-মা বা প্রিয়জনকে দেওয়ার জন্য ২ ও ৩ কপির সাশ্রয়ী প্যাকেজে থাকছে ফ্রি ডেলিভারি ও গিফট।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LOOK INSIDE PREVIEWS (Ready for real PDF page images & photos)        -->
+    <!-- ===================================================================== -->
+    <section class="bg-white py-10 sm:py-14 border-b border-gray-200">
+      <div class="max-w-5xl mx-auto px-4">
+        <div class="text-center max-w-2xl mx-auto mb-7">
+          <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full mb-2">
+            ভেতরের পৃষ্ঠার ঝলক
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-gray-900 mb-1">
+            অর্ডার করার আগে বইয়ের ভেতরের ডিজাইন দেখে নিন
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 m-0">মোবাইলে ডানে-বামে স্লাইড করে নমুনা পৃষ্ঠাগুলো দেখুন</p>
+        </div>
+
+        <div class="preview-rail">
+          <BookImageSlot
+            src={BOOK_IMAGES.lookInsidePronunciation.src}
+            alt={BOOK_IMAGES.lookInsidePronunciation.alt}
+            aspect={BOOK_IMAGES.lookInsidePronunciation.aspect}
+            placeholderLabel={BOOK_IMAGES.lookInsidePronunciation.placeholderLabel}
+            caption={BOOK_IMAGES.lookInsidePronunciation.caption}
+          />
+          <BookImageSlot
+            src={BOOK_IMAGES.lookInsideDuaPage.src}
+            alt={BOOK_IMAGES.lookInsideDuaPage.alt}
+            aspect={BOOK_IMAGES.lookInsideDuaPage.aspect}
+            placeholderLabel={BOOK_IMAGES.lookInsideDuaPage.placeholderLabel}
+            caption={BOOK_IMAGES.lookInsideDuaPage.caption}
+          />
+          <BookImageSlot
+            src={BOOK_IMAGES.lookInsideAdhkar.src}
+            alt={BOOK_IMAGES.lookInsideAdhkar.alt}
+            aspect={BOOK_IMAGES.lookInsideAdhkar.aspect}
+            placeholderLabel={BOOK_IMAGES.lookInsideAdhkar.placeholderLabel}
+            caption={BOOK_IMAGES.lookInsideAdhkar.caption}
+          />
+        </div>
+
+        <div class="mt-7 max-w-3xl mx-auto">
+          <BookImageSlot
+            src={BOOK_IMAGES.packagePhoto.src}
+            alt={BOOK_IMAGES.packagePhoto.alt}
+            aspect={BOOK_IMAGES.packagePhoto.aspect}
+            placeholderLabel={BOOK_IMAGES.packagePhoto.placeholderLabel}
+            caption={BOOK_IMAGES.packagePhoto.caption}
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6-CHAPTER ACCORDION — INSIDE THE BOOK                                 -->
+    <!-- ===================================================================== -->
+    <section id="inside-the-book" class="bg-[#F6F8F6] py-10 sm:py-14 border-b border-gray-200">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="text-center mb-7">
+          <span class="inline-block bg-emerald-100 text-[#14533C] text-xs font-bold px-3 py-1 rounded-full mb-2">
+            সম্পূর্ণ সূচিপত্র
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-gray-900 mb-1">
+            ৬টি অধ্যায়ে সাজানো ২৪ ঘণ্টার পূর্ণাঙ্গ আমল
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 m-0">অধ্যায়ে ক্লিক করে বিস্তারিত দেখে নিন</p>
+        </div>
+
+        <div class="space-y-3">
+          {BOOK_CHAPTERS.map((chapter) => (
+            <details class="funnel-accordion" open={chapter.defaultOpen}>
+              <summary>
+                <span class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-[#14533C] text-white">
+                    অধ্যায় {chapter.number}
+                  </span>
+                  <span class="text-base sm:text-lg font-bold text-gray-900">{chapter.title}</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    {chapter.badge}
+                  </span>
+                </span>
+                <span class="acc-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="px-5 pb-4 pt-2 border-t border-gray-100 text-sm sm:text-base text-gray-700">
+                <ul class="m-0 pl-5 space-y-1.5 list-disc">
+                  {chapter.points.map((pt) => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <!-- Compact Book Specs Card -->
+        <div class="mt-8 bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <div class="bg-[#14533C] text-white px-5 py-3 font-bold text-base">
+            একনজরে বইয়ের পরিচিতি
+          </div>
+          <div class="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 text-sm sm:text-base">
+            {BOOK_SPECS.map((spec) => (
+              <div class="px-5 py-3 border-b border-gray-100 flex justify-between gap-3">
+                <span class="text-gray-500">{spec.label}:</span>
+                <span class="font-bold text-gray-900 text-right">{spec.value}</span>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div class="text-center mt-10">
+        <div class="text-center mt-7">
           <a
             href="#order"
-            class="inline-flex items-center justify-center bg-green-600 hover:bg-green-700 text-white font-bold text-xl px-8 py-4 rounded-xl shadow-md transition-all"
+            class="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-lg px-8 py-3.5 rounded-xl shadow-md transition-all no-underline"
           >
-            নিচের ফর্ম থেকে অর্ডার করুন 👇
+            নিচের ফর্ম থেকে অর্ডার করুন &darr;
           </a>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- REAL CARBON-COPY ORDER FORM (React Island hydrated on client:idle)    -->
+    <!-- FAQ SECTION                                                           -->
     <!-- ===================================================================== -->
-    <OrderSection client:idle />
+    <section class="bg-white py-10 sm:py-12 border-b border-gray-200">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-center text-gray-900 mb-6">
+          সাধারণ জিজ্ঞাসা (FAQ)
+        </h2>
+        <div class="space-y-2.5">
+          {FAQ_ITEMS.map((item) => (
+            <details class="funnel-accordion">
+              <summary>
+                <span class="text-base font-bold text-gray-900">{item.question}</span>
+                <span class="acc-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="px-5 pb-4 pt-2 border-t border-gray-100 text-sm sm:text-base text-gray-600">
+                {item.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- EXACT CARBON-COPY OLD ORDER FORM (#order) + MULTI-COPY SELECTOR       -->
+    <!-- Look & layout preserved 1:1 from your original order form!            -->
+    <!-- ===================================================================== -->
+    <section id="order" class="bg-gray-100 px-2 shadow-2xl border relative">
+      <!-- Duplicate Active Order Modal (Carbon Copy) -->
+      <div
+        id="duplicate-order-modal"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      >
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 text-center relative">
+          <button
+            type="button"
+            data-close-duplicate-modal
+            aria-label="বন্ধ করুন"
+            class="absolute right-4 top-4 text-gray-500 hover:text-red-500 bg-transparent border-0 cursor-pointer text-2xl leading-none"
+          >
+            &times;
+          </button>
+          <div class="flex justify-center mb-4">
+            <div class="h-16 w-16 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600 text-3xl">
+              💬
+            </div>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">
+            আপনার একটি অর্ডার ইতিমধ্যে প্রসেসিং এ আছে!
+          </h2>
+          <p class="text-gray-600 mb-6">
+            আপনি যদি ভুলে ভুল তথ্য দিয়ে থাকেন বা তথ্য পরিবর্তন করতে চান, দয়া করে নতুন অর্ডার না করে আমাদের সাথে সরাসরি যোগাযোগ করুন।
+          </p>
+          <div class="space-y-3">
+            <a
+              href={`https://wa.me/${BOOK_INFO.helplineWhatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 w-full py-3 bg-green-500 hover:bg-green-600 text-white rounded-lg font-semibold transition-all no-underline"
+            >
+              WhatsApp এ মেসেজ দিন
+            </a>
+            <a
+              href={BOOK_INFO.communityUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all no-underline"
+            >
+              Facebook গ্রুপে মেসেজ দিন
+            </a>
+          </div>
+          <button
+            type="button"
+            data-close-duplicate-modal
+            class="mt-4 text-sm text-gray-400 hover:text-gray-600 underline bg-transparent border-0 cursor-pointer"
+          >
+            বন্ধ করুন
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white px-2 py-8">
+        <h2 class="text-3xl sm:text-4xl text-center mb-8 font-bold text-gray-900">
+          বইটি অর্ডার করতে নিচের ফর্মটি পূরণ করুন
+        </h2>
+
+        <form id="kitafa-cod-form" class="grid gap-4 max-w-2xl mx-auto" novalidate>
+          <!-- Multiple Order Package Selector (Synced with Hero!) -->
+          <div class="w-full">
+            <div class="text-lg font-semibold mb-2.5 text-gray-900">কপি সংখ্যা নির্বাচন করুন:</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {activePackages.map((pkg) => (
+                <button
+                  type="button"
+                  class="bundle-card"
+                  data-select-package={pkg.id}
+                  data-selected={pkg.id === OFFER_CONFIG.defaultPackageId ? 'true' : 'false'}
+                  aria-pressed={pkg.id === OFFER_CONFIG.defaultPackageId ? 'true' : 'false'}
+                >
+                  {pkg.badge && (
+                    <span
+                      class={`absolute -top-2.5 left-2.5 text-[10px] font-extrabold px-2 py-0.5 rounded-full text-white ${
+                        pkg.badgeType === 'best' ? 'bg-red-600' : 'bg-green-600'
+                      }`}
+                    >
+                      {pkg.badge}
+                    </span>
+                  )}
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span class="flex items-center gap-2">
+                      <span class="bundle-radio-dot" aria-hidden="true"></span>
+                      <span class="font-bold text-base text-gray-900">{pkg.shortTitle}</span>
+                    </span>
+                    <span class="font-extrabold text-lg text-green-700">{formatBdt(pkg.price)}</span>
+                  </div>
+                  <div class="text-xs text-gray-600 mt-1">{pkg.subtitle}</div>
+                </button>
+              ))}
+            </div>
+
+            <!-- Optional ৳99 Sticker Add-on (auto-hidden on 3-copy since 3-copy gets it free) -->
+            <label
+              id="addon-container"
+              class="mt-3 flex items-center justify-between gap-3 p-3 border border-dashed border-amber-400 bg-amber-50/60 rounded-lg cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5">
+                <input
+                  type="checkbox"
+                  name="include_addon"
+                  class="h-4 w-4 accent-green-600 cursor-pointer"
+                />
+                <span class="text-sm sm:text-base font-medium text-gray-800">
+                  {OFFER_CONFIG.addon.label}
+                </span>
+              </span>
+              <span class="font-bold text-amber-800 shrink-0">+{formatBdt(OFFER_CONFIG.addon.price)}</span>
+            </label>
+          </div>
+
+          <!-- EXACT CARBON-COPY Name & Number Row -->
+          <div class="flex flex-col sm:flex-row gap-4">
+            <input
+              class="old-order-input"
+              placeholder="Name (আপনার নাম)"
+              name="name"
+              required
+              type="text"
+              autocomplete="name"
+            />
+            <input
+              class="old-order-input"
+              placeholder="Number (মোবাইল নম্বর)"
+              name="billing_phone"
+              required
+              type="tel"
+              inputmode="tel"
+              pattern="[0-9+]+"
+              title="Please enter a valid phone number (only numbers and + sign allowed)"
+              minlength="11"
+              maxlength="16"
+              autocomplete="tel"
+            />
+          </div>
+
+          <!-- EXACT CARBON-COPY Address Input -->
+          <input
+            class="old-order-input"
+            placeholder="Address (সম্পূর্ণ ঠিকানা)"
+            name="billing_address_1"
+            required
+            type="text"
+            autocomplete="street-address"
+            id="billing_address_1"
+          />
+
+          <!-- EXACT CARBON-COPY Delivery Charge Section -->
+          <div class="w-full">
+            <h3 class="text-2xl font-semibold mb-4 text-gray-900">Delivery (ডেলিভারি চার্জ)</h3>
+            <div class="flex items-center justify-between p-4 border rounded-lg text-xl bg-green-50 border-green-500 shadow-sm ring-1 ring-green-500">
+              <div class="flex items-center space-x-3">
+                <span class="h-6 w-6 rounded-full border-2 border-green-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="h-3 w-3 rounded-full bg-green-600"></span>
+                </span>
+                <span class="text-xl sm:text-2xl font-medium text-gray-900">সারাদেশে হোম ডেলিভারি:</span>
+              </div>
+              <span id="delivery-card-charge" class="font-bold text-gray-700">
+                {formatBdt(defaultPricing.shippingCost)}
+              </span>
+            </div>
+          </div>
+
+          <!-- EXACT CARBON-COPY Gray Order Summary Box -->
+          <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-lg">বই মূল্য:</span>
+              <span id="summary-book-price" class="text-lg font-medium">
+                {formatBdt(defaultPricing.bookSubtotal)}
+              </span>
+            </div>
+            <div id="summary-addon-row" hidden class="flex justify-between items-center mb-2">
+              <span class="text-lg">ঘরোয়া দু’আ স্টিকার (১০টি):</span>
+              <span id="summary-addon-price" class="text-lg font-medium">৳০</span>
+            </div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-lg">ডেলিভারি চার্জ:</span>
+              <span id="summary-delivery-price" class="text-lg font-medium">
+                {formatBdt(defaultPricing.shippingCost)}
+              </span>
+            </div>
+            <div class="border-t border-gray-200 pt-2 mt-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xl font-bold">মোট:</span>
+                <span id="summary-total-price" class="text-xl font-bold text-green-600">
+                  {formatBdt(defaultPricing.totalValue)}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Validation Error -->
+          <div
+            id="form-error-box"
+            hidden
+            role="alert"
+            class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+          ></div>
+
+          <!-- EXACT CARBON-COPY Full-Width Black Submit Button -->
+          <button
+            id="order-submit-btn"
+            class="w-full py-4 text-2xl font-bold bg-[#171717] hover:bg-[#2a2a2a] text-white rounded-md cursor-pointer border-0 transition-colors disabled:opacity-60"
+            type="submit"
+          >
+            <span id="order-submit-label">অর্ডার করুন {formatBdt(defaultPricing.totalValue)}</span>
+          </button>
+        </form>
+
+        <!-- EXACT CARBON-COPY Centered Trust Lines -->
+        <div class="text-center mt-6 text-gray-600 space-y-1">
+          <p class="m-0">✅ ক্যাশ অন ডেলিভারি সুবিধা</p>
+          <p class="m-0">✅ সারাদেশে হোম ডেলিভারি</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- EXACT CARBON-COPY BOTTOM SUPPORT & PUBLISHER FOOTER                   -->
+    <!-- ===================================================================== -->
+    <section class="bg-slate-50 py-10 md:py-14 border-t border-slate-200 mt-6">
+      <div class="max-w-3xl mx-auto px-4 text-center">
+        <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-2">
+          বইটি সম্পর্কে যেকোনো প্রয়োজনে যোগাযোগ করুন
+        </h3>
+        <p class="text-slate-500 mb-7">কিতাফা সাপোর্ট টিম আপনাকে সাহায্য করার জন্য প্রস্তুত</p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto">
+          <a
+            href={`tel:${BOOK_INFO.helplineTel}`}
+            class="flex items-center justify-center gap-2 w-full sm:w-auto bg-white border-2 border-[#ff6b00] text-[#ff6b00] hover:bg-[#ff6b00] hover:text-white py-3.5 px-6 rounded-xl text-lg font-bold shadow-sm hover:shadow-md transition-all duration-300 no-underline"
+          >
+            📞 {BOOK_INFO.helplineDisplay}
+          </a>
+
+          <a
+            href={`https://wa.me/${BOOK_INFO.helplineWhatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 w-full sm:w-auto bg-[#25D366] text-white hover:bg-[#1ebe57] py-3.5 px-6 rounded-xl text-lg font-bold shadow-md hover:shadow-lg transition-all duration-300 no-underline"
+          >
+            💬 WhatsApp
+          </a>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-200 text-xs sm:text-sm text-slate-500 space-y-1 pb-20 md:pb-0">
+          <p class="m-0 font-semibold text-slate-700">
+            {BOOK_INFO.publisher} ({BOOK_INFO.publisherAddress}) &bull; পরিবেশনায়: {BOOK_INFO.storefrontBn} ({BOOK_INFO.storefrontEn})
+          </p>
+          <p class="m-0">
+            পাঠক কমিউনিটি:{' '}
+            <a
+              href={BOOK_INFO.communityUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#14533C] font-semibold underline"
+            >
+              facebook.com/groups/kitafa
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- STICKY MOBILE CTA BAR -->
+  <div id="sticky-mobile-cta" class="sticky-mobile-bar" data-visible="false">
+    <div class="flex items-center justify-between gap-3 max-w-lg mx-auto">
+      <div class="leading-tight">
+        <div id="sticky-package-display" class="text-xs font-medium text-gray-500">
+          {defaultPricing.packageLabel}
+        </div>
+        <div id="sticky-price-display" class="text-lg font-extrabold text-gray-900">
+          {formatBdt(defaultPricing.totalValue)}
+        </div>
+      </div>
+      <a
+        href="#order"
+        class="inline-flex items-center justify-center bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-base px-5 py-2.5 rounded-lg shadow-sm no-underline shrink-0"
+      >
+        অর্ডার করুন &darr;
+      </a>
+    </div>
+  </div>
+
+  <script>
+    import { initKitafaOrderPage } from '@/scripts/orderFormController';
+    initKitafaOrderPage();
+  </script>
 </Layout>

@@ -21,6 +21,9 @@ export const POST: APIRoute = async ({ request }) => {
       name?: string;
       number?: string;
       address?: string;
+      packageId?: string;
+      deliveryArea?: string;
+      includeAddon?: boolean;
       shipping?: string;
       items?: OrderItemInput[];
       quantity?: number | string;
@@ -39,13 +42,16 @@ export const POST: APIRoute = async ({ request }) => {
     const db = getDb();
     const parsedLocation = parseAddress(data.address);
     const pricing = calculateOrderPricing({
+      packageId: data.packageId,
+      deliveryArea: data.deliveryArea,
+      includeAddon: data.includeAddon,
       items: data.items,
       quantity: data.quantity,
     });
     const shippingLabel =
       typeof data.shipping === 'string' && data.shipping.trim()
         ? data.shipping.trim()
-        : DEFAULT_SHIPPING_METHOD_BN;
+        : pricing.deliveryLabel || DEFAULT_SHIPPING_METHOD_BN;
 
     // Avoid redundant Groq calls if customer name has not changed
     let predictedGender = data.gender || '';

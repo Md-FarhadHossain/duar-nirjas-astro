@@ -1,75 +1,262 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-
-@font-face {
-  font-family: "Ekkushe Lalshalu";
-  src: url("/ekkushe-lalshalu.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: "Ekkushe Lalshalu", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-  --font-hind: "Hind Siliguri", sans-serif;
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-}
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --bg: #FFFFFF;
+  --bg-soft: #F6F8F6;
+  --forest: #14533C;
+  --forest-dark: #0D3D2B;
+  --amber-bg: #FEF3C7;
+  --amber-border: #F59E0B;
+  --amber-text: #92400E;
+  --green-cta: #16A34A;
+  --green-cta-hover: #15803D;
+  --deal-red: #DC2626;
+  --text: #111827;
+  --text-muted: #4B5563;
+  --border: #E5E7EB;
+  --font-body: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Noto Serif Bengali", "Hind Siliguri", Georgia, serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Conversion Funnel Bundle Cards (After-style selected gold/amber border) */
+.bundle-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.9rem 0.95rem;
+  border-radius: 12px;
+  border: 2px solid #E5E7EB;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  text-align: left;
+}
+
+.bundle-card:hover {
+  border-color: #9CA3AF;
+}
+
+.bundle-card[data-selected="true"] {
+  border-color: #F59E0B;
+  background-color: #FFFBEB;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.16);
+}
+
+.bundle-radio-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2px solid #9CA3AF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 150ms ease;
+}
+
+.bundle-card[data-selected="true"] .bundle-radio-dot {
+  border-color: #14533C;
+}
+
+.bundle-card[data-selected="true"] .bundle-radio-dot::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background-color: #14533C;
+}
+
+/* Pulsing availability dot from the After funnel */
+@keyframes soft-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
   }
-  body {
-    @apply bg-background text-foreground antialiased;
-    font-family: "Ekkushe Lalshalu", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  50% {
+    opacity: 0.55;
+    transform: scale(1.25);
   }
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #16A34A;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: soft-pulse 1.8s ease-in-out infinite;
+}
+
+/* Clean Accordion */
+details.funnel-accordion {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+details.funnel-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem;
+  font-weight: 600;
+  color: #111827;
+  user-select: none;
+}
+
+details.funnel-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+details.funnel-accordion summary .acc-plus {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #F3F4F6;
+  color: #14533C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+details.funnel-accordion[open] summary .acc-plus {
+  background: #DCFCE7;
+  transform: rotate(45deg);
+}
+
+/* Image slot placeholder (ready to drop real photos into) */
+.photo-slot {
+  background: linear-gradient(180deg, #F3F7F4 0%, #E7EFEA 100%);
+  border: 1.5px dashed #9CAFA3;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.25rem;
+  color: #374151;
+  gap: 0.5rem;
+}
+
+/* Horizontal preview rail on mobile, 3-col grid on desktop */
+.preview-rail {
+  display: flex;
+  gap: 0.875rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
+}
+
+.preview-rail > * {
+  flex: 0 0 80%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .preview-rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+  .preview-rail > * {
+    flex: auto;
+  }
+}
+
+/* Sticky mobile bottom CTA */
+.sticky-mobile-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background-color: #FFFFFF;
+  border-top: 1px solid #E5E7EB;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+  padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.sticky-mobile-bar[data-visible="true"] {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (min-width: 768px) {
+  .sticky-mobile-bar {
+    display: none;
+  }
+}
+
+/* Carbon-copy old order form input styling (exact match to shadcn Input + py-6) */
+.old-order-input {
+  width: 100%;
+  height: 50px;
+  padding: 1.5rem 0.875rem;
+  font-size: 1rem;
+  line-height: 1.25;
+  color: #111827;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.old-order-input::placeholder {
+  color: #737373;
+}
+
+.old-order-input:focus {
+  border-color: #737373;
+  box-shadow: 0 0 0 3px rgba(115, 115, 115, 0.2);
+}
+
+.old-order-input[aria-invalid="true"] {
+  border-color: #DC2626;
 }

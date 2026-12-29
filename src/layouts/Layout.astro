@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import { BOOK_INFO } from '@/lib/offerConfig';
 
 interface Props {
   title?: string;
@@ -8,11 +9,12 @@ interface Props {
 }
 
 const {
-  title = 'Profit First for F-Commerce | প্রফিট ফার্স্ট ফর এফ-কমার্স',
-  description = 'Profit first for f-commerce business in bangladesh book.',
+  title = `${BOOK_INFO.title} — ${BOOK_INFO.subtitle} | ${BOOK_INFO.storefrontBn} (${BOOK_INFO.storefrontEn})`,
+  description = `${BOOK_INFO.publisher} প্রকাশিত “${BOOK_INFO.title}” (${BOOK_INFO.subtitle}) — দৈনন্দিন জীবনের প্রয়োজনীয় দু’আ ও যিকিরের সংকলন। পরিবেশনায়: ${BOOK_INFO.storefrontBn} (${BOOK_INFO.storefrontEn})।`,
   isLandingPage = false,
 } = Astro.props;
 
+// Meta Pixel ID comes from env (`PUBLIC_FB_PIXEL_ID` or `FB_PIXEL_ID`), never exposing private CAPI tokens.
 const fbPixelId =
   import.meta.env.PUBLIC_FB_PIXEL_ID ||
   import.meta.env.FB_PIXEL_ID ||
@@ -28,45 +30,21 @@ const fbPixelId =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#14533C" />
 
-    <!-- Bengali Fonts -->
+    <!-- Bengali Typography + FontAwesome for contact bar icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
 
-    <!-- Google Tag Manager (matches dashboard/app/(landing-page)/layout.tsx) -->
-    <script is:inline>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', 'GTM-PZ3J5T33');
-    </script>
-
-    <!-- Google Ads Tag -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18148655829"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'AW-18148655829');
-    </script>
-
-    <!-- Meta Pixel Base Code + Advanced Matching (exact parity with FacebookPixel.tsx) -->
+    <!-- =================================================================== -->
+    <!-- META PIXEL BASE CODE + ADVANCED MATCHING                            -->
+    <!-- Server-side CAPI runs securely via Cloudflare Workers (`/api/track` -->
+    <!-- and `/api/orders`) so FB_ACCESS_TOKEN is NEVER exposed in frontend. -->
+    <!-- =================================================================== -->
     <script is:inline define:vars={{ fbPixelId }}>
       !(function (f, b, e, v, n, t, s) {
         if (f.fbq) return;
@@ -133,36 +111,17 @@ const fbPixelId =
       }
     </script>
 
-    <!-- Microsoft Clarity -->
-    <script is:inline>
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = 'https://www.clarity.ms/tag/' + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, 'clarity', 'script', 'v3clegqg1w');
-    </script>
+    <!--
+      OPTIONAL THIRD-PARTY INTEGRATIONS (Keep minimized for Bangladeshi mobile speed):
+      - Google Tag Manager / Google Ads: add Kitafa's own container ID here if needed.
+      - Microsoft Clarity: add Kitafa's own Clarity project ID here if needed.
+    -->
   </head>
 
   <body data-is-landing={isLandingPage ? 'true' : 'false'}>
-    <noscript>
-      <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-PZ3J5T33"
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"
-      ></iframe>
-    </noscript>
-
     <slot />
 
-    <!-- Lightweight vanilla page tracker: fires PageView/ViewContent/Scroll/25s/Session immediately -->
+    <!-- Lightweight vanilla page tracker: fires PageView / ViewContent / Scroll / 25s / Turso Session -->
     <script>
       import { initPageTracking } from '@/scripts/pageTracker';
       const isLanding = document.body.dataset.isLanding === 'true';

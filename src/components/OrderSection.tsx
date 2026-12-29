@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { XCircle, MessageCircle, Facebook } from 'lucide-react';
-import { getCookie, normalizePhone, type UserDataInput } from '@/lib/fbcapi';
+import { getActiveTestEventCode, getCookie, normalizePhone, type UserDataInput } from '@/lib/fbcapi';
 import { trackAddToCart, trackInitiateCheckout } from '@/lib/fbEvents';
 import { fetchClientIpOnce, getOrCreateDeviceId } from '@/scripts/pageTracker';
 import {
@@ -68,7 +68,7 @@ export default function OrderSection() {
       if (savedDistrict) ud.st = savedDistrict.toLowerCase();
       if (savedThana) ud.ct = savedThana.toLowerCase();
       if (savedZip) ud.zp = savedZip;
-      if (savedGender) ud.ge = savedGender.toLowerCase();
+      if (savedGender === 'm' || savedGender === 'f') ud.ge = savedGender;
 
       const rawPhone = formData.number || localStorage.getItem('billing_phone');
       if (rawPhone) ud.ph = normalizePhone(rawPhone);
@@ -283,6 +283,11 @@ export default function OrderSection() {
       const currentDeviceId =
         behaviorData.device_id || localStorage.getItem('device_id') || 'unknown';
 
+      const currentFbp = getCookie('_fbp') || localStorage.getItem('_fbp_backup') || undefined;
+      const currentFbc = getCookie('_fbc') || localStorage.getItem('_fbc_constructed') || undefined;
+      const priorPurchases = parseInt(localStorage.getItem('purchase_count') || '0', 10) || 0;
+      const testEventCode = getActiveTestEventCode();
+
       const orderData = {
         name,
         number,
@@ -304,12 +309,17 @@ export default function OrderSection() {
         currency: CURRENCY,
         postId: POST_ID.toString(),
         postType: POST_TYPE,
+        eventSourceUrl: window.location.href,
+        purchaseCount: priorPurchases,
+        ...(testEventCode ? { testEventCode } : {}),
         clientInfo: {
           ip: clientInfo.ip,
           userAgent: clientInfo.userAgent || navigator.userAgent,
           deviceId: currentDeviceId,
           visitCount: behaviorData.visit_count,
           firstVisit: behaviorData.first_visit_date,
+          fbp: currentFbp,
+          fbc: currentFbc,
         },
         marketing: marketingData,
       };
@@ -333,6 +343,7 @@ export default function OrderSection() {
         shippingCost?: number;
         totalValue?: number;
         quantity?: number;
+        serverPurchaseSent?: boolean;
       };
 
       if (response.status === 409 || result.reason === 'active_order_exists') {
@@ -375,6 +386,7 @@ export default function OrderSection() {
         categoryName: PRODUCT_CATEGORY,
         price: finalBookPrice.toString(),
         quantity: finalQuantity.toString(),
+        ...(result.serverPurchaseSent ? { sp: '1' } : {}),
       });
 
       window.location.href = `/thank-you?${params.toString()}`;

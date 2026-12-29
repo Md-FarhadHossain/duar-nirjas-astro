@@ -30,6 +30,7 @@ export const POST: APIRoute = async ({ request }) => {
       customData?: Record<string, unknown>;
       eventId?: string;
       _prehashed?: boolean;
+      testEventCode?: string;
     };
 
     const {
@@ -39,6 +40,7 @@ export const POST: APIRoute = async ({ request }) => {
       customData = {},
       eventId,
       _prehashed = false,
+      testEventCode: bodyTestEventCode,
     } = body;
 
     if (!eventName) {
@@ -82,7 +84,13 @@ export const POST: APIRoute = async ({ request }) => {
         userData.external_id ? buildUserField(userData.external_id) : Promise.resolve(undefined),
       ]);
 
-    const testEventCode = getEnv('FACEBOOK_TEST_EVENT_CODE');
+    const testEventCode = bodyTestEventCode || getEnv('FACEBOOK_TEST_EVENT_CODE');
+
+    const resolvedClientIp =
+      clientIp ||
+      (userData.client_ip_address && userData.client_ip_address !== '0.0.0.0'
+        ? userData.client_ip_address
+        : undefined);
 
     const capiPayload: Record<string, unknown> = {
       data: [
@@ -93,7 +101,7 @@ export const POST: APIRoute = async ({ request }) => {
           event_source_url: eventSourceUrl,
           event_id: eventId,
           user_data: {
-            client_ip_address: userData.client_ip_address || clientIp,
+            client_ip_address: resolvedClientIp,
             client_user_agent: userData.client_user_agent || userAgent,
             em,
             ph,

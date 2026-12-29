@@ -116,7 +116,8 @@ export default function ThankYouView() {
       if (savedThana) userData.ct = savedThana.toLowerCase();
       if (savedZip) userData.zp = savedZip;
 
-      userData.external_id = orderId;
+      // Match Layout.astro's Pixel external_id (device_id) so Browser + Server Purchase deduplicate cleanly
+      userData.external_id = localStorage.getItem('device_id') || orderId;
       userData.fbc = getCookie('_fbc') || localStorage.getItem('_fbc_constructed') || undefined;
       userData.fbp = getCookie('_fbp') || localStorage.getItem('_fbp_backup') || undefined;
       userData.client_user_agent = navigator.userAgent;
@@ -125,6 +126,7 @@ export default function ThankYouView() {
     let purchaseCount = parseInt(localStorage.getItem('purchase_count') || '0', 10);
     const isNewCustomer = purchaseCount === 0;
     const predictedLtv = isNewCustomer ? totalValue * 1.5 : totalValue * 2.5;
+    const serverPurchaseAlreadySent = searchParams.get('sp') === '1';
 
     trackPurchase(
       [productId],
@@ -146,7 +148,8 @@ export default function ThankYouView() {
         total: totalValue,
         transactions_count: 1,
       },
-      userData
+      userData,
+      { skipServer: serverPurchaseAlreadySent }
     );
 
     purchaseCount += 1;

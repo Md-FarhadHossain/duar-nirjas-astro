@@ -125,7 +125,8 @@ export const trackPurchase = (
   numItems = 1,
   orderId: string,
   extraParams: Record<string, unknown> = {},
-  userData: UserDataInput = {}
+  userData: UserDataInput = {},
+  options: { skipServer?: boolean } = {}
 ) => {
   const eventId = orderId ? `purchase_${orderId}` : generateEventId();
   const now = new Date();
@@ -168,7 +169,9 @@ export const trackPurchase = (
   };
 
   firePixelEvent('Purchase', customData, eventId);
-  sendServerEvent('Purchase', customData, userData, eventId);
+  if (!options.skipServer) {
+    sendServerEvent('Purchase', customData, userData, eventId);
+  }
 };
 
 export const trackLead = (userData: UserDataInput) => {

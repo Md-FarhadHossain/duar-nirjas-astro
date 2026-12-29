@@ -8,6 +8,25 @@ export const getCookie = (name: string): string | undefined => {
   return undefined;
 };
 
+/**
+ * Allows live Meta Test Events verification without redeploying:
+ * Visit your site with `?fb_test_code=TEST12345` (code from Meta Events Manager -> Test Events).
+ * Saved in sessionStorage for the current tab only so `/thank-you` inherits it too.
+ */
+export const getActiveTestEventCode = (): string | undefined => {
+  if (typeof window === 'undefined') return undefined;
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get('fb_test_code')?.trim();
+    if (fromUrl) {
+      sessionStorage.setItem('fb_test_event_code', fromUrl);
+      return fromUrl;
+    }
+    return sessionStorage.getItem('fb_test_event_code') || undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 export const generateEventId = (): string => {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
@@ -69,7 +88,9 @@ const hashUserData = async (userData: UserDataInput): Promise<Record<string, str
   // Never hash these fields per Meta CAPI spec
   if (userData.fbc) hashed.fbc = userData.fbc;
   if (userData.fbp) hashed.fbp = userData.fbp;
-  if (userData.client_ip_address) hashed.client_ip_address = userData.client_ip_address;
+  if (userData.client_ip_address && userData.client_ip_address !== '0.0.0.0') {
+    hashed.client_ip_address = userData.client_ip_address;
+  }
   if (userData.client_user_agent) hashed.client_user_agent = userData.client_user_agent;
 
   return hashed;
@@ -117,20 +138,18 @@ export const sendServerEvent = async (
       typeof localStorage !== 'undefined'
         ? localStorage.getItem('_fbc_constructed') ?? undefined
         : undefined;
-    const fbc = userData.fbc || fbcFromCookie || fbcConstructed;
+    const fbc = fbcFromCookie || userData.fbc || fbcConstructed;
 
+    // Always prefer the real Meta `_fbp` cookie when present so Browser & Server match 100%
     const fbpFromCookie = getCookie('_fbp');
-    let fbpBackup =
+    if (fbpFromCookie && typeof localStorage !== 'undefined') {
+      localStorage.setItem('_fbp_backup', fbpFromCookie);
+    }
+    const fbpBackup =
       typeof localStorage !== 'undefined'
         ? localStorage.getItem('_fbp_backup') ?? undefined
         : undefined;
-
-    if (!fbpFromCookie && !fbpBackup && typeof localStorage !== 'undefined') {
-      fbpBackup = `fb.1.${Date.now()}.${Math.floor(Math.random() * 10000000000)}`;
-      localStorage.setItem('_fbp_backup', fbpBackup);
-    }
-
-    const fbp = userData.fbp || fbpFromCookie || fbpBackup;
+    const fbp = fbpFromCookie || userData.fbp || fbpBackup;
 
     const deviceId =
       typeof localStorage !== 'undefined'
@@ -148,6 +167,7 @@ export const sendServerEvent = async (
     };
 
     const hashedUserData = await hashUserData(rawUserData);
+    const testEventCode = getActiveTestEventCode();
 
     const payload = {
       eventName,
@@ -156,6 +176,7 @@ export const sendServerEvent = async (
       customData,
       eventId,
       _prehashed: true,
+      ...(testEventCode ? { testEventCode } : {}),
     };
 
     await fetch('/api/track', {

@@ -1,0 +1,138 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import OrderSection from '@/components/OrderSection';
+import {
+  BOOK_PRICE,
+  DELIVERY_CHARGE,
+  DISCOUNT_BADGE_TEXT,
+  REGULAR_BOOK_PRICE,
+  TOTAL_SINGLE_BOOK,
+} from '@/lib/pricing';
+---
+
+<Layout isLandingPage={true}>
+  <main class="overflow-x-hidden">
+    <!-- ===================================================================== -->
+    <!-- DEMO LANDING PAGE SECTIONS (Zero-JS static Astro HTML/CSS)            -->
+    <!-- Replace or expand these sections freely once tracking & orders pass.  -->
+    <!-- ===================================================================== -->
+
+    <!-- Top Offer Banner -->
+    <div class="bg-slate-900 text-white text-center py-2.5 px-4 text-sm sm:text-base font-medium">
+      <span class="inline-block bg-orange-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mr-2">
+        {DISCOUNT_BADGE_TEXT}
+      </span>
+      আজকের বিশেষ অফার: <strong class="text-amber-300">৳{BOOK_PRICE}</strong> + ডেলিভারি ৳{DELIVERY_CHARGE} — ক্যাশ অন ডেলিভারি!
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-b from-amber-50 via-white to-white py-12 md:py-20">
+      <div class="container mx-auto px-4 max-w-5xl">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div class="space-y-6 text-center md:text-left">
+            <span class="inline-flex items-center gap-2 rounded-full bg-green-100 text-green-800 px-4 py-1.5 text-sm font-semibold">
+              ✨ ডেমো অ্যাস্ট্রো ল্যান্ডিং পেজ (রিয়েল CAPI + Turso অর্ডার)
+            </span>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-tight">
+              প্রফিট ফার্স্ট ফর এফ-কমার্স
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-600 leading-relaxed">
+              ফেসবুক বিজনেস করে সেল হচ্ছে কিন্তু মাস শেষে হাতে প্রফিট থাকছে না? ক্যাশ-ফ্লো, অ্যাড কস্ট এবং নিট প্রফিট নিয়ন্ত্রণের প্র্যাকটিক্যাল বাংলাদেশি গাইডবুক।
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl sm:text-4xl font-bold text-green-600">৳{BOOK_PRICE}</span>
+                <span class="text-xl text-slate-400 line-through">৳{REGULAR_BOOK_PRICE}</span>
+              </div>
+              <span class="text-sm text-slate-600 bg-slate-100 px-3 py-1 rounded-lg">
+                সারাদেশে ডেলিভারি মাত্র ৳{DELIVERY_CHARGE} (মোট ৳{TOTAL_SINGLE_BOOK})
+              </span>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+              <a
+                href="#order"
+                class="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xl px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all"
+              >
+                এখনই অর্ডার করুন — ৳{TOTAL_SINGLE_BOOK}
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2 text-sm text-slate-600 pt-1">
+              <span>✅ অগ্রিম ১ টাকাও লাগবে না</span>
+              <span>✅ বই হাতে পেয়ে টাকা পরিশোধ</span>
+              <span>✅ ২-৩ দিনে হোম ডেলিভারি</span>
+            </div>
+          </div>
+
+          <div class="flex justify-center">
+            <div class="relative max-w-sm w-full">
+              <div class="absolute -inset-3 bg-gradient-to-tr from-orange-200/60 to-amber-100/60 rounded-3xl blur-xl -z-10"></div>
+              <img
+                src="/bookCover.png"
+                alt="Profit First for F-Commerce Book Cover"
+                width="480"
+                height="620"
+                fetchpriority="high"
+                decoding="async"
+                class="w-full h-auto rounded-2xl shadow-2xl border border-slate-200"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Highlights (gives realistic scroll depth for testing scroll_50 & scroll_90 events) -->
+    <section class="py-12 md:py-16 bg-slate-50 border-y border-slate-200">
+      <div class="container mx-auto px-4 max-w-5xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-center text-slate-900 mb-10">
+          এই বইটি থেকে আপনি যা শিখবেন
+        </h2>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+            <div class="text-2xl">📊</div>
+            <h3 class="text-xl font-bold text-slate-900">প্রফিট ফার্স্ট ফর্মুলা</h3>
+            <p class="text-slate-600">
+              প্রতিটি অর্ডার থেকেই আগে নিজের প্রফিট আলাদা করে রাখার বাস্তবসম্মত ব্যাংক অ্যাকাউন্ট সিস্টেম।
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+            <div class="text-2xl">🎯</div>
+            <h3 class="text-xl font-bold text-slate-900">অ্যাড বাজেট ও ROAS কন্ট্রোল</h3>
+            <p class="text-slate-600">
+              ফেসবুক অ্যাডে অযথা টাকা নষ্ট না করে লাভজনক স্কেলিং ও কস্ট-পার-পারচেজ হিসাব করার কৌশল।
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+            <div class="text-2xl">🚚</div>
+            <h3 class="text-xl font-bold text-slate-900">রিটার্ন কমানো ও ক্যাশ-ফ্লো</h3>
+            <p class="text-slate-600">
+              COD বিজনেসে রিটার্ন রেট কমিয়ে ডেলিভারি সাকসেস বাড়ানো এবং কুরিয়ার সেটেলমেন্ট ম্যানেজমেন্ট।
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center mt-10">
+          <a
+            href="#order"
+            class="inline-flex items-center justify-center bg-green-600 hover:bg-green-700 text-white font-bold text-xl px-8 py-4 rounded-xl shadow-md transition-all"
+          >
+            নিচের ফর্ম থেকে অর্ডার করুন 👇
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- REAL CARBON-COPY ORDER FORM (React Island hydrated on client:idle)    -->
+    <!-- ===================================================================== -->
+    <OrderSection client:idle />
+  </main>
+</Layout>

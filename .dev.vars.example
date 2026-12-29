@@ -1,0 +1,20 @@
+# Copy this file to `.dev.vars` for local Cloudflare Workers dev (`npm run dev`),
+# and add these exact keys as Secrets / Environment Variables in your Cloudflare Workers dashboard.
+
+# Turso Database (same DB as your Vercel dashboard)
+TURSO_DATABASE_URL=libsql://your-db-name.turso.io
+TURSO_AUTH_TOKEN=your-turso-auth-token
+
+# Meta Pixel & Conversions API (CAPI)
+PUBLIC_FB_PIXEL_ID=2362496434235791
+FB_PIXEL_ID=2362496434235791
+FB_ACCESS_TOKEN=your-meta-capi-access-token
+# Optional: set while verifying events in Meta Events Manager -> Test Events (remove in production!)
+FACEBOOK_TEST_EVENT_CODE=
+
+# Groq AI (used for Bangladeshi customer name gender detection with a 1.5s non-blocking timeout)
+GROQ_API_KEY=your-groq-api-key
+
+# Confirmation SMS (mram.com.bd)
+SMS_API_KEY=your-sms-api-key
+SMS_SENDER_ID=8809612443871

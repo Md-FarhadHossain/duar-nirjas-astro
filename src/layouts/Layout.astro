@@ -13,7 +13,12 @@ const {
   isLandingPage = false,
 } = Astro.props;
 
-const fbPixelId = import.meta.env.PUBLIC_FB_PIXEL_ID || '2362496434235791';
+const fbPixelId =
+  import.meta.env.PUBLIC_FB_PIXEL_ID ||
+  import.meta.env.FB_PIXEL_ID ||
+  process.env.PUBLIC_FB_PIXEL_ID ||
+  process.env.FB_PIXEL_ID ||
+  '28332096559739173';
 ---
 
 <!doctype html>

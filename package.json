@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "astro build && cf deploy",
     "astro": "astro"
   },
   "dependencies": {
@@ -34,6 +34,7 @@
     "@types/canvas-confetti": "^1.9.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "cf": "^1.4.0",
     "typescript": "^5.9.0",
     "wrangler": "^4.0.0"
   }

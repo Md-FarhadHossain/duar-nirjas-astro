@@ -44,10 +44,10 @@ export const BOOK_INFO = {
 // Drop real cover & inside images in `landing/public/images/` and update paths here.
 export const BOOK_IMAGES = {
   heroCover: {
-    src: null as string | null,
-    alt: 'দু’আর নির্যাস — ২৪ ঘণ্টার দু’আ ও যিকির মূল প্রচ্ছদ',
-    aspect: 'aspect-[4/5]',
-    placeholderLabel: 'বইয়ের মূল প্রচ্ছদ / হিরো ফটো (৪:৫)',
+    src: '/duar-nirjas-book-hero.webp' as string | null,
+    alt: 'দু’আর নির্যাস — ২৪ ঘণ্টার দোয়া ও জিকির পেপারব্যাক বই',
+    aspect: 'aspect-[7/10]',
+    placeholderLabel: 'বইয়ের মূল প্রচ্ছদ / হিরো ফটো',
   },
   lookInsidePronunciation: {
     src: null as string | null,
@@ -72,12 +72,31 @@ export const BOOK_IMAGES = {
   },
   packagePhoto: {
     src: null as string | null,
-    alt: 'দু’আর নির্যাস বই ও গিফট প্যাকেজ ফটো',
+    alt: 'দু’আর নির্যাস বইয়ের বাস্তব ছবি',
     aspect: 'aspect-[16/9]',
-    caption: 'বই, বুকমার্ক ও দু’আ স্টিকার প্যাকেজ',
-    placeholderLabel: 'বই ও গিফট প্যাকেজের বাস্তব ছবি (১৬:৯)',
+    caption: 'দু’আর নির্যাস বইয়ের বাস্তব ছবি',
+    placeholderLabel: 'বইয়ের বাস্তব ছবি (১৬:৯)',
   },
 } as const;
+
+export interface SampleBookPage {
+  src: string;
+  alt: string;
+  label: string;
+}
+
+export const SAMPLE_BOOK_PAGES: SampleBookPage[] = [
+  {
+    src: '/pages-webp/cover-page.webp',
+    alt: 'দু’আর নির্যাস — মূল প্রচ্ছদ',
+    label: 'প্রচ্ছদ',
+  },
+  ...Array.from({ length: 17 }, (_, i) => ({
+    src: `/pages-webp/${i + 1}.webp`,
+    alt: `দু’আর নির্যাস — নমুনা পৃষ্ঠা ${toBengaliDigits(i + 1)}`,
+    label: `নমুনা পৃষ্ঠা ${toBengaliDigits(i + 1)}`,
+  })),
+];
 
 export interface BookSpecRow {
   label: string;
@@ -85,18 +104,65 @@ export interface BookSpecRow {
 }
 
 export const BOOK_SPECS: BookSpecRow[] = [
-  { label: 'বইয়ের নাম', value: 'দু’আর নির্যাস (২৪ ঘণ্টার দু’আ ও যিকির)' },
+  { label: 'বইয়ের নাম', value: 'দু’আর নির্যাস (২৪ ঘণ্টার দোয়া ও জিকির)' },
   { label: 'মূল গ্রন্থকার', value: 'ইমাম আন-নববী (রহ.)' },
   { label: 'অনুবাদ ও সম্পাদনা', value: 'মোহাম্মদ ফরহাদ' },
   { label: 'প্রকাশক', value: 'ওরানোট প্রকাশনী' },
   { label: 'পরিবেশনায়', value: 'কিতাফা (Kitafa)' },
-  { label: 'পৃষ্ঠা সংখ্যা', value: '২০৮ পৃষ্ঠা' },
+  { label: 'পৃষ্ঠা ও বাঁধাই', value: '২০৮ পৃষ্ঠা • পেপারব্যাক' },
+];
+
+export interface BookHighlightItem {
+  title: string;
+  detail: string;
+}
+
+export const BOOK_HIGHLIGHTS: BookHighlightItem[] = [
+  {
+    title: 'সকাল-সন্ধ্যার আযকার',
+    detail: 'সময় ও ফজিলতসহ ২৫টি মাসনূন আমল',
+  },
+  {
+    title: 'ফরজ নামাজের পর',
+    detail: 'ফরজ, ফজর, মাগরিব ও বিতর সালাতের আযকার',
+  },
+  {
+    title: 'ঘুমের আগে ও পরে',
+    detail: 'ঘুমের সুন্নাহ, সূরা সাজদাহ ও মুলক, দুঃস্বপ্ন ও জেগে ওঠার দু’আ',
+  },
+  {
+    title: 'দৈনন্দিন জীবন ও সফর',
+    detail: 'খাবার, ঘর, মসজিদ ও সফরের প্রয়োজনীয় দু’আ',
+  },
+  {
+    title: 'দুশ্চিন্তা ও কঠিন সময়',
+    detail: 'মন ভারী থাকলে, ঋণ, ভয় ও কঠিন সময়ের দু’আ',
+  },
+  {
+    title: 'জাদু, বদনজর ও রুকইয়াহ',
+    detail: 'হিংসা, বদনজর, জাদু ও জিন থেকে আশ্রয় প্রার্থনার আমল',
+  },
+  {
+    title: 'রোগমুক্তি ও নববী চিকিৎসা',
+    detail: 'অসুস্থতায় শিফার দু’আ, নববী উপায় ও রোগী দেখার আমল',
+  },
+  {
+    title: 'আল্লাহর ৯৯ নাম ও তওবা',
+    detail: 'অর্থসহ আসমাউল হুসনা, ইস্তিগফার ও দরূদের ৪০ ফজিলত',
+  },
+  {
+    title: 'ইস্তিখারা ও জুমার আমল',
+    detail: 'সঠিক সিদ্ধান্তের ইস্তিখারা ও জুমার দিনের বিশেষ সুন্নাহ',
+  },
+  {
+    title: 'বাংলা উচ্চারণ, অর্থ ও ফজিলত',
+    detail: 'সহজ আরবি উচ্চারণ নির্দেশিকা, বাংলা অর্থ ও নির্ভরযোগ্য হাদিসের রেফারেন্স',
+  },
 ];
 
 export interface BookChapter {
   number: string;
   title: string;
-  badge: string;
   defaultOpen: boolean;
   points: string[];
 }
@@ -104,31 +170,28 @@ export interface BookChapter {
 export const BOOK_CHAPTERS: BookChapter[] = [
   {
     number: '০১',
-    title: 'আল্লাহর পথে চলার পাথেয়',
-    badge: 'ফজিলত ও আদব',
+    title: 'আল্লাহর পথে চলার পাথেয় (৯৯ নাম ও তওবা)',
     defaultOpen: true,
     points: [
-      'যিকিরের ১০টি বিশেষ ফজিলত ও গুরুত্ব',
-      'দু’আ কবুলের ১৪টি বিশেষ সময়',
-      'আল্লাহর ৯৯টি গুণবাচক নাম (আসমাউল হুসনা)',
+      'আরবি উচ্চারণ নির্দেশিকা এবং যিকিরের ১০টি বিশেষ ফজিলত',
+      'দু’আ কবুলের ১৪টি বিশেষ সময় ও ইস্তিগফার-তওবার আমল',
+      'অর্থসহ শ্রেণিবদ্ধ আল্লাহর ৯৯টি গুণবাচক নাম (আসমাউল হুসনা)',
       'দরূদ শরিফ পাঠের ৪০টি উপকারিতা ও ফজিলত',
     ],
   },
   {
     number: '০২',
-    title: 'সকাল ও সন্ধ্যার যিকির',
-    badge: '২৫টি আমল',
-    defaultOpen: true,
+    title: 'সকাল ও সন্ধ্যার আযকার',
+    defaultOpen: false,
     points: [
-      'ফজর ও আসরের পর নিয়মিত পাঠের ২৫টি মাসনূন আমল',
+      'সময় ও ফজিলতসহ ফজর ও আসরের পর পাঠের ২৫টি মাসনূন আমল',
       'সহজে মনে রাখার জন্য ১৬টি বিষয়ের বিশেষ সুরক্ষা চার্ট',
       'আরবি, বাংলা উচ্চারণ, অর্থ ও হাদিসের রেফারেন্সসহ',
     ],
   },
   {
     number: '০৩',
-    title: 'ঘুমের দু’আ ও যিকির',
-    badge: '১৮টি আমল + ২ সূরা',
+    title: 'ঘুমের আগে ও পরে (দু’আ ও যিকির)',
     defaultOpen: false,
     points: [
       'ঘুমানোর পূর্বের ১৮টি সুন্নাহসম্মত আমল ও যিকির',
@@ -138,33 +201,31 @@ export const BOOK_CHAPTERS: BookChapter[] = [
   },
   {
     number: '০৪',
-    title: 'ফরজ সালাতের পর দু’আ ও যিকির',
-    badge: '১২টি আমল',
+    title: 'ফরজ নামাজের পর দু’আ ও যিকির',
     defaultOpen: false,
     points: [
       'পাঁচ ওয়াক্ত ফরজ সালাত শেষে পড়ার ১২টি গুরুত্বপূর্ণ আমল',
-      'সালাম ফেরানোর পরের তাসবিহ, ইস্তিগফার ও মাসনূন দু’আ',
+      'ফজর, মাগরিব ও বিতর নামাজের পরের বিশেষ আযকার ও তাসবিহ',
     ],
   },
   {
     number: '০৫',
-    title: 'দৈনন্দিন জীবনের প্রয়োজনীয় দু’আ ও যিকির',
-    badge: '৪৩ অবস্থা • ৫৬+ দু’আ',
+    title: 'দৈনন্দিন জীবন, সফর, ইস্তিখারা ও দুশ্চিন্তার দু’আ',
     defaultOpen: false,
     points: [
-      'ঘর, মসজিদ, খাবার, পোশাক, ওযু, সফর ও বাজারসহ ৪৩টি বাস্তব পরিস্থিতির ৫৬+ দু’আ',
-      'প্রতিটি দু’আ বিষয়ভিত্তিকভাবে সাজানো যাতে মুহূর্তেই খুঁজে পাওয়া যায়',
+      'খাবার, ঘর, মসজিদ, ওযু ও সফরসহ ৪৩টি পরিস্থিতির ৫৬+ দু’আ',
+      'সঠিক সিদ্ধান্তের ইস্তিখারা ও জুমার দিনের বিশেষ সুন্নাহ',
+      'দুশ্চিন্তা, মানসিক চাপ, ভয় ও কঠিন সময়ের দু’আ',
     ],
   },
   {
     number: '০৬',
-    title: 'রুকইয়াহ ও অসুস্থতা-সংক্রান্ত দু’আ',
-    badge: 'রুকইয়াহ ও শিফা',
+    title: 'রোগমুক্তি, নববী চিকিৎসা ও জাদু-বদনজরের রুকইয়াহ',
     defaultOpen: false,
     points: [
-      '৫টি কুরআনি রুকইয়াহ ও ১৩টি নববী রুকইয়াহ ও অসুস্থতার দু’আ',
-      'সুন্নাহভিত্তিক ১০টি প্রাকৃতিক উপায় ও ১০টি সুরক্ষামূলক আমল',
-      'অসুস্থতায় আল্লাহর কাছে আশ্রয় প্রার্থনার আমল (প্রয়োজনীয় চিকিৎসার পাশাপাশি)',
+      'রোগমুক্তির নববী চিকিৎসা, শিফার দু’আ ও রোগী দেখার আমল',
+      'হিংসা, বদনজর, জাদু ও জিন থেকে আশ্রয় প্রার্থনার ৫টি কুরআনি ও ১৩টি নববী রুকইয়াহ',
+      'অসুস্থতায় আল্লাহর কাছে শিফা প্রার্থনার আমল (প্রয়োজনীয় চিকিৎসার পাশাপাশি)',
     ],
   },
 ];
@@ -197,7 +258,8 @@ export const OFFER_CONFIG = {
   defaultPackageId: 'copy-1',
   defaultDeliveryArea: 'inside_dhaka' as 'inside_dhaka' | 'outside_dhaka',
   multiCopyEnabled: true,
-  stickerAddonEnabled: true,
+  // Disabled for now (no stickers/gifts yet — flip to `true` later when ready)
+  stickerAddonEnabled: false,
 
   packages: [
     {
@@ -206,11 +268,11 @@ export const OFFER_CONFIG = {
       label: '১ কপি — দু’আর নির্যাস',
       quantity: 1,
       price: 350,
-      regularPrice: 450,
+      regularPrice: 500,
       perCopyPrice: 350,
       freeDelivery: false,
-      subtitle: '১টি প্রিমিয়াম বুকমার্ক ফ্রি',
-      gifts: ['১টি বুকমার্ক ফ্রি'],
+      subtitle: 'নিজের প্রতিদিনের আমলের জন্য (৩১% ছাড়ে)',
+      gifts: [],
       enabled: true,
     },
     {
@@ -219,13 +281,13 @@ export const OFFER_CONFIG = {
       label: '২ কপি — দু’আর নির্যাস',
       quantity: 2,
       price: 650,
-      regularPrice: 900,
+      regularPrice: 1000,
       perCopyPrice: 325,
       freeDelivery: true,
       badge: 'ফ্রি ডেলিভারি',
       badgeType: 'popular',
-      subtitle: 'ফ্রি ডেলিভারি + ২টি বুকমার্ক ফ্রি',
-      gifts: ['ফ্রি ডেলিভারি (৳৪৯ সাশ্রয়)', '২টি বুকমার্ক ফ্রি'],
+      subtitle: 'নিজের + বাবা-মা/প্রিয়জনের জন্য • ফ্রি ডেলিভারি',
+      gifts: ['ফ্রি ডেলিভারি (৳৪৯ সাশ্রয়)'],
       enabled: true,
     },
     {
@@ -234,13 +296,13 @@ export const OFFER_CONFIG = {
       label: '৩ কপি — দু’আর নির্যাস',
       quantity: 3,
       price: 930,
-      regularPrice: 1350,
+      regularPrice: 1500,
       perCopyPrice: 310,
       freeDelivery: true,
-      badge: 'সেরা অফার • BEST DEAL',
+      badge: 'সেরা সাশ্রয়',
       badgeType: 'best',
-      subtitle: 'ফ্রি ডেলিভারি + ৩টি বুকমার্ক + ১০টি দু’আ স্টিকার ফ্রি!',
-      gifts: ['ফ্রি ডেলিভারি', '৩টি বুকমার্ক ফ্রি', '১০টি ঘরোয়া দু’আ স্টিকার ফ্রি (৳৯৯ মূল্য)'],
+      subtitle: 'পুরো পরিবার ও উপহারের জন্য • সর্বোচ্চ ছাড় + ফ্রি ডেলিভারি',
+      gifts: ['ফ্রি ডেলিভারি'],
       enabled: true,
     },
   ] as OfferPackage[],
@@ -376,7 +438,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'অগ্রিম কোনো টাকা দিতে হবে কি?',
     answer:
-      'না, ক্যাশ অন ডেলিভারি সুবিধা রয়েছে। বই হাতে পাওয়ার পর ডেলিভারি ম্যানের কাছে সম্পূর্ণ টাকা পরিশোধ করতে পারবেন।',
+      'না, এক টাকাও অগ্রিম দিতে হবে না। সম্পূর্ণ ক্যাশ অন ডেলিভারিতে বই হাতে পেয়ে তারপর ডেলিভারি ম্যানের কাছে টাকা পরিশোধ করবেন।',
   },
   {
     question: 'বইটির আরবি ও বাংলা লেখা কি স্পষ্টভাবে পড়া যাবে?',

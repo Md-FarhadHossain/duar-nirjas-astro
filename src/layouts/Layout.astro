@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title = `${BOOK_INFO.title} — ${BOOK_INFO.subtitle} | ${BOOK_INFO.storefrontBn} (${BOOK_INFO.storefrontEn})`,
-  description = `${BOOK_INFO.publisher} প্রকাশিত “${BOOK_INFO.title}” (${BOOK_INFO.subtitle}) — দৈনন্দিন জীবনের প্রয়োজনীয় দু’আ ও যিকিরের সংকলন। পরিবেশনায়: ${BOOK_INFO.storefrontBn} (${BOOK_INFO.storefrontEn})।`,
+  description = `ঘুম ভাঙা থেকে ঘুমোতে যাওয়া—প্রতিদিনের অপরিহার্য সব দু’আ ও যিকির, বিশুদ্ধ আরবি উচ্চারণ ও সহজ অর্থে, একটিই কম্প্যাক্ট বইয়ে। প্রকাশক: ${BOOK_INFO.publisher}, পরিবেশনায়: ${BOOK_INFO.storefrontBn} (${BOOK_INFO.storefrontEn})।`,
   isLandingPage = false,
 } = Astro.props;
 
@@ -30,7 +30,7 @@ const fbPixelId =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#14533C" />
+    <meta name="theme-color" content="#00574E" />
 
     <!-- Bengali Typography + FontAwesome for contact bar icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

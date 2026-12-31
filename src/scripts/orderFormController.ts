@@ -150,6 +150,7 @@ export function initKitafaOrderPage() {
   const stickyPriceEl = document.getElementById('sticky-price-display');
   const stickyPackageEl = document.getElementById('sticky-package-display');
   const heroCtaEl = document.getElementById('hero-cta');
+  const floatingCallBtn = document.getElementById('floating-call-btn');
 
   const duplicateModal = document.getElementById('duplicate-order-modal');
   const closeDuplicateButtons = document.querySelectorAll('[data-close-duplicate-modal]');
@@ -473,37 +474,58 @@ export function initKitafaOrderPage() {
   );
   orderObserver.observe(orderSection);
 
-  // Sticky Mobile CTA visibility
-  if (stickyBar && heroCtaEl) {
-    let pastHero = false;
-    let orderVisible = false;
+  // Sticky Mobile CTA & Floating Right-Side CALL NOW Button visibility
+  // - CALL NOW appears once the user starts scrolling (> 80px) and disappears when #order enters/nears view.
+  // - Sticky mobile bar appears after scrolling past hero CTA and hides when #order is visible.
+  let pastHero = false;
+  let hasScrolled = window.scrollY > 80;
+  let orderVisible = false;
 
-    const updateSticky = () => {
+  const updateFloatingControls = () => {
+    if (stickyBar) {
       stickyBar.dataset.visible = pastHero && !orderVisible ? 'true' : 'false';
-    };
+    }
+    if (floatingCallBtn) {
+      floatingCallBtn.dataset.visible = hasScrolled && !orderVisible ? 'true' : 'false';
+    }
+  };
 
+  window.addEventListener(
+    'scroll',
+    () => {
+      const scrolledNow = window.scrollY > 80;
+      if (scrolledNow !== hasScrolled) {
+        hasScrolled = scrolledNow;
+        updateFloatingControls();
+      }
+    },
+    { passive: true }
+  );
+
+  if (heroCtaEl) {
     const heroObs = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-          updateSticky();
+          updateFloatingControls();
         }
       },
       { threshold: 0 }
     );
     heroObs.observe(heroCtaEl);
-
-    const formVisibilityObs = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          orderVisible = entry.isIntersecting;
-          updateSticky();
-        }
-      },
-      { threshold: 0.08 }
-    );
-    formVisibilityObs.observe(orderSection);
   }
+
+  const formVisibilityObs = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        orderVisible = entry.isIntersecting;
+        updateFloatingControls();
+      }
+    },
+    { threshold: 0, rootMargin: '100px 0px 0px 0px' }
+  );
+  formVisibilityObs.observe(orderSection);
+  updateFloatingControls();
 
   // Form Submission → Turso + Server Purchase CAPI + SMS + Redirect to /thank-you
   form.addEventListener('submit', async (event) => {

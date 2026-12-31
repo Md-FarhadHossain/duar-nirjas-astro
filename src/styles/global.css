@@ -1,21 +1,29 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Kohinoor Comforta";
+  src: url("/Kohinoor_Comforta.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  /* Sampled directly from the real “দু’আর নির্যাস” book cover & headline.png */
   --bg: #FFFFFF;
-  --bg-soft: #F6F8F6;
-  --forest: #14533C;
-  --forest-dark: #0D3D2B;
-  --amber-bg: #FEF3C7;
-  --amber-border: #F59E0B;
-  --amber-text: #92400E;
+  --cover-teal: #0F6E66;
+  --cover-deep: #00574E;
+  --cover-dark: #033E38;
+  --cover-gold: #F4B400;
+  --cover-gold-soft: #FEF7DC;
+  --cover-tint: #F2F9F7;
   --green-cta: #16A34A;
   --green-cta-hover: #15803D;
-  --deal-red: #DC2626;
   --text: #111827;
   --text-muted: #4B5563;
-  --border: #E5E7EB;
+  --border: #DCE7E4;
   --font-body: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Noto Serif Bengali", "Hind Siliguri", Georgia, serif;
+  --font-display: "Kohinoor Comforta", "Noto Serif Bengali", "Hind Siliguri", serif;
 }
 
 @theme inline {
@@ -34,8 +42,8 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 1.65;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -45,7 +53,79 @@ body {
   font-family: var(--font-display);
 }
 
-/* Conversion Funnel Bundle Cards (After-style selected gold/amber border) */
+/* ============================================================================
+   BESPOKE BOOK-COVER SURFACES (Built from public/texture.webp & headline.png)
+   ============================================================================ */
+
+/* Rich cover-teal surface with the exact Arabic calligraphy cover texture */
+.cover-surface {
+  position: relative;
+  background-color: var(--cover-teal);
+  background-image: linear-gradient(145deg, #137C73 0%, #0B615A 55%, #064B44 100%);
+  overflow: hidden;
+}
+
+.cover-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/texture.webp");
+  background-size: 460px auto;
+  background-repeat: repeat;
+  background-position: center;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.cover-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle light-teal surface with whisper-soft calligraphy watermark */
+.cover-tint-surface {
+  position: relative;
+  background-color: var(--cover-tint);
+  overflow: hidden;
+}
+
+.cover-tint-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/texture.webp");
+  background-size: 520px auto;
+  background-repeat: repeat;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.cover-tint-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Signature Gold-Bordered Teal Cartouche Plaque from the actual book cover */
+.cover-cartouche {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("/headline.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: center;
+  padding: 0.6rem 2.75rem;
+  min-height: 52px;
+  line-height: 1.25;
+  filter: drop-shadow(0 2px 6px rgba(0, 87, 78, 0.18));
+}
+
+/* Conversion Funnel Bundle Cards (Gold highlight matching book cartouche!) */
 .bundle-card {
   position: relative;
   display: flex;
@@ -53,7 +133,7 @@ body {
   justify-content: space-between;
   padding: 0.9rem 0.95rem;
   border-radius: 12px;
-  border: 2px solid #E5E7EB;
+  border: 2px solid #DCE7E4;
   background: #FFFFFF;
   cursor: pointer;
   transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
@@ -61,13 +141,13 @@ body {
 }
 
 .bundle-card:hover {
-  border-color: #9CA3AF;
+  border-color: #0F6E66;
 }
 
 .bundle-card[data-selected="true"] {
-  border-color: #F59E0B;
-  background-color: #FFFBEB;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.16);
+  border-color: #F4B400;
+  background-color: #FFFDF2;
+  box-shadow: 0 5px 16px rgba(244, 180, 0, 0.22);
 }
 
 .bundle-radio-dot {
@@ -83,7 +163,7 @@ body {
 }
 
 .bundle-card[data-selected="true"] .bundle-radio-dot {
-  border-color: #14533C;
+  border-color: #00574E;
 }
 
 .bundle-card[data-selected="true"] .bundle-radio-dot::after {
@@ -91,35 +171,13 @@ body {
   width: 9px;
   height: 9px;
   border-radius: 9999px;
-  background-color: #14533C;
-}
-
-/* Pulsing availability dot from the After funnel */
-@keyframes soft-pulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(1.25);
-  }
-}
-
-.live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background-color: #16A34A;
-  display: inline-block;
-  flex-shrink: 0;
-  animation: soft-pulse 1.8s ease-in-out infinite;
+  background-color: #00574E;
 }
 
 /* Clean Accordion */
 details.funnel-accordion {
   background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #DCE7E4;
   border-radius: 12px;
   overflow: hidden;
 }
@@ -145,8 +203,8 @@ details.funnel-accordion summary .acc-plus {
   width: 26px;
   height: 26px;
   border-radius: 9999px;
-  background: #F3F4F6;
-  color: #14533C;
+  background: #EAF4F2;
+  color: #00574E;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -157,14 +215,15 @@ details.funnel-accordion summary .acc-plus {
 }
 
 details.funnel-accordion[open] summary .acc-plus {
-  background: #DCFCE7;
+  background: #00574E;
+  color: #FFFFFF;
   transform: rotate(45deg);
 }
 
-/* Image slot placeholder (ready to drop real photos into) */
+/* Image slot placeholder (for pending inside pages) */
 .photo-slot {
-  background: linear-gradient(180deg, #F3F7F4 0%, #E7EFEA 100%);
-  border: 1.5px dashed #9CAFA3;
+  background: linear-gradient(180deg, #F2F9F7 0%, #E5F1EE 100%);
+  border: 1.5px dashed #8BB7B0;
   border-radius: 14px;
   display: flex;
   flex-direction: column;
@@ -172,7 +231,7 @@ details.funnel-accordion[open] summary .acc-plus {
   justify-content: center;
   text-align: center;
   padding: 1.25rem;
-  color: #374151;
+  color: #00574E;
   gap: 0.5rem;
 }
 
@@ -203,6 +262,28 @@ details.funnel-accordion[open] summary .acc-plus {
   }
 }
 
+/* A5 / A4 Interactive Book Page Viewer Track */
+.book-viewer-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.book-viewer-track::-webkit-scrollbar {
+  display: none;
+}
+
+.book-viewer-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
 /* Sticky mobile bottom CTA */
 .sticky-mobile-bar {
   position: fixed;
@@ -211,8 +292,8 @@ details.funnel-accordion[open] summary .acc-plus {
   bottom: 0;
   z-index: 40;
   background-color: #FFFFFF;
-  border-top: 1px solid #E5E7EB;
-  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+  border-top: 2px solid #0F6E66;
+  box-shadow: 0 -6px 20px rgba(0, 87, 78, 0.12);
   padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
   transform: translateY(110%);
   opacity: 0;
@@ -230,6 +311,41 @@ details.funnel-accordion[open] summary .acc-plus {
   .sticky-mobile-bar {
     display: none;
   }
+}
+
+/* Fixed right-side CALL NOW button (shows on scroll, hides in #order form) */
+.floating-call-btn {
+  position: fixed;
+  right: 0;
+  top: 38%;
+  transform: translate(110%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 45;
+  background-color: #28a745;
+  color: #FFFFFF;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px 0 0 12px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-right: 0;
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-decoration: none;
+  transition: transform 250ms ease, opacity 250ms ease, background-color 150ms ease, padding-right 150ms ease;
+}
+
+.floating-call-btn[data-visible="true"] {
+  transform: translate(0, -50%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.floating-call-btn:hover {
+  background-color: #218838;
+  padding-right: 0.9rem;
 }
 
 /* Carbon-copy old order form input styling (exact match to shadcn Input + py-6) */

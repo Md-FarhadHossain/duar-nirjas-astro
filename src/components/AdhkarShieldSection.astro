@@ -1,0 +1,456 @@
+---
+const leftThreats = [
+  'ঋণের দুশ্চিন্তা',
+  'অলসতা ও কাজ ফেলে রাখা',
+  'দুশ্চিন্তা ও দুঃখ',
+  'ভয় ও আতঙ্ক',
+  'কৃপণতা',
+  'নিজের ক্ষতি করা',
+  'দুষ্ট মানুষ ও জিন',
+  'গুনাহ ও কুফরি',
+];
+
+const rightThreats = [
+  'হঠাৎ আসা বিপদ',
+  'জাদু-টোনা',
+  'হিংসা',
+  'শয়তানের কুমন্ত্রণা',
+  'দারিদ্র্য',
+  'যুলুম',
+  'শেষ বয়সের দুঃখ-কষ্ট',
+  'কবরের শাস্তি ও জাহান্নাম',
+];
+
+const allThreats = [
+  'ঋণের দুশ্চিন্তা',
+  'হঠাৎ আসা বিপদ',
+  'দুশ্চিন্তা ও দুঃখ',
+  'জাদু-টোনা',
+  'ভয় ও আতঙ্ক',
+  'হিংসা',
+  'শয়তানের কুমন্ত্রণা',
+  'দুষ্ট মানুষ ও জিন',
+  'অলসতা ও কাজ ফেলে রাখা',
+  'দারিদ্র্য',
+  'যুলুম',
+  'কৃপণতা',
+  'নিজের ক্ষতি করা',
+  'শেষ বয়সের দুঃখ-কষ্ট',
+  'গুনাহ ও কুফরি',
+  'কবরের শাস্তি ও জাহান্নাম',
+];
+---
+
+<section id="adhkar-shield-sec" class="relative bg-white py-11 sm:py-16 border-b border-[#DCE7E4] overflow-hidden">
+  <div class="max-w-5xl mx-auto px-4">
+    <!-- Section Intro -->
+    <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-9">
+      <div class="mb-3 flex justify-center">
+        <span class="cover-cartouche text-base sm:text-xl px-9">
+          একটু ভেবে দেখুন...
+        </span>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#00574E] leading-snug mb-2">
+        এই ১৬টি বিপদ থেকে বাঁচার আমল <span class="text-[#16A34A]">এখন আপনার হাতেই</span>
+      </h2>
+      <p class="text-base sm:text-lg text-gray-600 m-0 leading-relaxed">
+        <strong class="text-[#00574E]">“দু’আর নির্যাস”</strong> বইয়ে একসাথে পাবেন আল্লাহর আশ্রয় চাওয়ার সব মাসনূন দু’আ
+      </p>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- DESKTOP LAYOUT (md+): 8 Incoming Arrows -> CENTER SHIELD <- 8 Arrows -->
+    <!-- =================================================================== -->
+    <div class="hidden md:grid md:grid-cols-12 gap-4 items-center">
+      <!-- LEFT 8 THREATS (Arrows pointing RIGHT into the shield) -->
+      <div class="col-span-4 space-y-2.5">
+        {leftThreats.map((item) => (
+          <div class="shield-threat-row group flex items-center justify-end gap-2">
+            <div data-threat-card="desktop" class="shield-card-src flex-1 bg-[#FFF9F6] group-hover:bg-[#FEF2F2] border border-[#F3D8CE] group-hover:border-[#DC2626]/40 rounded-lg px-3.5 py-2 text-right font-bold text-[16.5px] text-gray-800 transition-colors shadow-2xs cursor-pointer">
+              {item}
+            </div>
+            <!-- Tapered arrow pointing right toward the Shield -->
+            <svg
+              width="34"
+              height="16"
+              viewBox="0 0 34 16"
+              fill="none"
+              aria-hidden="true"
+              class="shrink-0 text-[#B91C1C]/70 group-hover:text-[#DC2626] group-hover:translate-x-1 transition-all"
+            >
+              <path d="M1 8H30M30 8L23 2.5M30 8L23 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M5 4L1 8L5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+            </svg>
+          </div>
+        ))}
+      </div>
+
+      <!-- CENTER SCULPTED SHIELD (Exact Book Cover Teal + Gold Double Border) -->
+      <div class="col-span-4 flex flex-col items-center justify-center px-2">
+        <div data-shield-target="desktop" class="relative z-10 w-full max-w-[300px] aspect-[10/11.5] flex items-center justify-center">
+          <!-- Subtle golden aura behind shield -->
+          <div class="absolute inset-4 rounded-full bg-[#F4B400]/15 blur-2xl pointer-events-none"></div>
+          <div data-shield-ripple class="shield-hit-ring" aria-hidden="true"></div>
+
+          <!-- Classic Pointed Shield SVG matching Page 99 -->
+          <svg
+            viewBox="0 0 260 300"
+            class="absolute inset-0 w-full h-full drop-shadow-[0_14px_28px_rgba(0,87,78,0.28)]"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="shieldTealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#137C73" />
+                <stop offset="55%" stop-color="#0B615A" />
+                <stop offset="100%" stop-color="#00443D" />
+              </linearGradient>
+            </defs>
+            <!-- Outer Gold Shield Rim -->
+            <path
+              d="M130 8 C178 8 220 20 246 34 L246 146 C246 218 192 266 130 292 C68 266 14 218 14 146 L14 34 C40 20 82 8 130 8 Z"
+              fill="url(#shieldTealGrad)"
+              stroke="#F4B400"
+              stroke-width="6"
+            />
+            <!-- Inner Crisp Gold Hairline Rim (just like Page 99's double shield line) -->
+            <path
+              d="M130 20 C172 20 210 30 234 42 L234 145 C234 210 185 254 130 278 C75 254 26 210 26 145 L26 42 C50 30 88 20 130 20 Z"
+              fill="none"
+              stroke="#F4B400"
+              stroke-width="1.8"
+              stroke-opacity="0.7"
+            />
+          </svg>
+
+          <!-- Shield Center Copy -->
+          <div class="relative z-10 text-center px-8 pb-5 text-white">
+            <span class="inline-block text-xs font-extrabold tracking-wide px-3 py-0.5 rounded-full bg-[#F4B400] text-[#033E38] mb-3">
+              মাসনূন সুরক্ষা ঢাল
+            </span>
+            <p class="font-display text-2xl lg:text-[26px] font-bold leading-[1.35] m-0 text-white">
+              সকাল-সন্ধ্যার যিকির
+            </p>
+            <p class="text-base lg:text-lg font-medium leading-snug mt-2 mb-0 text-[#E6F4F1]">
+              আল্লাহর ইচ্ছায় যেসব বিপদ থেকে আপনাকে বাঁচিয়ে রাখে...
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT 8 THREATS (Arrows pointing LEFT into the shield) -->
+      <div class="col-span-4 space-y-2.5">
+        {rightThreats.map((item) => (
+          <div class="shield-threat-row group flex items-center justify-start gap-2">
+            <!-- Tapered arrow pointing left toward the Shield -->
+            <svg
+              width="34"
+              height="16"
+              viewBox="0 0 34 16"
+              fill="none"
+              aria-hidden="true"
+              class="shrink-0 text-[#B91C1C]/70 group-hover:text-[#DC2626] group-hover:-translate-x-1 transition-all"
+            >
+              <path d="M33 8H4M4 8L11 2.5M4 8L11 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M29 4L33 8L29 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+            </svg>
+            <div data-threat-card="desktop" class="shield-card-src flex-1 bg-[#FFF9F6] group-hover:bg-[#FEF2F2] border border-[#F3D8CE] group-hover:border-[#DC2626]/40 rounded-lg px-3.5 py-2 text-left font-bold text-[16.5px] text-gray-800 transition-colors shadow-2xs cursor-pointer">
+              {item}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MOBILE LAYOUT (<md): Big Centered Shield + Crisp 2-Col Arrow Grid   -->
+    <!-- =================================================================== -->
+    <div class="md:hidden space-y-5">
+      <!-- Centered Shield Emblem (Large mobile hero presence!) -->
+      <div data-shield-target="mobile" class="relative z-10 w-[88%] max-w-[340px] mx-auto aspect-[10/11.2] flex items-center justify-center">
+        <div class="absolute inset-3 rounded-full bg-[#F4B400]/18 blur-2xl pointer-events-none"></div>
+        <div data-shield-ripple class="shield-hit-ring" aria-hidden="true"></div>
+        <svg
+          viewBox="0 0 260 300"
+          class="absolute inset-0 w-full h-full drop-shadow-[0_14px_26px_rgba(0,87,78,0.28)]"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="shieldTealGradMob" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#137C73" />
+              <stop offset="55%" stop-color="#0B615A" />
+              <stop offset="100%" stop-color="#00443D" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M130 8 C178 8 220 20 246 34 L246 146 C246 218 192 266 130 292 C68 266 14 218 14 146 L14 34 C40 20 82 8 130 8 Z"
+            fill="url(#shieldTealGradMob)"
+            stroke="#F4B400"
+            stroke-width="6"
+          />
+          <path
+            d="M130 20 C172 20 210 30 234 42 L234 145 C234 210 185 254 130 278 C75 254 26 210 26 145 L26 42 C50 30 88 20 130 20 Z"
+            fill="none"
+            stroke="#F4B400"
+            stroke-width="1.8"
+            stroke-opacity="0.7"
+          />
+        </svg>
+
+        <div class="relative z-10 text-center px-10 pb-6 text-white">
+          <span class="inline-block text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full bg-[#F4B400] text-[#033E38] mb-3">
+            মাসনূন সুরক্ষা ঢাল
+          </span>
+          <p class="font-display text-[28px] sm:text-[32px] font-bold leading-snug m-0 text-white">
+            সকাল-সন্ধ্যার যিকির
+          </p>
+          <p class="text-[19px] sm:text-[21px] font-medium leading-snug mt-2 mb-0 text-[#E6F4F1]">
+            আল্লাহর ইচ্ছায় যেসব বিপদ থেকে আপনাকে বাঁচিয়ে রাখে...
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Subtle Upward Converging Arrows into the Shield -->
+      <div class="flex items-center justify-center gap-8 text-[#B91C1C]/65 -mt-2" aria-hidden="true">
+        <svg width="20" height="22" viewBox="0 0 20 22" fill="none" class="-rotate-18">
+          <path d="M10 20V3M10 3L4 9M10 3L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <svg width="20" height="22" viewBox="0 0 20 22" fill="none">
+          <path d="M10 20V3M10 3L4 9M10 3L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <svg width="20" height="22" viewBox="0 0 20 22" fill="none" class="rotate-18">
+          <path d="M10 20V3M10 3L4 9M10 3L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- All 16 Threats in Crisp 2-Column Mobile Grid (100% horizontal & readable!) -->
+      <div class="grid grid-cols-2 gap-2.5">
+        {allThreats.map((item) => (
+          <div data-threat-card="mobile" class="shield-card-src bg-[#FFF9F6] border border-[#F3D8CE] rounded-xl px-3 py-2.5 flex items-center gap-2 shadow-2xs cursor-pointer transition-all duration-200">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="shrink-0 text-[#DC2626]"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <line x1="9" y1="12" x2="15" y2="12" />
+            </svg>
+            <span class="font-bold text-[15.5px] leading-snug text-gray-900">{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Realization Callout + Direct Order CTA -->
+    <div class="mt-9 sm:mt-11 max-w-2xl mx-auto rounded-2xl bg-[#F2F9F7] border border-[#CFE2DD] p-5 sm:p-6 text-center space-y-4">
+      <p class="text-lg sm:text-xl font-semibold text-[#00574E] leading-relaxed m-0">
+        ইন্টারনেটে এলোমেলো বা ভুল দু’আ না খুঁজে হাতে রাখুন প্রামাণ্য একটি বই। <strong class="text-gray-900">“দু’আর নির্যাস”</strong>-এ সকাল-সন্ধ্যার প্রতিটি আমল এমনভাবে সাজানো — পাতা উল্টালেই মাত্র ৫ মিনিটে পড়তে পারবেন স্পষ্ট আরবি, শুদ্ধ বাংলা উচ্চারণ, অর্থ ও হাদিসের রেফারেন্সসহ।
+      </p>
+      <a
+        href="#order"
+        class="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-xl px-8 py-4 rounded-xl shadow-md hover:shadow-lg transition-all no-underline"
+      >
+        নিজের ও পরিবারের জন্য বইটি অর্ডার করুন &darr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .shield-thrown-arrow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 25;
+    width: 48px;
+    height: 16px;
+    color: #DC2626;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(220, 38, 38, 0.35));
+    will-change: transform, opacity;
+  }
+
+  .shield-hit-ring {
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    width: 86%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    border: 3px solid #F4B400;
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .shield-card-src.is-throwing {
+    border-color: #DC2626 !important;
+    background-color: #FEF2F2 !important;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.22);
+  }
+</style>
+
+<script>
+  const sec = document.getElementById('adhkar-shield-sec');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ARROW_SVG =
+    '<svg viewBox="0 0 48 16" width="48" height="16" fill="none"><path d="M2 8H42M42 8L34.5 2.5M42 8L34.5 13.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 3.5L3 8L8 12.5M13 3.5L8 8L13 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.68"/></svg>';
+
+  if (sec && !reduceMotion) {
+    const mobileShield = sec.querySelector<HTMLElement>('[data-shield-target="mobile"]');
+    const desktopShield = sec.querySelector<HTMLElement>('[data-shield-target="desktop"]');
+    const mobileCards = Array.from(sec.querySelectorAll<HTMLElement>('[data-threat-card="mobile"]'));
+    // Interleave left (0..7) and right (8..15) desktop cards so arrows alternate from both sides
+    const rawDesktop = Array.from(sec.querySelectorAll<HTMLElement>('[data-threat-card="desktop"]'));
+    const desktopCards: HTMLElement[] = [];
+    for (let i = 0; i < 8; i++) {
+      if (rawDesktop[i]) desktopCards.push(rawDesktop[i]);
+      if (rawDesktop[i + 8]) desktopCards.push(rawDesktop[i + 8]);
+    }
+
+    function getActive() {
+      const isDesktop = window.innerWidth >= 768;
+      return {
+        shield: isDesktop ? desktopShield : mobileShield,
+        cards: isDesktop ? desktopCards : mobileCards,
+      };
+    }
+
+    function hitShield(shield: HTMLElement) {
+      shield.animate(
+        [
+          { transform: 'scale(1)' },
+          { transform: 'scale(0.96)', offset: 0.35 },
+          { transform: 'scale(1.03)', offset: 0.7 },
+          { transform: 'scale(1)' },
+        ],
+        { duration: 300, easing: 'ease-out' }
+      );
+      const ring = shield.querySelector<HTMLElement>('[data-shield-ripple]');
+      ring?.animate(
+        [
+          { transform: 'translate(-50%, -50%) scale(0.72)', opacity: 0.9 },
+          { transform: 'translate(-50%, -50%) scale(1.32)', opacity: 0 },
+        ],
+        { duration: 560, easing: 'ease-out' }
+      );
+    }
+
+    function throwArrow(card: HTMLElement, shield: HTMLElement) {
+      if (!sec) return;
+      const secRect = sec.getBoundingClientRect();
+      const cRect = card.getBoundingClientRect();
+      const sRect = shield.getBoundingClientRect();
+      if (cRect.width === 0 || sRect.width === 0) return;
+
+      // Highlight source card briefly as it launches
+      card.classList.add('is-throwing');
+      window.setTimeout(() => card.classList.remove('is-throwing'), 420);
+
+      // Coordinates relative to <section> so arrows never drift if user scrolls!
+      const sx = cRect.left - secRect.left + cRect.width / 2;
+      const sy = cRect.top - secRect.top + cRect.height / 2;
+      const tx = sRect.left - secRect.left + sRect.width / 2;
+      const ty = sRect.top - secRect.top + sRect.height * 0.48;
+
+      const dx = tx - sx;
+      const dy = ty - sy;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist;
+      const uy = dy / dist;
+      const stopDist = Math.max(0, dist - sRect.width * 0.44);
+      const ex = sx + ux * stopDist;
+      const ey = sy + uy * stopDist;
+      const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+      const arrow = document.createElement('div');
+      arrow.className = 'shield-thrown-arrow';
+      arrow.innerHTML = ARROW_SVG;
+      sec.appendChild(arrow);
+
+      const flightMs = Math.min(820, Math.max(540, 440 + dist * 0.6));
+      const fly = arrow.animate(
+        [
+          { transform: `translate3d(${sx}px, ${sy}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(0.7)`, opacity: 0 },
+          {
+            transform: `translate3d(${sx + (ex - sx) * 0.14}px, ${sy + (ey - sy) * 0.14}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(1)`,
+            opacity: 1,
+            offset: 0.15,
+          },
+          { transform: `translate3d(${ex}px, ${ey}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(1)`, opacity: 1 },
+        ],
+        { duration: flightMs, easing: 'cubic-bezier(0.35, 0.05, 0.75, 0.45)', fill: 'forwards' }
+      );
+
+      fly.onfinish = () => {
+        hitShield(shield);
+        const side = sx < tx ? -1 : 1;
+        const bx = ex - ux * 58 + -uy * 40 * side;
+        const by = ey - uy * 58 + ux * 40 * side - 14;
+        const bounce = arrow.animate(
+          [
+            { transform: `translate3d(${ex}px, ${ey}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(1)`, opacity: 1 },
+            { transform: `translate3d(${bx}px, ${by}px, 0) translate(-50%, -50%) rotate(${angle + 165 * side}deg) scale(0.42)`, opacity: 0 },
+          ],
+          { duration: 460, easing: 'ease-out', fill: 'forwards' }
+        );
+        bounce.onfinish = () => arrow.remove();
+      };
+    }
+
+    // Bonus: clicking any card also throws an arrow right away
+    [...mobileCards, ...rawDesktop].forEach((card) => {
+      card.addEventListener('click', () => {
+        const { shield } = getActive();
+        if (shield) throwArrow(card, shield);
+      });
+    });
+
+    // Calm automatic loop ONLY while the section is visible in viewport (0 CPU off-screen)
+    let idx = 0;
+    let timerId: number | null = null;
+
+    function fireNext() {
+      const { shield, cards } = getActive();
+      if (!shield || cards.length === 0) return;
+      const card = cards[idx % cards.length];
+      idx = (idx + 1) % cards.length;
+      if (card) throwArrow(card, shield);
+    }
+
+    function startLoop() {
+      if (timerId !== null) return;
+      window.setTimeout(fireNext, 280);
+      timerId = window.setInterval(fireNext, 1050);
+    }
+
+    function stopLoop() {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        },
+        { threshold: 0.12 }
+      );
+      obs.observe(sec);
+    } else {
+      startLoop();
+    }
+  }
+</script>

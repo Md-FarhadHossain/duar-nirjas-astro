@@ -13,7 +13,7 @@ const { src, alt, aspect, placeholderLabel, eager = false, caption } = Astro.pro
 
 <figure class="m-0">
   {src ? (
-    <div class={`overflow-hidden rounded-xl border border-gray-200 bg-[#F3F7F4] ${aspect}`}>
+    <div class={`overflow-hidden rounded-xl border border-white/25 bg-[#064B44] shadow-lg ${aspect}`}>
       <img
         src={src}
         alt={alt}
@@ -35,15 +35,15 @@ const { src, alt, aspect, placeholderLabel, eager = false, caption } = Astro.pro
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
-        class="text-[#14533C]/70"
+        class="text-[#0F6E66]/75"
       >
         <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
         <circle cx="12" cy="13" r="3" />
       </svg>
-      <span class="text-sm font-semibold leading-snug max-w-[24ch] text-[#14533C]">
+      <span class="text-sm font-semibold leading-snug max-w-[24ch] text-[#00574E]">
         {placeholderLabel}
       </span>
-      <span class="text-xs text-gray-500">ছবি দিলে এখানে অটোমেটিক বসে যাবে</span>
+      <span class="text-xs text-gray-500">ছবি যুক্ত করলে এখানে দেখাবে</span>
     </div>
   )}
   {caption && (

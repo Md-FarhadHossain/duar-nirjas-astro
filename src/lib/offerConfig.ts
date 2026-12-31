@@ -264,45 +264,71 @@ export const OFFER_CONFIG = {
   packages: [
     {
       id: 'copy-1',
-      shortTitle: '১ কপি বই',
+      shortTitle: '১ কপি',
       label: '১ কপি — দু’আর নির্যাস',
       quantity: 1,
       price: 350,
       regularPrice: 500,
       perCopyPrice: 350,
       freeDelivery: false,
-      subtitle: 'নিজের প্রতিদিনের আমলের জন্য (৩১% ছাড়ে)',
+      subtitle: '১ কপি',
       gifts: [],
       enabled: true,
     },
     {
       id: 'copy-2',
-      shortTitle: '২ কপি বই',
+      shortTitle: '২ কপি',
       label: '২ কপি — দু’আর নির্যাস',
       quantity: 2,
-      price: 650,
+      price: 699,
       regularPrice: 1000,
-      perCopyPrice: 325,
+      perCopyPrice: 349.5,
       freeDelivery: true,
-      badge: 'ফ্রি ডেলিভারি',
+      badge: 'ফ্রি ডেলি.',
       badgeType: 'popular',
-      subtitle: 'নিজের + বাবা-মা/প্রিয়জনের জন্য • ফ্রি ডেলিভারি',
-      gifts: ['ফ্রি ডেলিভারি (৳৪৯ সাশ্রয়)'],
+      subtitle: 'ফ্রি ডেলিভারি (৳৫০ সাশ্রয়)',
+      gifts: [],
       enabled: true,
     },
     {
       id: 'copy-3',
-      shortTitle: '৩ কপি বই',
+      shortTitle: '৩ কপি',
       label: '৩ কপি — দু’আর নির্যাস',
       quantity: 3,
-      price: 930,
+      price: 999,
       regularPrice: 1500,
-      perCopyPrice: 310,
+      perCopyPrice: 333,
       freeDelivery: true,
-      badge: 'সেরা সাশ্রয়',
+      badge: 'সেরা ডিল',
       badgeType: 'best',
-      subtitle: 'পুরো পরিবার ও উপহারের জন্য • সর্বোচ্চ ছাড় + ফ্রি ডেলিভারি',
-      gifts: ['ফ্রি ডেলিভারি'],
+      subtitle: 'ফ্রি ডেলিভারিসহ মাত্র ৳৯৯৯ (৳১০০ সাশ্রয়)',
+      gifts: [],
+      enabled: true,
+    },
+    {
+      id: 'copy-4',
+      shortTitle: '৪ কপি',
+      label: '৪ কপি — দু’আর নির্যাস',
+      quantity: 4,
+      price: 1299,
+      regularPrice: 2000,
+      perCopyPrice: 324.75,
+      freeDelivery: true,
+      subtitle: 'ফ্রি ডেলিভারিসহ ৳১৫০ সাশ্রয়',
+      gifts: [],
+      enabled: true,
+    },
+    {
+      id: 'copy-5',
+      shortTitle: '৫ কপি',
+      label: '৫ কপি — দু’আর নির্যাস',
+      quantity: 5,
+      price: 1599,
+      regularPrice: 2500,
+      perCopyPrice: 319.8,
+      freeDelivery: true,
+      subtitle: 'ফ্রি ডেলিভারিসহ ৳২০০ সাশ্রয়',
+      gifts: [],
       enabled: true,
     },
   ] as OfferPackage[],
@@ -339,6 +365,10 @@ export interface CalculatedOfferPricing {
   packageLabel: string;
   quantity: number;
   unitPrice: number;
+  baseSubtotal: number;
+  bookDiscount: number;
+  deliverySaved: number;
+  totalSaved: number;
   bookSubtotal: number;
   addonIncluded: boolean;
   addonAmount: number;
@@ -388,8 +418,13 @@ export function calculateOfferPricing(input: {
   const addonAmount = addonIncluded ? OFFER_CONFIG.addon.price : 0;
   const shippingCost = selectedPkg.freeDelivery ? 0 : deliveryOpt.charge;
   const bookSubtotal = selectedPkg.price;
+  const singleCopyPrice = OFFER_CONFIG.packages[0]?.price ?? 350;
+  const baseSubtotal = selectedPkg.quantity * singleCopyPrice;
+  const bookDiscount = Math.max(0, baseSubtotal - bookSubtotal);
+  const deliverySaved = selectedPkg.freeDelivery ? deliveryOpt.charge : 0;
+  const totalSaved = bookDiscount + deliverySaved;
   const totalValue = bookSubtotal + addonAmount + shippingCost;
-  const unitPrice = Math.round(bookSubtotal / selectedPkg.quantity);
+  const unitPrice = Number((bookSubtotal / selectedPkg.quantity).toFixed(2));
 
   const items: CalculatedOfferPricing['items'] = [
     {
@@ -416,6 +451,10 @@ export function calculateOfferPricing(input: {
     packageLabel: selectedPkg.label,
     quantity: selectedPkg.quantity,
     unitPrice,
+    baseSubtotal,
+    bookDiscount,
+    deliverySaved,
+    totalSaved,
     bookSubtotal,
     addonIncluded,
     addonAmount,

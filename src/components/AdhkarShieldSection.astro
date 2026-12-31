@@ -263,16 +263,47 @@ const allThreats = [
 </section>
 
 <style is:global>
+  /* ---------- Flying arrow with motion trail ---------- */
   .shield-thrown-arrow {
     position: absolute;
     left: 0;
     top: 0;
     z-index: 25;
-    width: 48px;
-    height: 16px;
-    color: #DC2626;
+    width: 66px;
+    height: 20px;
     pointer-events: none;
-    filter: drop-shadow(0 2px 4px rgba(220, 38, 38, 0.35));
+    will-change: transform, opacity;
+  }
+  .shield-thrown-arrow svg {
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 3px 5px rgba(185, 28, 28, 0.4));
+  }
+
+  /* Broken arrow halves after impact */
+  .shield-arrow-piece {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 24;
+    width: 30px;
+    height: 4px;
+    border-radius: 4px;
+    background: #B91C1C;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  /* Gold + green impact sparks */
+  .shield-spark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 26;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    pointer-events: none;
     will-change: transform, opacity;
   }
 
@@ -289,122 +320,202 @@ const allThreats = [
     pointer-events: none;
   }
 
+  /* Card states: wind-up (red) -> protected (green) */
+  .shield-card-src {
+    transition: border-color 260ms ease, background-color 260ms ease, box-shadow 260ms ease, color 260ms ease;
+  }
   .shield-card-src.is-throwing {
     border-color: #DC2626 !important;
     background-color: #FEF2F2 !important;
-    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.22);
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+  }
+  .shield-card-src.is-protected {
+    border-color: #16A34A !important;
+    background-color: #F0FDF4 !important;
+    box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.25);
+  }
+  .shield-card-src.is-protected svg {
+    color: #16A34A !important;
   }
 </style>
 
 <script>
   const sec = document.getElementById('adhkar-shield-sec');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Bold arrow with fletching + fading red motion trail behind it
   const ARROW_SVG =
-    '<svg viewBox="0 0 48 16" width="48" height="16" fill="none"><path d="M2 8H42M42 8L34.5 2.5M42 8L34.5 13.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 3.5L3 8L8 12.5M13 3.5L8 8L13 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.68"/></svg>';
+    '<svg viewBox="0 0 66 20" width="66" height="20" fill="none">' +
+    '<defs><linearGradient id="arrTrail" x1="0" x2="1" y1="0" y2="0">' +
+    '<stop offset="0" stop-color="#DC2626" stop-opacity="0"/><stop offset="1" stop-color="#DC2626" stop-opacity="0.55"/></linearGradient></defs>' +
+    '<rect x="-60" y="8.5" width="64" height="3" rx="1.5" fill="url(#arrTrail)"/>' +
+    '<path d="M4 10H56" stroke="#B91C1C" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<path d="M64 10L52 3.5V16.5Z" fill="#DC2626"/>' +
+    '<path d="M11 4L5 10L11 16M17 4L11 10L17 16" stroke="#991B1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
 
   if (sec && !reduceMotion) {
     const mobileShield = sec.querySelector<HTMLElement>('[data-shield-target="mobile"]');
     const desktopShield = sec.querySelector<HTMLElement>('[data-shield-target="desktop"]');
     const mobileCards = Array.from(sec.querySelectorAll<HTMLElement>('[data-threat-card="mobile"]'));
-    // Interleave left (0..7) and right (8..15) desktop cards so arrows alternate from both sides
     const rawDesktop = Array.from(sec.querySelectorAll<HTMLElement>('[data-threat-card="desktop"]'));
+    // Alternate left/right on desktop so arrows come from both sides
     const desktopCards: HTMLElement[] = [];
     for (let i = 0; i < 8; i++) {
       if (rawDesktop[i]) desktopCards.push(rawDesktop[i]);
       if (rawDesktop[i + 8]) desktopCards.push(rawDesktop[i + 8]);
     }
 
-    function getActive() {
+    const getActive = () => {
       const isDesktop = window.innerWidth >= 768;
       return {
         shield: isDesktop ? desktopShield : mobileShield,
         cards: isDesktop ? desktopCards : mobileCards,
       };
+    };
+
+    const pos = (x: number, y: number, rot = 0, scale = 1) =>
+      `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${rot}deg) scale(${scale})`;
+
+    function burstSparks(x: number, y: number, ux: number, uy: number) {
+      if (!sec) return;
+      const colors = ['#F4B400', '#FDE047', '#22C55E', '#F4B400', '#FFFFFF', '#16A34A', '#F59E0B'];
+      for (let i = 0; i < 9; i++) {
+        const s = document.createElement('div');
+        s.className = 'shield-spark';
+        s.style.background = colors[i % colors.length];
+        sec.appendChild(s);
+        // Sparks spray back toward where the arrow came from, in a fan
+        const base = Math.atan2(-uy, -ux);
+        const a = base + (Math.random() - 0.5) * 2.2;
+        const d = 22 + Math.random() * 34;
+        const tx = x + Math.cos(a) * d;
+        const ty = y + Math.sin(a) * d;
+        const anim = s.animate(
+          [
+            { transform: pos(x, y, 0, 1.2), opacity: 1 },
+            { transform: pos(tx, ty, 0, 0.2), opacity: 0 },
+          ],
+          { duration: 420 + Math.random() * 200, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)', fill: 'forwards' }
+        );
+        anim.onfinish = () => s.remove();
+      }
+    }
+
+    function snapArrow(x: number, y: number, angle: number, ux: number, uy: number) {
+      if (!sec) return;
+      // Two broken halves fall away with gravity
+      [-1, 1].forEach((dir) => {
+        const p = document.createElement('div');
+        p.className = 'shield-arrow-piece';
+        sec.appendChild(p);
+        const bx = x - ux * 26 + -uy * 22 * dir;
+        const by = y - uy * 26 + ux * 22 * dir;
+        const anim = p.animate(
+          [
+            { transform: pos(x - ux * 14, y - uy * 14, angle, 1), opacity: 1 },
+            { transform: pos(bx, by - 8, angle + 70 * dir, 1), opacity: 0.9, offset: 0.35 },
+            { transform: pos(bx + 6 * dir, by + 46, angle + 200 * dir, 0.8), opacity: 0 },
+          ],
+          { duration: 720, easing: 'cubic-bezier(0.3, 0.1, 0.6, 1)', fill: 'forwards' }
+        );
+        anim.onfinish = () => p.remove();
+      });
     }
 
     function hitShield(shield: HTMLElement) {
       shield.animate(
         [
-          { transform: 'scale(1)' },
-          { transform: 'scale(0.96)', offset: 0.35 },
-          { transform: 'scale(1.03)', offset: 0.7 },
-          { transform: 'scale(1)' },
+          { transform: 'scale(1)', filter: 'brightness(1)' },
+          { transform: 'scale(0.95)', filter: 'brightness(1.35)', offset: 0.3 },
+          { transform: 'scale(1.035)', filter: 'brightness(1.1)', offset: 0.65 },
+          { transform: 'scale(1)', filter: 'brightness(1)' },
         ],
-        { duration: 300, easing: 'ease-out' }
+        { duration: 380, easing: 'ease-out' }
       );
       const ring = shield.querySelector<HTMLElement>('[data-shield-ripple]');
       ring?.animate(
         [
-          { transform: 'translate(-50%, -50%) scale(0.72)', opacity: 0.9 },
-          { transform: 'translate(-50%, -50%) scale(1.32)', opacity: 0 },
+          { transform: 'translate(-50%, -50%) scale(0.72)', opacity: 0.95 },
+          { transform: 'translate(-50%, -50%) scale(1.38)', opacity: 0 },
         ],
-        { duration: 560, easing: 'ease-out' }
+        { duration: 620, easing: 'ease-out' }
       );
     }
 
-    function throwArrow(card: HTMLElement, shield: HTMLElement) {
+    function throwArrow(card: HTMLElement, shield: HTMLElement, markProtected = true) {
       if (!sec) return;
       const secRect = sec.getBoundingClientRect();
       const cRect = card.getBoundingClientRect();
       const sRect = shield.getBoundingClientRect();
       if (cRect.width === 0 || sRect.width === 0) return;
 
-      // Highlight source card briefly as it launches
+      // 1) Wind-up: card flashes red + quick shake
       card.classList.add('is-throwing');
-      window.setTimeout(() => card.classList.remove('is-throwing'), 420);
+      card.animate(
+        [
+          { transform: 'translateX(0)' },
+          { transform: 'translateX(-3px)' },
+          { transform: 'translateX(3px)' },
+          { transform: 'translateX(-2px)' },
+          { transform: 'translateX(0)' },
+        ],
+        { duration: 240, easing: 'ease-in-out' }
+      );
 
-      // Coordinates relative to <section> so arrows never drift if user scrolls!
       const sx = cRect.left - secRect.left + cRect.width / 2;
       const sy = cRect.top - secRect.top + cRect.height / 2;
       const tx = sRect.left - secRect.left + sRect.width / 2;
-      const ty = sRect.top - secRect.top + sRect.height * 0.48;
+      const ty = sRect.top - secRect.top + sRect.height * 0.5;
 
       const dx = tx - sx;
       const dy = ty - sy;
       const dist = Math.hypot(dx, dy) || 1;
       const ux = dx / dist;
       const uy = dy / dist;
-      const stopDist = Math.max(0, dist - sRect.width * 0.44);
+      const stopDist = Math.max(0, dist - sRect.width * 0.47);
       const ex = sx + ux * stopDist;
       const ey = sy + uy * stopDist;
       const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
 
-      const arrow = document.createElement('div');
-      arrow.className = 'shield-thrown-arrow';
-      arrow.innerHTML = ARROW_SVG;
-      sec.appendChild(arrow);
+      // Slight arc: control point bowed sideways
+      const side = sx < tx ? 1 : -1;
+      const mx = sx + (ex - sx) * 0.5 + -uy * 26 * side;
+      const my = sy + (ey - sy) * 0.5 + ux * 26 * side;
+      const a1 = (Math.atan2(my - sy, mx - sx) * 180) / Math.PI;
+      const a2 = (Math.atan2(ey - my, ex - mx) * 180) / Math.PI;
 
-      const flightMs = Math.min(820, Math.max(540, 440 + dist * 0.6));
-      const fly = arrow.animate(
-        [
-          { transform: `translate3d(${sx}px, ${sy}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(0.7)`, opacity: 0 },
-          {
-            transform: `translate3d(${sx + (ex - sx) * 0.14}px, ${sy + (ey - sy) * 0.14}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(1)`,
-            opacity: 1,
-            offset: 0.15,
-          },
-          { transform: `translate3d(${ex}px, ${ey}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(1)`, opacity: 1 },
-        ],
-        { duration: flightMs, easing: 'cubic-bezier(0.35, 0.05, 0.75, 0.45)', fill: 'forwards' }
-      );
+      window.setTimeout(() => {
+        const arrow = document.createElement('div');
+        arrow.className = 'shield-thrown-arrow';
+        arrow.innerHTML = ARROW_SVG;
+        sec.appendChild(arrow);
 
-      fly.onfinish = () => {
-        hitShield(shield);
-        const side = sx < tx ? -1 : 1;
-        const bx = ex - ux * 58 + -uy * 40 * side;
-        const by = ey - uy * 58 + ux * 40 * side - 14;
-        const bounce = arrow.animate(
+        const flightMs = Math.min(760, Math.max(480, 380 + dist * 0.55));
+        const fly = arrow.animate(
           [
-            { transform: `translate3d(${ex}px, ${ey}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(1)`, opacity: 1 },
-            { transform: `translate3d(${bx}px, ${by}px, 0) translate(-50%, -50%) rotate(${angle + 165 * side}deg) scale(0.42)`, opacity: 0 },
+            { transform: pos(sx, sy, a1, 0.6), opacity: 0 },
+            { transform: pos(sx + (mx - sx) * 0.25, sy + (my - sy) * 0.25, a1, 1), opacity: 1, offset: 0.15 },
+            { transform: pos(mx, my, (a1 + a2) / 2, 1.05), opacity: 1, offset: 0.55 },
+            { transform: pos(ex, ey, a2, 1), opacity: 1 },
           ],
-          { duration: 460, easing: 'ease-out', fill: 'forwards' }
+          { duration: flightMs, easing: 'cubic-bezier(0.45, 0, 0.9, 0.6)', fill: 'forwards' }
         );
-        bounce.onfinish = () => arrow.remove();
-      };
+
+        fly.onfinish = () => {
+          arrow.remove();
+          hitShield(shield);
+          burstSparks(ex, ey, ux, uy);
+          snapArrow(ex, ey, a2, ux, uy);
+
+          // 3) Threat blocked -> card turns green (protected)
+          card.classList.remove('is-throwing');
+          if (markProtected) card.classList.add('is-protected');
+        };
+      }, 200);
     }
 
-    // Bonus: clicking any card also throws an arrow right away
+    // Tap any card to fire an arrow instantly
     [...mobileCards, ...rawDesktop].forEach((card) => {
       card.addEventListener('click', () => {
         const { shield } = getActive();
@@ -412,22 +523,47 @@ const allThreats = [
       });
     });
 
-    // Calm automatic loop ONLY while the section is visible in viewport (0 CPU off-screen)
+    // Story loop: all 16 threats blocked one by one -> pause on "all protected" -> reset & repeat
     let idx = 0;
     let timerId: number | null = null;
+
+    function resetCards() {
+      [...mobileCards, ...rawDesktop].forEach((c) => c.classList.remove('is-protected', 'is-throwing'));
+    }
 
     function fireNext() {
       const { shield, cards } = getActive();
       if (!shield || cards.length === 0) return;
-      const card = cards[idx % cards.length];
-      idx = (idx + 1) % cards.length;
+
+      if (idx >= cards.length) {
+        // All protected: celebrate with a soft shield glow, hold, then restart
+        shield.animate(
+          [
+            { filter: 'brightness(1) drop-shadow(0 0 0 rgba(244,180,0,0))' },
+            { filter: 'brightness(1.15) drop-shadow(0 0 28px rgba(244,180,0,0.7))', offset: 0.5 },
+            { filter: 'brightness(1) drop-shadow(0 0 0 rgba(244,180,0,0))' },
+          ],
+          { duration: 1400, easing: 'ease-in-out' }
+        );
+        stopLoop();
+        window.setTimeout(() => {
+          resetCards();
+          idx = 0;
+          if (visible) startLoop();
+        }, 2600);
+        return;
+      }
+
+      const card = cards[idx];
+      idx += 1;
       if (card) throwArrow(card, shield);
     }
 
+    let visible = false;
     function startLoop() {
       if (timerId !== null) return;
-      window.setTimeout(fireNext, 280);
-      timerId = window.setInterval(fireNext, 1050);
+      window.setTimeout(fireNext, 250);
+      timerId = window.setInterval(fireNext, 950);
     }
 
     function stopLoop() {
@@ -440,16 +576,15 @@ const allThreats = [
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver(
         (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            startLoop();
-          } else {
-            stopLoop();
-          }
+          visible = entries.some((e) => e.isIntersecting);
+          if (visible) startLoop();
+          else stopLoop();
         },
         { threshold: 0.12 }
       );
       obs.observe(sec);
     } else {
+      visible = true;
       startLoop();
     }
   }

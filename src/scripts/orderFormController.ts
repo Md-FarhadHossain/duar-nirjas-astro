@@ -139,11 +139,13 @@ export function initKitafaOrderPage() {
   const formErrorBox = document.getElementById('form-error-box');
 
   const deliveryCardCharge = document.getElementById('delivery-card-charge');
+  const summaryBookLabel = document.getElementById('summary-book-label');
   const summaryBookPrice = document.getElementById('summary-book-price');
   const summaryAddonRow = document.getElementById('summary-addon-row');
   const summaryAddonPrice = document.getElementById('summary-addon-price');
   const summaryDeliveryPrice = document.getElementById('summary-delivery-price');
   const summaryTotalPrice = document.getElementById('summary-total-price');
+  const qtySavingsNudge = document.getElementById('qty-savings-nudge');
 
   const heroCtaPrice = document.getElementById('hero-cta-price');
   const stickyBar = document.getElementById('sticky-mobile-cta');
@@ -239,14 +241,43 @@ export function initKitafaOrderPage() {
       includeAddon = false;
     }
 
-    const deliveryDisplay = pricing.shippingCost === 0 ? 'ফ্রি' : formatBdt(pricing.shippingCost);
+    const deliveryChargeText = formatBdt(OFFER_CONFIG.deliveryOptions[0]?.charge ?? 49);
 
     if (deliveryCardCharge) {
-      deliveryCardCharge.textContent = deliveryDisplay;
-      deliveryCardCharge.className =
-        pricing.shippingCost === 0 ? 'font-bold text-green-600' : 'font-bold text-gray-700';
+      if (pricing.shippingCost === 0) {
+        deliveryCardCharge.innerHTML = `<s class="text-gray-400 font-normal mr-1.5">${deliveryChargeText}</s>ফ্রি`;
+        deliveryCardCharge.className = 'font-bold text-green-600';
+      } else {
+        deliveryCardCharge.textContent = formatBdt(pricing.shippingCost);
+        deliveryCardCharge.className = 'font-bold text-gray-700';
+      }
     }
-    if (summaryBookPrice) summaryBookPrice.textContent = formatBdt(pricing.bookSubtotal);
+    if (summaryBookLabel) {
+      summaryBookLabel.textContent =
+        pricing.quantity > 1
+          ? `বই মূল্য (${toBengaliDigits(pricing.quantity)} কপি):`
+          : 'বই মূল্য:';
+    }
+    if (summaryBookPrice) {
+      if (pricing.bookDiscount > 0) {
+        summaryBookPrice.innerHTML = `<s class="text-gray-400 font-normal mr-1.5">${formatBdt(pricing.baseSubtotal)}</s>${formatBdt(pricing.bookSubtotal)}`;
+      } else {
+        summaryBookPrice.textContent = formatBdt(pricing.bookSubtotal);
+      }
+    }
+    if (qtySavingsNudge) {
+      if (pricing.quantity === 1) {
+        qtySavingsNudge.innerHTML =
+          '💡 ২ কপি নিলেই <span class="text-[#16A34A]">ডেলিভারি ফ্রি — মাত্র ৳৬৯৯</span> (৳৫০ সাশ্রয়)! ট্যাপ করুন &rarr;';
+        qtySavingsNudge.dataset.upgradeTo = 'copy-2';
+      } else if (pricing.quantity === 3) {
+        qtySavingsNudge.innerHTML = `🎉 সেরা অফার! ১,০০০ টাকার নিচেই ৩ কপি — <span class="text-[#16A34A]">ফ্রি ডেলিভারিসহ মাত্র ৳৯৯৯</span> (${formatBdt(pricing.totalSaved)} সাশ্রয়)!`;
+        delete qtySavingsNudge.dataset.upgradeTo;
+      } else {
+        qtySavingsNudge.innerHTML = `🎉 ${toBengaliDigits(pricing.quantity)} কপিতে <span class="text-[#16A34A]">ফ্রি ডেলিভারিসহ মাত্র ${formatBdt(pricing.totalValue)}</span> — মোট ${formatBdt(pricing.totalSaved)} সাশ্রয়!`;
+        delete qtySavingsNudge.dataset.upgradeTo;
+      }
+    }
     if (summaryAddonRow && summaryAddonPrice) {
       if (pricing.addonIncluded) {
         summaryAddonRow.hidden = false;
@@ -256,11 +287,20 @@ export function initKitafaOrderPage() {
       }
     }
     if (summaryDeliveryPrice) {
-      summaryDeliveryPrice.textContent = deliveryDisplay;
-      summaryDeliveryPrice.className =
-        pricing.shippingCost === 0 ? 'text-lg font-bold text-green-600' : 'text-lg font-medium';
+      if (pricing.shippingCost === 0) {
+        summaryDeliveryPrice.innerHTML = `<s class="text-gray-400 font-normal mr-1.5">${deliveryChargeText}</s>ফ্রি`;
+        summaryDeliveryPrice.className = 'text-lg font-bold text-green-600';
+      } else {
+        summaryDeliveryPrice.textContent = formatBdt(pricing.shippingCost);
+        summaryDeliveryPrice.className = 'text-lg font-medium';
+      }
     }
-    if (summaryTotalPrice) summaryTotalPrice.textContent = formatBdt(pricing.totalValue);
+    if (summaryTotalPrice) {
+      summaryTotalPrice.innerHTML =
+        pricing.totalSaved > 0
+          ? `<span class="text-xs sm:text-sm font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded-full mr-1.5">${formatBdt(pricing.totalSaved)} সাশ্রয়</span>${formatBdt(pricing.totalValue)}`
+          : formatBdt(pricing.totalValue);
+    }
     if (submitLabel && !isSubmitting) {
       submitLabel.textContent = `অর্ডার করুন ${formatBdt(pricing.totalValue)}`;
     }
@@ -386,6 +426,12 @@ export function initKitafaOrderPage() {
       const pkgId = btn.dataset.selectPackage;
       if (pkgId) selectPackage(pkgId);
     });
+  });
+
+  // Clicking the 1-copy savings nudge immediately upgrades to 2 copies!
+  qtySavingsNudge?.addEventListener('click', () => {
+    const targetPkg = qtySavingsNudge.dataset.upgradeTo;
+    if (targetPkg) selectPackage(targetPkg);
   });
 
   addonCheckbox?.addEventListener('change', () => {

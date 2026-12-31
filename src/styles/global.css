@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 @font-face {
+  font-family: "Ekkushe Lalshalu";
+  src: url("/ekkushe-lalshalu.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Kohinoor Comforta";
   src: url("/Kohinoor_Comforta.ttf") format("truetype");
   font-weight: 400 700;
@@ -23,7 +31,7 @@
   --text-muted: #4B5563;
   --border: #DCE7E4;
   --font-body: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Kohinoor Comforta", "Noto Serif Bengali", "Hind Siliguri", serif;
+  --font-display: "Ekkushe Lalshalu", "Hind Siliguri", system-ui, sans-serif;
 }
 
 @theme inline {
@@ -123,6 +131,36 @@ body {
   min-height: 52px;
   line-height: 1.25;
   filter: drop-shadow(0 2px 6px rgba(0, 87, 78, 0.18));
+}
+
+/* Compact 1–5 Copy Quantity Selector Tiles */
+.qty-pill-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 0.25rem 0.55rem;
+  border-radius: 10px;
+  border: 2px solid #DCE7E4;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease, transform 100ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.qty-pill-btn:hover {
+  border-color: #0F6E66;
+}
+
+.qty-pill-btn:active {
+  transform: scale(0.96);
+}
+
+.qty-pill-btn[data-selected="true"] {
+  border-color: #16A34A;
+  background-color: #ECFDF5;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
 }
 
 /* Conversion Funnel Bundle Cards (Gold highlight matching book cartouche!) */

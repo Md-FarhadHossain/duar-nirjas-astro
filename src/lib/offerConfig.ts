@@ -106,10 +106,11 @@ export interface BookSpecRow {
 export const BOOK_SPECS: BookSpecRow[] = [
   { label: 'বইয়ের নাম', value: 'দু’আর নির্যাস (২৪ ঘণ্টার দোয়া ও জিকির)' },
   { label: 'মূল গ্রন্থকার', value: 'ইমাম আন-নববী (রহ.)' },
-  { label: 'অনুবাদ ও সম্পাদনা', value: 'মোহাম্মদ ফরহাদ' },
-  { label: 'প্রকাশক', value: 'ওরানোট প্রকাশনী' },
-  { label: 'পরিবেশনায়', value: 'কিতাফা (Kitafa)' },
-  { label: 'পৃষ্ঠা ও বাঁধাই', value: '২০৮ পৃষ্ঠা • পেপারব্যাক' },
+  { label: 'পৃষ্ঠা', value: '২০৮ পৃষ্ঠা' },
+  { label: 'কভার', value: 'পেপারব্যাক' },
+  { label: 'ক্যাটাগরি', value: 'ইসলামিক / দু’আ ও যিকির' },
+  { label: 'প্রকাশনী', value: 'ওরানোট প্রকাশনী' },
+  { label: 'ভাষা', value: 'বাংলা ও আরবি (উচ্চারণ ও অর্থসহ)' },
 ];
 
 export interface BookHighlightItem {

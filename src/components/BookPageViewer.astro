@@ -21,13 +21,7 @@ const totalBn = toBengaliDigits(pages.length);
     <div id="book-viewer-track" class="book-viewer-track bg-white">
       {pages.map((page, index) => (
         <div class="book-viewer-slide flex items-center justify-center">
-          <button
-            type="button"
-            data-zoom-src={page.src}
-            data-zoom-alt={page.alt}
-            aria-label={`${page.label} বড় করে দেখুন`}
-            class="w-full aspect-[148/210] bg-white border-0 p-0 cursor-zoom-in flex items-center justify-center"
-          >
+          <div class="w-full aspect-[148/210] bg-white flex items-center justify-center">
             <img
               src={page.src}
               alt={page.alt}
@@ -35,9 +29,10 @@ const totalBn = toBengaliDigits(pages.length);
               height="1273"
               loading={index < 2 ? 'eager' : 'lazy'}
               decoding="async"
-              class="w-full h-full object-contain block"
+              draggable="false"
+              class="w-full h-full object-contain block pointer-events-none"
             />
-          </button>
+          </div>
         </div>
       ))}
     </div>
@@ -82,31 +77,6 @@ const totalBn = toBengaliDigits(pages.length);
   </div>
 </div>
 
-<!-- Fullscreen Tap-to-Zoom Lightbox (for easy reading of Arabic & Bengali on mobile) -->
-<div
-  id="book-zoom-lightbox"
-  hidden
-  role="dialog"
-  aria-modal="true"
-  aria-label="পৃষ্ঠা বড় করে দেখা"
-  class="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-3 sm:p-6"
->
-  <button
-    id="book-zoom-close"
-    type="button"
-    aria-label="বন্ধ করুন"
-    class="fixed top-4 right-4 z-[105] w-11 h-11 rounded-full bg-white text-gray-900 font-bold text-2xl leading-none shadow-lg border-0 cursor-pointer flex items-center justify-center"
-  >
-    &times;
-  </button>
-  <img
-    id="book-zoom-img"
-    src=""
-    alt=""
-    class="max-w-full max-h-[92vh] w-auto h-auto object-contain rounded-lg bg-white shadow-2xl"
-  />
-</div>
-
 <script>
   const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
   const toBn = (n: number) => String(n).replace(/\d/g, (d) => BN_DIGITS[Number(d)] ?? d);
@@ -115,12 +85,7 @@ const totalBn = toBengaliDigits(pages.length);
   const prevBtn = document.getElementById('viewer-prev-btn') as HTMLButtonElement | null;
   const nextBtn = document.getElementById('viewer-next-btn') as HTMLButtonElement | null;
   const currentNumEl = document.getElementById('viewer-current-num');
-  const labelEl = document.getElementById('viewer-page-label');
   const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-goto-slide]'));
-
-  const lightbox = document.getElementById('book-zoom-lightbox');
-  const lightboxImg = document.getElementById('book-zoom-img') as HTMLImageElement | null;
-  const lightboxClose = document.getElementById('book-zoom-close');
 
   if (track && dots.length > 0) {
     let activeIndex = 0;
@@ -129,8 +94,6 @@ const totalBn = toBengaliDigits(pages.length);
       const clamped = Math.max(0, Math.min(dots.length - 1, index));
       activeIndex = clamped;
       if (currentNumEl) currentNumEl.textContent = toBn(clamped + 1);
-      const label = dots[clamped]?.dataset.slideLabel;
-      if (labelEl && label) labelEl.textContent = label;
       if (prevBtn) prevBtn.disabled = clamped === 0;
       if (nextBtn) nextBtn.disabled = clamped === dots.length - 1;
 
@@ -177,32 +140,4 @@ const totalBn = toBengaliDigits(pages.length);
 
     updateUI(0);
   }
-
-  // Lightbox zoom handlers
-  const closeLightbox = () => {
-    if (!lightbox) return;
-    lightbox.hidden = true;
-    document.body.style.overflow = '';
-  };
-
-  document.querySelectorAll<HTMLButtonElement>('[data-zoom-src]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const src = btn.dataset.zoomSrc;
-      const alt = btn.dataset.zoomAlt || '';
-      if (src && lightbox && lightboxImg) {
-        lightboxImg.src = src;
-        lightboxImg.alt = alt;
-        lightbox.hidden = false;
-        document.body.style.overflow = 'hidden';
-      }
-    });
-  });
-
-  lightboxClose?.addEventListener('click', closeLightbox);
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox();
-  });
 </script>

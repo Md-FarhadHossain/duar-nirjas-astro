@@ -85,7 +85,7 @@ body {
   pointer-events: none;
 }
 
-.cover-surface > * {
+.cover-surface>* {
   position: relative;
   z-index: 1;
 }
@@ -108,7 +108,7 @@ body {
   pointer-events: none;
 }
 
-.cover-tint-surface > * {
+.cover-tint-surface>* {
   position: relative;
   z-index: 1;
 }
@@ -283,7 +283,7 @@ details.funnel-accordion[open] summary .acc-plus {
   padding-bottom: 0.5rem;
 }
 
-.preview-rail > * {
+.preview-rail>* {
   flex: 0 0 80%;
   scroll-snap-align: start;
 }
@@ -295,7 +295,8 @@ details.funnel-accordion[open] summary .acc-plus {
     overflow-x: visible;
     padding-bottom: 0;
   }
-  .preview-rail > * {
+
+  .preview-rail>* {
     flex: auto;
   }
 }
@@ -322,33 +323,24 @@ details.funnel-accordion[open] summary .acc-plus {
   scroll-snap-stop: always;
 }
 
-/* Sticky mobile bottom CTA */
+/* Floating Centered Sticky Order Button (exact replica of old StickyOrderButton.jsx) */
 .sticky-mobile-bar {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
-  z-index: 40;
-  background-color: #FFFFFF;
-  border-top: 2px solid #0F6E66;
-  box-shadow: 0 -6px 20px rgba(0, 87, 78, 0.12);
-  padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
-  transform: translateY(110%);
-  opacity: 0;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: flex;
+  justify-content: center;
   pointer-events: none;
-  transition: transform 200ms ease, opacity 200ms ease;
+  transform: translateY(2.5rem);
+  opacity: 0;
+  transition: transform 300ms ease, opacity 300ms ease;
 }
 
 .sticky-mobile-bar[data-visible="true"] {
   transform: translateY(0);
   opacity: 1;
-  pointer-events: auto;
-}
-
-@media (min-width: 768px) {
-  .sticky-mobile-bar {
-    display: none;
-  }
 }
 
 /* Fixed right-side CALL NOW button (shows on scroll, hides in #order form) */

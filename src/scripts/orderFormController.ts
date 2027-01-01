@@ -138,14 +138,13 @@ export function initKitafaOrderPage() {
   const submitLabel = document.getElementById('order-submit-label');
   const formErrorBox = document.getElementById('form-error-box');
 
-  const deliveryCardCharge = document.getElementById('delivery-card-charge');
   const summaryBookLabel = document.getElementById('summary-book-label');
   const summaryBookPrice = document.getElementById('summary-book-price');
   const summaryAddonRow = document.getElementById('summary-addon-row');
   const summaryAddonPrice = document.getElementById('summary-addon-price');
   const summaryDeliveryPrice = document.getElementById('summary-delivery-price');
   const summaryTotalPrice = document.getElementById('summary-total-price');
-  const qtySavingsNudge = document.getElementById('qty-savings-nudge');
+  const qtyOfferStatus = document.getElementById('qty-offer-status');
 
   const heroCtaPrice = document.getElementById('hero-cta-price');
   const stickyBar = document.getElementById('sticky-mobile-cta');
@@ -243,15 +242,6 @@ export function initKitafaOrderPage() {
 
     const deliveryChargeText = formatBdt(OFFER_CONFIG.deliveryOptions[0]?.charge ?? 49);
 
-    if (deliveryCardCharge) {
-      if (pricing.shippingCost === 0) {
-        deliveryCardCharge.innerHTML = `<s class="text-gray-400 font-normal mr-1.5">${deliveryChargeText}</s>ফ্রি`;
-        deliveryCardCharge.className = 'font-bold text-green-600';
-      } else {
-        deliveryCardCharge.textContent = formatBdt(pricing.shippingCost);
-        deliveryCardCharge.className = 'font-bold text-gray-700';
-      }
-    }
     if (summaryBookLabel) {
       summaryBookLabel.textContent =
         pricing.quantity > 1
@@ -265,17 +255,11 @@ export function initKitafaOrderPage() {
         summaryBookPrice.textContent = formatBdt(pricing.bookSubtotal);
       }
     }
-    if (qtySavingsNudge) {
+    if (qtyOfferStatus) {
       if (pricing.quantity === 1) {
-        qtySavingsNudge.innerHTML =
-          '💡 ২ কপি নিলেই <span class="text-[#16A34A]">ডেলিভারি ফ্রি — মাত্র ৳৬৯৯</span> (৳৫০ সাশ্রয়)! ট্যাপ করুন &rarr;';
-        qtySavingsNudge.dataset.upgradeTo = 'copy-2';
-      } else if (pricing.quantity === 3) {
-        qtySavingsNudge.innerHTML = `🎉 সেরা অফার! ১,০০০ টাকার নিচেই ৩ কপি — <span class="text-[#16A34A]">ফ্রি ডেলিভারিসহ মাত্র ৳৯৯৯</span> (${formatBdt(pricing.totalSaved)} সাশ্রয়)!`;
-        delete qtySavingsNudge.dataset.upgradeTo;
+        qtyOfferStatus.textContent = '২+ কপিতে ফ্রি ডেলিভারি ও ছাড়';
       } else {
-        qtySavingsNudge.innerHTML = `🎉 ${toBengaliDigits(pricing.quantity)} কপিতে <span class="text-[#16A34A]">ফ্রি ডেলিভারিসহ মাত্র ${formatBdt(pricing.totalValue)}</span> — মোট ${formatBdt(pricing.totalSaved)} সাশ্রয়!`;
-        delete qtySavingsNudge.dataset.upgradeTo;
+        qtyOfferStatus.textContent = `✓ ফ্রি ডেলিভারি • ${formatBdt(pricing.totalSaved)} সাশ্রয়!`;
       }
     }
     if (summaryAddonRow && summaryAddonPrice) {
@@ -426,12 +410,6 @@ export function initKitafaOrderPage() {
       const pkgId = btn.dataset.selectPackage;
       if (pkgId) selectPackage(pkgId);
     });
-  });
-
-  // Clicking the 1-copy savings nudge immediately upgrades to 2 copies!
-  qtySavingsNudge?.addEventListener('click', () => {
-    const targetPkg = qtySavingsNudge.dataset.upgradeTo;
-    if (targetPkg) selectPackage(targetPkg);
   });
 
   addonCheckbox?.addEventListener('change', () => {

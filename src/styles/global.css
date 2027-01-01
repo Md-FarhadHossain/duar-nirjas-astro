@@ -133,18 +133,19 @@ body {
   filter: drop-shadow(0 2px 6px rgba(0, 87, 78, 0.18));
 }
 
-/* Ultra-Sleek Compact 1–5 Copy Quantity Selector Pills */
+/* Compact 1–5 Copy Quantity Selector Tiles */
 .qty-pill-btn {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 44px;
-  border-radius: 8px;
-  border: 1.5px solid #D1D5DB;
+  padding: 0.65rem 0.25rem 0.55rem;
+  border-radius: 10px;
+  border: 2px solid #DCE7E4;
   background: #FFFFFF;
-  color: #1F2937;
   cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 100ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease, transform 100ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -153,14 +154,13 @@ body {
 }
 
 .qty-pill-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
 .qty-pill-btn[data-selected="true"] {
-  border-color: #00574E;
-  background-color: #00574E;
-  color: #FFFFFF;
-  box-shadow: 0 3px 10px rgba(0, 87, 78, 0.25);
+  border-color: #16A34A;
+  background-color: #ECFDF5;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
 }
 
 /* Conversion Funnel Bundle Cards (Gold highlight matching book cartouche!) */

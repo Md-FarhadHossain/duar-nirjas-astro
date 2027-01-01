@@ -9,27 +9,24 @@ const { pages } = Astro.props;
 const totalBn = toBengaliDigits(pages.length);
 ---
 
-<div id="book-page-viewer" class="w-full max-w-[460px] mx-auto select-none">
-  <!-- Main A5/A4 Portrait Book Reader Frame (1 : 1.414) -->
-  <div class="relative rounded-2xl border-2 border-[#0F6E66]/25 bg-white shadow-xl overflow-hidden">
-    <!-- Top Reader Header Bar -->
-    <div class="flex items-center justify-between px-4 py-2.5 bg-[#F2F9F7] border-b border-[#DCE7E4] text-sm font-bold text-[#00574E]">
-      <span id="viewer-page-label">{pages[0]?.label || 'প্রচ্ছদ'}</span>
-      <span class="px-2.5 py-0.5 rounded-full bg-[#00574E] text-white text-xs font-extrabold">
-        <span id="viewer-current-num">১</span> / {totalBn}
-      </span>
-    </div>
+<div id="book-page-viewer" class="w-full max-w-md mx-auto select-none">
+  <!-- Clean A5/A4 Book Reader Card (matches proven PageSwiper simplicity — no top/bottom clutter!) -->
+  <div class="relative rounded-xl border border-gray-200 bg-white shadow-xl overflow-hidden">
+    <!-- Subtle floating page counter badge in top-right corner -->
+    <span class="pointer-events-none absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-black/55 text-white text-xs font-bold">
+      <span id="viewer-current-num">১</span> / {totalBn}
+    </span>
 
     <!-- Horizontal Swipe Track -->
-    <div id="book-viewer-track" class="book-viewer-track bg-[#F8FAF9]">
+    <div id="book-viewer-track" class="book-viewer-track bg-white">
       {pages.map((page, index) => (
-        <div class="book-viewer-slide p-2 sm:p-3 flex items-center justify-center">
+        <div class="book-viewer-slide flex items-center justify-center">
           <button
             type="button"
             data-zoom-src={page.src}
             data-zoom-alt={page.alt}
             aria-label={`${page.label} বড় করে দেখুন`}
-            class="w-full aspect-[148/210] bg-white rounded-lg overflow-hidden border border-gray-200 shadow-xs p-0 cursor-zoom-in flex items-center justify-center"
+            class="w-full aspect-[148/210] bg-white border-0 p-0 cursor-zoom-in flex items-center justify-center"
           >
             <img
               src={page.src}
@@ -50,7 +47,7 @@ const totalBn = toBengaliDigits(pages.length);
       id="viewer-prev-btn"
       type="button"
       aria-label="আগের পৃষ্ঠা"
-      class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#00574E]/85 hover:bg-[#00574E] text-white shadow-md flex items-center justify-center border border-white/30 cursor-pointer transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
+      class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white shadow-md flex items-center justify-center border-0 cursor-pointer transition-opacity disabled:opacity-25 disabled:cursor-not-allowed"
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="15 18 9 12 15 6" />
@@ -61,18 +58,12 @@ const totalBn = toBengaliDigits(pages.length);
       id="viewer-next-btn"
       type="button"
       aria-label="পরের পৃষ্ঠা"
-      class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#00574E]/85 hover:bg-[#00574E] text-white shadow-md flex items-center justify-center border border-white/30 cursor-pointer transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
+      class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white shadow-md flex items-center justify-center border-0 cursor-pointer transition-opacity disabled:opacity-25 disabled:cursor-not-allowed"
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="9 18 15 12 9 6" />
       </svg>
     </button>
-
-    <!-- Bottom Helper Strip + Quick Prev/Next Controls -->
-    <div class="flex items-center justify-between gap-2 px-4 py-2.5 bg-[#F2F9F7] border-t border-[#DCE7E4] text-xs sm:text-sm text-gray-600">
-      <span class="font-medium">👆 বড় করে পড়তে পৃষ্ঠায় ট্যাপ করুন</span>
-      <span class="font-semibold text-[#00574E]">ডানে-বামে সোয়াইপ করুন &harr;</span>
-    </div>
   </div>
 
   <!-- Compact Scrollable Thumbnail/Number Dots -->

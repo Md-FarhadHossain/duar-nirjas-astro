@@ -5,7 +5,7 @@ import { orders, partialOrders } from '@/lib/db/schema';
 import { parseAddress } from '@/lib/addressParser';
 import { sendConfirmationSMS } from '@/lib/smsProvider';
 import { detectGenderWithTimeout } from '@/lib/genderDetector';
-import { getEnv } from '@/lib/env';
+import { getEnv, getMetaPixelId } from '@/lib/env';
 import { BOOK_INFO } from '@/lib/offerConfig';
 import {
   POST_ID,
@@ -180,8 +180,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
       .returning({ id: orders.id, orderId: orders.orderId, gender: orders.gender });
 
     const createdOrder = inserted[0];
-    const pixelId = getEnv('FB_PIXEL_ID') || getEnv('PUBLIC_FB_PIXEL_ID');
-    const accessToken = getEnv('FB_ACCESS_TOKEN');
+    const pixelId = getMetaPixelId();
+    const accessToken = getEnv('FB_ACCESS_TOKEN')?.trim();
     const canSendServerPurchase = Boolean(pixelId && accessToken && createdOrder?.orderId);
 
     // 4. Non-blocking background tasks via Cloudflare ctx.waitUntil():

@@ -19,3 +19,16 @@ export function getEnv(key: string): string | undefined {
 
   return undefined;
 }
+
+/**
+ * Resolves the active Meta Pixel ID live at runtime from Cloudflare
+ * "Runtime variables and secrets" (`FB_PIXEL_ID` or `PUBLIC_FB_PIXEL_ID`),
+ * keeping Browser Pixel and Server CAPI 100% synchronized without rebuilding.
+ */
+export function getMetaPixelId(): string {
+  return (
+    getEnv('FB_PIXEL_ID')?.trim() ||
+    getEnv('PUBLIC_FB_PIXEL_ID')?.trim() ||
+    '1639363086781557'
+  );
+}

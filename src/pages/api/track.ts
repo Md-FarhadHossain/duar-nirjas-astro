@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getEnv } from '@/lib/env';
+import { getEnv, getMetaPixelId } from '@/lib/env';
 
 export const prerender = false;
 
@@ -128,8 +128,8 @@ export const POST: APIRoute = async ({ request }) => {
       ...(testEventCode ? { test_event_code: testEventCode } : {}),
     };
 
-    const pixelId = getEnv('FB_PIXEL_ID') || getEnv('PUBLIC_FB_PIXEL_ID');
-    const accessToken = getEnv('FB_ACCESS_TOKEN');
+    const pixelId = getMetaPixelId();
+    const accessToken = getEnv('FB_ACCESS_TOKEN')?.trim();
 
     if (!pixelId || !accessToken) {
       console.error('[CAPI] Missing FB_PIXEL_ID or FB_ACCESS_TOKEN in Cloudflare Secrets / .dev.vars');

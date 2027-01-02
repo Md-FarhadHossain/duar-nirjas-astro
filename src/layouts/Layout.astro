@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import { BOOK_INFO } from '@/lib/offerConfig';
+import { getMetaPixelId } from '@/lib/env';
 
 interface Props {
   title?: string;
@@ -14,13 +15,10 @@ const {
   isLandingPage = false,
 } = Astro.props;
 
-// Meta Pixel ID comes from env (`PUBLIC_FB_PIXEL_ID` or `FB_PIXEL_ID`), never exposing private CAPI tokens.
-const fbPixelId =
-  import.meta.env.PUBLIC_FB_PIXEL_ID ||
-  import.meta.env.FB_PIXEL_ID ||
-  process.env.PUBLIC_FB_PIXEL_ID ||
-  process.env.FB_PIXEL_ID ||
-  '28332096559739173';
+// Read Meta Pixel ID LIVE at runtime from Cloudflare "Runtime variables and secrets"
+// (`FB_PIXEL_ID` / `PUBLIC_FB_PIXEL_ID`) so secret changes take effect immediately without rebuilding.
+const fbPixelId = getMetaPixelId();
+Astro.response.headers.set('Cache-Control', 'private, no-cache, no-store, must-revalidate');
 ---
 
 <!doctype html>

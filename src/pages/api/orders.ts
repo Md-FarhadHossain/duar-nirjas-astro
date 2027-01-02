@@ -60,6 +60,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       deviceId?: string;
       eventSourceUrl?: string;
       testEventCode?: string;
+      isRecoveredOrder?: boolean;
       purchaseCount?: number;
       clientInfo?: Record<string, unknown> & {
         deviceId?: string;
@@ -182,7 +183,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const createdOrder = inserted[0];
     const pixelId = getMetaPixelId();
     const accessToken = getEnv('FB_ACCESS_TOKEN')?.trim();
-    const canSendServerPurchase = Boolean(pixelId && accessToken && createdOrder?.orderId);
+    // Normal storefront orders fire 1 Browser + 1 Server Purchase simultaneously on `/thank-you`
+    // (guaranteeing clean 1:1 Browser=Processed + Server=Deduplicated pairing in Meta).
+    // Only fire direct `/api/orders` CAPI Purchase for backend-recovered abandoned orders where no browser `/thank-you` loads.
+    const canSendServerPurchase = Boolean(
+      data.isRecoveredOrder && pixelId && accessToken && createdOrder?.orderId
+    );
 
     // 4. Non-blocking background tasks via Cloudflare ctx.waitUntil():
     //    (a) Server-Side Meta CAPI Purchase (event_id: `purchase_${orderId}`)

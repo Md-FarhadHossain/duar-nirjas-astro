@@ -1,0 +1,395 @@
+---
+import {
+  BOOK_INFO,
+  READER_COMMENT_REVIEWS,
+  READER_REVIEW_PHOTOS,
+  type ReaderCommentReview,
+} from '@/lib/offerConfig';
+
+// Top strip: first 3 shown on mobile (first 5 on sm+), plus the "+৩৫ আরও ছবি" trigger tile
+const mobilePreviewPhotos = READER_REVIEW_PHOTOS.slice(0, 3);
+const desktopExtraPreviewPhotos = READER_REVIEW_PHOTOS.slice(3, 5);
+const triggerCoverPhoto = READER_REVIEW_PHOTOS[5];
+const remainingGalleryPhotos = READER_REVIEW_PHOTOS.slice(6);
+
+const initialComments = READER_COMMENT_REVIEWS.filter((r) => r.initiallyVisible);
+const extraComments = READER_COMMENT_REVIEWS.filter((r) => !r.initiallyVisible);
+
+const avatarToneClasses: Record<ReaderCommentReview['avatarTone'], string> = {
+  teal: 'bg-[#E6F4F1] text-[#00574E] border-[#B8DFD8]',
+  amber: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]',
+  emerald: 'bg-[#DCFCE7] text-[#166534] border-[#BBF7D0]',
+  rose: 'bg-[#FCE7F3] text-[#9D174D] border-[#FBCFE8]',
+  slate: 'bg-[#E0F2FE] text-[#075985] border-[#BAE6FD]',
+};
+---
+
+<section
+  id="reader-reviews"
+  aria-label="পাঠকদের ছবি ও মতামত"
+  class="bg-white py-9 sm:py-12 border-b border-[#DCE7E4]"
+>
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- Minimal Section Heading + Verified Trust Summary -->
+    <div class="text-center mb-6">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#111827] leading-tight m-0">
+        পাঠকদের হাতে ‘দু’আর নির্যাস’
+      </h2>
+      <div class="mt-2 inline-flex items-center gap-2 bg-[#F8FBF9] border border-[#DCE7E4] rounded-full px-3.5 py-1">
+        <span class="text-[#F59E0B] text-sm sm:text-base tracking-tight leading-none" aria-hidden="true">
+          ★★★★★
+        </span>
+        <span class="text-xs sm:text-sm font-bold text-[#00574E]">
+          ৪.৯/৫ &bull; ভেরিফাইড পাঠক রিভিউ
+        </span>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PART 1: COMPACT CUSTOMER PHOTO MOSAIC + “+৩৫ আরও ছবি” TILE         -->
+    <!-- =================================================================== -->
+    <div class="mb-6 bg-[#F7FAF9] border border-[#DCE7E4] rounded-2xl p-3 sm:p-4">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <span class="text-sm sm:text-base font-bold text-[#00574E] flex items-center gap-1.5">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
+          পাঠকদের পাঠানো বাস্তব ছবি
+        </span>
+        <button
+          type="button"
+          data-toggle-review-gallery
+          aria-expanded="false"
+          aria-controls="expanded-review-gallery"
+          class="text-xs sm:text-sm font-bold text-[#0F6E66] hover:text-[#00574E] bg-transparent border-0 p-0 cursor-pointer underline underline-offset-2"
+        >
+          <span data-gallery-link-label>সব ছবি দেখুন (৩৫+)</span>
+        </button>
+      </div>
+
+      <!-- 4 columns on mobile, 6 columns on sm+ -->
+      <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">
+        {mobilePreviewPhotos.map((photo) => (
+          <button
+            type="button"
+            data-toggle-review-gallery
+            aria-label="পাঠকদের আরও ছবি দেখুন"
+            class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden border border-[#CFE2DD] bg-white p-0 cursor-pointer focus:outline-2 focus:outline-[#0F6E66]"
+          >
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-105"
+            />
+          </button>
+        ))}
+
+        {desktopExtraPreviewPhotos.map((photo) => (
+          <button
+            type="button"
+            data-toggle-review-gallery
+            aria-label="পাঠকদের আরও ছবি দেখুন"
+            class="hidden sm:block group relative aspect-[4/5] w-full rounded-xl overflow-hidden border border-[#CFE2DD] bg-white p-0 cursor-pointer focus:outline-2 focus:outline-[#0F6E66]"
+          >
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-105"
+            />
+          </button>
+        ))}
+
+        <!-- Last Tile: “+৩৫ আরও ছবি” Interactive Trigger -->
+        <button
+          type="button"
+          data-toggle-review-gallery
+          aria-expanded="false"
+          aria-controls="expanded-review-gallery"
+          class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden border border-[#0F6E66]/40 bg-[#003D36] p-0 cursor-pointer focus:outline-2 focus:outline-[#0F6E66]"
+        >
+          {triggerCoverPhoto && (
+            <img
+              src={triggerCoverPhoto.src}
+              alt={triggerCoverPhoto.alt}
+              width={triggerCoverPhoto.width}
+              height={triggerCoverPhoto.height}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-105"
+            />
+          )}
+          <div class="absolute inset-0 bg-[#002E29]/72 group-hover:bg-[#002E29]/80 transition-colors flex flex-col items-center justify-center text-white px-1 text-center">
+            <span data-gallery-tile-count class="text-xl sm:text-2xl font-extrabold leading-none tracking-tight text-[#FDE047]">
+              +৩৫
+            </span>
+            <span data-gallery-tile-text class="text-[11px] sm:text-xs font-bold mt-1 leading-tight">
+              আরও ছবি
+            </span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Inline Expandable Gallery (Zero dark popup modal — pure thumb-friendly grid!) -->
+      <div id="expanded-review-gallery" hidden class="mt-3 pt-3 border-t border-[#DCE7E4]">
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+          {remainingGalleryPhotos.map((photo) => (
+            <div class="aspect-[4/5] rounded-xl overflow-hidden border border-[#CFE2DD] bg-white">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover block"
+              />
+            </div>
+          ))}
+
+          <!-- Community Card for even more reader posts -->
+          <a
+            href={BOOK_INFO.communityUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="aspect-[4/5] rounded-xl border border-dashed border-[#0F6E66] bg-[#EAF6F4] hover:bg-[#DDF0EC] transition-colors flex flex-col items-center justify-center text-center p-2.5 no-underline text-[#00574E]"
+          >
+            <span class="text-lg sm:text-xl font-extrabold leading-none">আরও দেখুন</span>
+            <span class="text-[11px] sm:text-xs font-semibold mt-1 leading-snug text-[#0F6E66]">
+              কিতাফা পাঠক গ্রুপে &rarr;
+            </span>
+          </a>
+        </div>
+
+        <div class="mt-3 text-center">
+          <button
+            type="button"
+            data-toggle-review-gallery
+            class="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#CFE2DD] px-4 py-1.5 text-xs sm:text-sm font-bold text-[#00574E] hover:bg-[#EAF6F4] cursor-pointer transition-colors"
+          >
+            ছবিগুলো সংক্ষিপ্ত করুন &uarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PART 2: AUTHENTIC COMMENT-STYLE READER REVIEWS WITH ATTACHED PHOTOS -->
+    <!-- =================================================================== -->
+    <div class="space-y-3">
+      {initialComments.map((review) => (
+        <article class="bg-[#FCFDFD] rounded-2xl border border-[#DCE7E4] p-3.5 sm:p-4 shadow-[0_2px_8px_rgba(0,87,78,0.03)]">
+          <!-- Comment Author Header -->
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div
+                class={`w-9 h-9 rounded-full border font-extrabold text-sm flex items-center justify-center shrink-0 ${avatarToneClasses[review.avatarTone]}`}
+                aria-hidden="true"
+              >
+                {review.initials}
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 leading-tight">
+                  <span class="font-bold text-[15px] sm:text-base text-gray-900">
+                    {review.name}
+                  </span>
+                  <span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#15803D] bg-[#ECFDF5] border border-[#BBF7D0] px-1.5 py-0.5 rounded-full leading-none">
+                    ✓ ভেরিফাইড
+                  </span>
+                </div>
+                <div class="text-xs text-gray-500 leading-tight mt-0.5">
+                  {review.location} &bull; {review.meta}
+                </div>
+              </div>
+            </div>
+
+            <div class="text-[#F59E0B] text-xs sm:text-sm tracking-tight shrink-0" aria-label="৫ স্টার রেটিং">
+              ★★★★★
+            </div>
+          </div>
+
+          <!-- Comment Text -->
+          <p class="text-[15px] sm:text-base text-gray-700 leading-relaxed m-0 mb-2.5">
+            {review.text}
+          </p>
+
+          <!-- Attached Comment Photos (Tap to expand inline inside the comment!) -->
+          <div class="flex flex-wrap gap-2">
+            {review.photos.map((photo) => (
+              <button
+                type="button"
+                data-comment-photo
+                data-expanded="false"
+                aria-label="ছবিটি বড় করে দেখুন"
+                class="comment-photo-thumb rounded-lg overflow-hidden border border-[#CFE2DD] bg-gray-50 p-0 cursor-pointer transition-all"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover block"
+                />
+              </button>
+            ))}
+          </div>
+        </article>
+      ))}
+
+      <!-- Extra Comments (Expandable in 1 tap so default section stays sleek & short) -->
+      {extraComments.length > 0 && (
+        <div id="extra-reader-comments" hidden class="space-y-3">
+          {extraComments.map((review) => (
+            <article class="bg-[#FCFDFD] rounded-2xl border border-[#DCE7E4] p-3.5 sm:p-4 shadow-[0_2px_8px_rgba(0,87,78,0.03)]">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div
+                    class={`w-9 h-9 rounded-full border font-extrabold text-sm flex items-center justify-center shrink-0 ${avatarToneClasses[review.avatarTone]}`}
+                    aria-hidden="true"
+                  >
+                    {review.initials}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 leading-tight">
+                      <span class="font-bold text-[15px] sm:text-base text-gray-900">
+                        {review.name}
+                      </span>
+                      <span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#15803D] bg-[#ECFDF5] border border-[#BBF7D0] px-1.5 py-0.5 rounded-full leading-none">
+                        ✓ ভেরিফাইড
+                      </span>
+                    </div>
+                    <div class="text-xs text-gray-500 leading-tight mt-0.5">
+                      {review.location} &bull; {review.meta}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-[#F59E0B] text-xs sm:text-sm tracking-tight shrink-0" aria-label="৫ স্টার রেটিং">
+                  ★★★★★
+                </div>
+              </div>
+
+              <p class="text-[15px] sm:text-base text-gray-700 leading-relaxed m-0 mb-2.5">
+                {review.text}
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                {review.photos.map((photo) => (
+                  <button
+                    type="button"
+                    data-comment-photo
+                    data-expanded="false"
+                    aria-label="ছবিটি বড় করে দেখুন"
+                    class="comment-photo-thumb rounded-lg overflow-hidden border border-[#CFE2DD] bg-gray-50 p-0 cursor-pointer transition-all"
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-cover block"
+                    />
+                  </button>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+
+    {extraComments.length > 0 && (
+      <div class="mt-4 text-center">
+        <button
+          id="toggle-extra-comments-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="extra-reader-comments"
+          class="inline-flex items-center gap-1.5 rounded-full bg-[#F2F9F7] hover:bg-[#E4F3EF] border border-[#CFE2DD] px-5 py-2 text-sm font-bold text-[#00574E] cursor-pointer transition-colors"
+        >
+          <span id="toggle-extra-comments-label">আরও পাঠক মতামত দেখুন &darr;</span>
+        </button>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .comment-photo-thumb {
+    width: 72px;
+    height: 88px;
+  }
+
+  .comment-photo-thumb[data-expanded="true"] {
+    width: 210px;
+    height: 262px;
+  }
+</style>
+
+<script>
+  // Inline gallery toggle (+৩৫ আরও ছবি <-> সংক্ষিপ্ত করুন)
+  const galleryBox = document.getElementById('expanded-review-gallery');
+  const galleryTriggers = document.querySelectorAll<HTMLButtonElement>('[data-toggle-review-gallery]');
+  const linkLabel = document.querySelector<HTMLElement>('[data-gallery-link-label]');
+  const tileCount = document.querySelector<HTMLElement>('[data-gallery-tile-count]');
+  const tileText = document.querySelector<HTMLElement>('[data-gallery-tile-text]');
+
+  if (galleryBox) {
+    let galleryOpen = false;
+    const syncGallery = () => {
+      galleryBox.hidden = !galleryOpen;
+      galleryTriggers.forEach((btn) => {
+        if (btn.hasAttribute('aria-expanded')) {
+          btn.setAttribute('aria-expanded', galleryOpen ? 'true' : 'false');
+        }
+      });
+      if (linkLabel) {
+        linkLabel.textContent = galleryOpen ? 'সংক্ষিপ্ত করুন ↑' : 'সব ছবি দেখুন (৩৫+)';
+      }
+      if (tileCount && tileText) {
+        tileCount.textContent = galleryOpen ? '↑' : '+৩৫';
+        tileText.textContent = galleryOpen ? 'কম দেখুন' : 'আরও ছবি';
+      }
+    };
+
+    galleryTriggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        galleryOpen = !galleryOpen;
+        syncGallery();
+      });
+    });
+  }
+
+  // Inline comment photo tap-to-enlarge (no modal trap!)
+  document.querySelectorAll<HTMLButtonElement>('[data-comment-photo]').forEach((thumb) => {
+    thumb.addEventListener('click', () => {
+      const next = thumb.dataset.expanded !== 'true';
+      thumb.dataset.expanded = next ? 'true' : 'false';
+    });
+  });
+
+  // Extra comments toggle
+  const extraCommentsBox = document.getElementById('extra-reader-comments');
+  const extraCommentsBtn = document.getElementById('toggle-extra-comments-btn');
+  const extraCommentsLabel = document.getElementById('toggle-extra-comments-label');
+
+  if (extraCommentsBox && extraCommentsBtn && extraCommentsLabel) {
+    extraCommentsBtn.addEventListener('click', () => {
+      const willOpen = extraCommentsBox.hidden;
+      extraCommentsBox.hidden = !willOpen;
+      extraCommentsBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      extraCommentsLabel.textContent = willOpen
+        ? 'মতামত সংক্ষিপ্ত করুন ↑'
+        : 'আরও পাঠক মতামত দেখুন ↓';
+    });
+  }
+</script>

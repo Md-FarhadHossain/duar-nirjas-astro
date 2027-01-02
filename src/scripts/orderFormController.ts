@@ -145,7 +145,6 @@ export function initKitafaOrderPage() {
   const summaryAddonPrice = document.getElementById('summary-addon-price');
   const summaryDeliveryPrice = document.getElementById('summary-delivery-price');
   const summaryTotalPrice = document.getElementById('summary-total-price');
-  const qtySavingsNudge = document.getElementById('qty-savings-nudge');
 
   const heroCtaPrice = document.getElementById('hero-cta-price');
   const stickyBar = document.getElementById('sticky-mobile-cta');
@@ -263,19 +262,6 @@ export function initKitafaOrderPage() {
         summaryBookPrice.innerHTML = `<s class="text-gray-400 font-normal mr-1.5">${formatBdt(pricing.baseSubtotal)}</s>${formatBdt(pricing.bookSubtotal)}`;
       } else {
         summaryBookPrice.textContent = formatBdt(pricing.bookSubtotal);
-      }
-    }
-    if (qtySavingsNudge) {
-      if (pricing.quantity === 1) {
-        qtySavingsNudge.innerHTML =
-          '💡 ২ কপি নিলেই <span class="text-[#16A34A]">ডেলিভারি ফ্রি — মাত্র ৳৬৯৯</span> (৳৫০ সাশ্রয়)! ট্যাপ করুন &rarr;';
-        qtySavingsNudge.dataset.upgradeTo = 'copy-2';
-      } else if (pricing.quantity === 3) {
-        qtySavingsNudge.innerHTML = `🎉 সেরা অফার! ১,০০০ টাকার নিচেই ৩ কপি — <span class="text-[#16A34A]">ফ্রি ডেলিভারিসহ মাত্র ৳৯৯৯</span> (${formatBdt(pricing.totalSaved)} সাশ্রয়)!`;
-        delete qtySavingsNudge.dataset.upgradeTo;
-      } else {
-        qtySavingsNudge.innerHTML = `🎉 ${toBengaliDigits(pricing.quantity)} কপিতে <span class="text-[#16A34A]">ফ্রি ডেলিভারিসহ মাত্র ${formatBdt(pricing.totalValue)}</span> — মোট ${formatBdt(pricing.totalSaved)} সাশ্রয়!`;
-        delete qtySavingsNudge.dataset.upgradeTo;
       }
     }
     if (summaryAddonRow && summaryAddonPrice) {
@@ -426,12 +412,6 @@ export function initKitafaOrderPage() {
       const pkgId = btn.dataset.selectPackage;
       if (pkgId) selectPackage(pkgId);
     });
-  });
-
-  // Clicking the 1-copy savings nudge immediately upgrades to 2 copies!
-  qtySavingsNudge?.addEventListener('click', () => {
-    const targetPkg = qtySavingsNudge.dataset.upgradeTo;
-    if (targetPkg) selectPackage(targetPkg);
   });
 
   addonCheckbox?.addEventListener('change', () => {

@@ -104,13 +104,13 @@ export interface BookSpecRow {
 }
 
 export const BOOK_SPECS: BookSpecRow[] = [
-  { label: 'বইয়ের নাম', value: 'দু’আর নির্যাস (২৪ ঘণ্টার দোয়া ও জিকির)' },
-  { label: 'মূল গ্রন্থকার', value: 'ইমাম আন-নববী (রহ.)' },
-  { label: 'পৃষ্ঠা', value: '২০৮ পৃষ্ঠা' },
+  { label: 'বইয়ের নাম', value: 'দু’আর নির্যাস' },
+  { label: 'পৃষ্ঠা', value: '২০৮টি' },
   { label: 'কভার', value: 'পেপারব্যাক' },
+  { label: 'মূল গ্রন্থকার', value: 'ইমাম আন-নববী (রহ.)' },
   { label: 'ক্যাটাগরি', value: 'ইসলামিক / দু’আ ও যিকির' },
   { label: 'প্রকাশনী', value: 'ওরানোট প্রকাশনী' },
-  { label: 'ভাষা', value: 'বাংলা ও আরবি (উচ্চারণ ও অর্থসহ)' },
+  { label: 'ভাষা', value: 'বাংলা ও আরবি' },
 ];
 
 export interface BookHighlightItem {
@@ -239,6 +239,8 @@ export interface OfferPackage {
   quantity: number;
   price: number;
   regularPrice: number;
+  compareTotal?: number;
+  priceSubnote?: string;
   perCopyPrice: number;
   freeDelivery: boolean;
   badge?: string;
@@ -265,72 +267,77 @@ export const OFFER_CONFIG = {
   packages: [
     {
       id: 'copy-1',
-      shortTitle: '১ কপি',
+      shortTitle: '১ কপি বই',
       label: '১ কপি — দু’আর নির্যাস',
       quantity: 1,
       price: 350,
       regularPrice: 500,
+      priceSubnote: '+ ৳৪৯ ডেলিভারি',
       perCopyPrice: 350,
       freeDelivery: false,
-      subtitle: '১ কপি',
+      subtitle: 'নিজের প্রতিদিনের আমলের জন্য',
       gifts: [],
       enabled: true,
     },
     {
       id: 'copy-2',
-      shortTitle: '২ কপি',
+      shortTitle: '২ কপি বই',
       label: '২ কপি — দু’আর নির্যাস',
       quantity: 2,
       price: 699,
       regularPrice: 1000,
+      compareTotal: 749,
       perCopyPrice: 349.5,
       freeDelivery: true,
-      badge: 'ফ্রি ডেলি.',
+      badge: 'ফ্রি ডেলিভারি',
       badgeType: 'popular',
-      subtitle: 'ফ্রি ডেলিভারি (৳৫০ সাশ্রয়)',
+      subtitle: 'নিজের ও প্রিয়জনের জন্য • ৳৫০ সাশ্রয়',
       gifts: [],
       enabled: true,
     },
     {
       id: 'copy-3',
-      shortTitle: '৩ কপি',
+      shortTitle: '৩ কপি বই',
       label: '৩ কপি — দু’আর নির্যাস',
       quantity: 3,
       price: 999,
       regularPrice: 1500,
+      compareTotal: 1099,
       perCopyPrice: 333,
       freeDelivery: true,
-      badge: 'সেরা ডিল',
+      badge: 'সেরা ডিল • ৳১০০ ছাড়',
       badgeType: 'best',
-      subtitle: 'ফ্রি ডেলিভারিসহ মাত্র ৳৯৯৯ (৳১০০ সাশ্রয়)',
+      subtitle: 'পরিবার ও উপহারের জন্য • ফ্রি ডেলিভারি',
       gifts: [],
       enabled: true,
     },
     {
       id: 'copy-4',
-      shortTitle: '৪ কপি',
+      shortTitle: '৪ কপি বই',
       label: '৪ কপি — দু’আর নির্যাস',
       quantity: 4,
       price: 1299,
       regularPrice: 2000,
+      compareTotal: 1449,
       perCopyPrice: 324.75,
       freeDelivery: true,
       subtitle: 'ফ্রি ডেলিভারিসহ ৳১৫০ সাশ্রয়',
       gifts: [],
-      enabled: true,
+      enabled: false,
     },
     {
       id: 'copy-5',
-      shortTitle: '৫ কপি',
+      shortTitle: '৫ কপি বই',
       label: '৫ কপি — দু’আর নির্যাস',
       quantity: 5,
       price: 1599,
       regularPrice: 2500,
+      compareTotal: 1799,
       perCopyPrice: 319.8,
       freeDelivery: true,
       subtitle: 'ফ্রি ডেলিভারিসহ ৳২০০ সাশ্রয়',
       gifts: [],
-      enabled: true,
+      enabled: false,
     },
   ] as OfferPackage[],
 
@@ -494,5 +501,131 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'বইয়ে কোনো ত্রুটি থাকলে পরিবর্তন করা যাবে কি?',
     answer:
       'জি, ছাপাজনিত বা বাঁধাইজনিত কোনো ত্রুটি থাকলে কিতাফা হেল্পলাইন 01629-786168 নম্বরে যোগাযোগ করলে দ্রুত পরিবর্তনের ব্যবস্থা করা হবে।',
+  },
+];
+
+export interface ReaderReviewPhoto {
+  id: number;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+/**
+ * Curated, fast-loading WebP reader photos generated from `public/review-images/`.
+ */
+export const READER_REVIEW_PHOTOS: ReaderReviewPhoto[] = [
+  { id: 30, src: '/review-images-webp/30.webp', width: 640, height: 1138, alt: 'পাঠকের হাতে দু’আর নির্যাস — স্টিকি নোটসহ' },
+  { id: 25, src: '/review-images-webp/25.webp', width: 640, height: 853, alt: 'পাঠকের বারান্দায় দু’আর নির্যাস বই' },
+  { id: 27, src: '/review-images-webp/27.webp', width: 640, height: 992, alt: 'পাঠকের হাতে দু’আর নির্যাস' },
+  { id: 22, src: '/review-images-webp/22.webp', width: 640, height: 853, alt: 'প্রকৃতির মাঝে পাঠকের হাতে দু’আর নির্যাস' },
+  { id: 8, src: '/review-images-webp/8.webp', width: 640, height: 853, alt: 'সকালের রোদে দু’আর নির্যাস বই' },
+  { id: 31, src: '/review-images-webp/31.webp', width: 640, height: 640, alt: 'পড়ার টেবিলে ল্যাপটপের পাশে দু’আর নির্যাস' },
+  { id: 36, src: '/review-images-webp/36.webp', width: 640, height: 480, alt: 'রাতের পড়ার টেবিলে দু’আর নির্যাস' },
+  { id: 20, src: '/review-images-webp/20.webp', width: 640, height: 1137, alt: 'টেবিলে কলমসহ দু’আর নির্যাস বই' },
+  { id: 4, src: '/review-images-webp/4.webp', width: 640, height: 853, alt: 'ছাদবাগানে পাঠকের হাতে দু’আর নির্যাস' },
+  { id: 3, src: '/review-images-webp/3.webp', width: 640, height: 1137, alt: 'বারান্দায় পাঠকের হাতে দু’আর নির্যাস' },
+  { id: 35, src: '/review-images-webp/35.webp', width: 640, height: 853, alt: 'ঘরের জানালার পাশে দু’আর নির্যাস' },
+  { id: 11, src: '/review-images-webp/11.webp', width: 640, height: 853, alt: 'ঘরে পাঠকের হাতে দু’আর নির্যাস' },
+  { id: 13, src: '/review-images-webp/13.webp', width: 640, height: 1236, alt: 'সন্ধ্যায় পাঠকের হাতে দু’আর নির্যাস' },
+  { id: 14, src: '/review-images-webp/14.webp', width: 640, height: 853, alt: 'বুকমার্কসহ দু’আর নির্যাস বই' },
+  { id: 17, src: '/review-images-webp/17.webp', width: 640, height: 853, alt: 'পাঠকের হাতে পেপারব্যাক দু’আর নির্যাস' },
+  { id: 33, src: '/review-images-webp/33.webp', width: 640, height: 853, alt: 'কাজের ফাঁকে দু’আর নির্যাস' },
+  { id: 2, src: '/review-images-webp/2.webp', width: 640, height: 853, alt: 'পাঠকের সংগ্রহে দু’আর নির্যাস' },
+  { id: 6, src: '/review-images-webp/6.webp', width: 640, height: 853, alt: 'বই হাতে পাঠকের ছবি' },
+  { id: 7, src: '/review-images-webp/7.webp', width: 640, height: 480, alt: 'বুকশেলফে দু’আর নির্যাস' },
+  { id: 12, src: '/review-images-webp/12.webp', width: 640, height: 853, alt: 'টেবিলে রাখা দু’আর নির্যাস বই' },
+  { id: 23, src: '/review-images-webp/23.webp', width: 640, height: 1137, alt: 'পড়ার টেবিলে দু’আর নির্যাস' },
+  { id: 29, src: '/review-images-webp/29.webp', width: 640, height: 853, alt: 'ব্যক্তিগত বুকশেলফে দু’আর নির্যাস' },
+  { id: 34, src: '/review-images-webp/34.webp', width: 640, height: 853, alt: 'স্টাডি ডেস্কে দু’আর নির্যাস' },
+];
+
+export interface ReaderCommentReview {
+  id: string;
+  name: string;
+  initials: string;
+  avatarTone: 'teal' | 'amber' | 'emerald' | 'rose' | 'slate';
+  location: string;
+  meta: string;
+  text: string;
+  photos: Array<{ src: string; alt: string }>;
+  initiallyVisible: boolean;
+}
+
+/**
+ * Editable demo comment-style reader reviews paired with real reader photos.
+ * Replace any name, location, or comment text anytime.
+ */
+export const READER_COMMENT_REVIEWS: ReaderCommentReview[] = [
+  {
+    id: 'rev-1',
+    name: 'মাহমুদুল হাসান',
+    initials: 'মা',
+    avatarTone: 'teal',
+    location: 'ঢাকা',
+    meta: '১ কপি নিয়েছেন',
+    text: 'আলহামদুলিল্লাহ, বইটা হাতে পেয়েই সকাল-সন্ধ্যা আর ঘুমের দু’আগুলোতে স্টিকি নোট লাগিয়ে রেখেছি। আরবি হরফের নিচে বিশুদ্ধ বাংলা উচ্চারণ আর সহজ অর্থ থাকায় প্রতিদিন নিয়মিত পড়তে খুব সুবিধা হচ্ছে।',
+    photos: [
+      { src: '/review-images-webp/30.webp', alt: 'স্টিকি নোট লাগানো দু’আর নির্যাস বই' },
+      { src: '/review-images-webp/14.webp', alt: 'পড়ার টেবিলে দু’আর নির্যাস' },
+    ],
+    initiallyVisible: true,
+  },
+  {
+    id: 'rev-2',
+    name: 'তানভীর আহমেদ',
+    initials: 'তা',
+    avatarTone: 'amber',
+    location: 'চট্টগ্রাম',
+    meta: '২ কপি নিয়েছেন',
+    text: 'নিজের জন্য আর আম্মুর জন্য ২ কপি অর্ডার করেছিলাম, ফ্রি ডেলিভারিতে খুব দ্রুত হাতে পেয়েছি। বইটির ছাপা ও ফন্ট এত পরিষ্কার যে আম্মুও চশমা দিয়ে অনায়াসে পড়তে পারছেন।',
+    photos: [
+      { src: '/review-images-webp/27.webp', alt: 'পাঠকের হাতে দু’আর নির্যাস' },
+      { src: '/review-images-webp/25.webp', alt: 'বারান্দায় দু’আর নির্যাস বই' },
+    ],
+    initiallyVisible: true,
+  },
+  {
+    id: 'rev-3',
+    name: 'ফাতেমা আক্তার',
+    initials: 'ফা',
+    avatarTone: 'rose',
+    location: 'সিলেট',
+    meta: '১ কপি নিয়েছেন',
+    text: 'ঘুমের আগে মোবাইলে সময় নষ্ট না করে এখন পড়ার টেবিলে ও বিছানার পাশেই বইটা রাখি। ঘুম ভাঙা থেকে শুরু করে সারাদিনের প্রয়োজনীয় মাসনূন দু’আগুলো এক মলাটে খুব সুন্দরভাবে গোছানো আছে।',
+    photos: [
+      { src: '/review-images-webp/36.webp', alt: 'রাতের টেবিলে দু’আর নির্যাস' },
+      { src: '/review-images-webp/20.webp', alt: 'টেবিলে কলমসহ দু’আর নির্যাস' },
+    ],
+    initiallyVisible: true,
+  },
+  {
+    id: 'rev-4',
+    name: 'রাশেদুল ইসলাম',
+    initials: 'রা',
+    avatarTone: 'emerald',
+    location: 'রাজশাহী',
+    meta: '৩ কপি নিয়েছেন',
+    text: 'পরিবারের সবার জন্য ৩ কপির প্যাকেজটা নিয়েছি। প্রতিটি দু’আর সাথে নির্ভরযোগ্য হাদিসের সূত্র থাকায় নিশ্চিন্তে আমল করা যায়। উপহার দেওয়ার মতো দারুণ একটি বই।',
+    photos: [
+      { src: '/review-images-webp/35.webp', alt: 'জানালার পাশে দু’আর নির্যাস' },
+      { src: '/review-images-webp/4.webp', alt: 'ছাদবাগানে দু’আর নির্যাস' },
+    ],
+    initiallyVisible: false,
+  },
+  {
+    id: 'rev-5',
+    name: 'নাঈমুর রহমান',
+    initials: 'না',
+    avatarTone: 'slate',
+    location: 'খুলনা',
+    meta: '২ কপি নিয়েছেন',
+    text: 'অফিসের ডেস্কে এক কপি আর বাসায় এক কপি রেখেছি। কাজের ফাঁকে বা নামাজের পর অল্প সময়ে যিকিরগুলো দেখে নেওয়ার জন্য এই সাইজের পেপারব্যাক বইটি একদম পারফেক্ট।',
+    photos: [
+      { src: '/review-images-webp/31.webp', alt: 'ল্যাপটপের পাশে দু’আর নির্যাস' },
+      { src: '/review-images-webp/12.webp', alt: 'ডেস্কে দু’আর নির্যাস' },
+    ],
+    initiallyVisible: false,
   },
 ];

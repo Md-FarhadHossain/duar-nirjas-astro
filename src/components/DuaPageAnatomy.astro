@@ -1,0 +1,347 @@
+---
+/**
+ * DuaPageAnatomy.astro
+ * Soft, editorial visual guide using real Page 125 (/pages-webp/13.webp)
+ * showing how every dua in “দু’আর নির্যাস” is structured in 4 effortless steps:
+ *   ১. দু’আর নাম
+ *   ২. মূল আরবি দু’আ
+ *   ৩. বিশুদ্ধ বাংলা উচ্চারণ
+ *   ৪. সহজ বাংলা অর্থ
+ */
+---
+
+<section
+  id="dua-page-anatomy"
+  aria-label="বইটির প্রতিটি দু’আ যেভাবে সাজানো"
+  class="relative bg-[#FAF8F3] py-9 sm:py-13 border-b border-[#E6E0D3] overflow-hidden"
+>
+  <!-- Whisper-soft warm ambient glow behind the book sheet -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] sm:w-[640px] h-[420px] sm:h-[640px] rounded-full"
+    style="background: radial-gradient(circle, rgba(15,110,102,0.06) 0%, rgba(244,180,0,0.05) 45%, transparent 72%);"
+  ></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-4">
+    <!-- Minimal, warm editorial heading -->
+    <div class="text-center mb-6 sm:mb-8">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#111827] leading-tight m-0">
+        প্রতিটি দু’আ যেভাবে সাজানো
+      </h2>
+      <p class="text-base sm:text-lg text-[#57534E] font-medium mt-1.5 mb-0">
+        সহজে পড়া ও বোঝার জন্য প্রতিটি দু’আয় থাকছে ৪টি অংশ
+      </p>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MOBILE & TABLET ANNOTATED PAGE (< 1024px — 99% of visitors!)        -->
+    <!-- Full-size legible Page 125 with soft overhanging bookmark pills     -->
+    <!-- nestled in exact blank-paper pockets + hand-curved SVG arrows       -->
+    <!-- =================================================================== -->
+    <div class="lg:hidden max-w-[400px] sm:max-w-[440px] mx-auto px-2.5">
+      <div class="relative aspect-[2550/3301] w-full select-none">
+        <!-- Subtle second book-page edge peeking softly behind -->
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 rounded-2xl bg-[#F4EFE4] border border-[#DFD7C6] -rotate-[1.3deg] translate-x-1.5 translate-y-1.5 shadow-xs"
+        ></div>
+
+        <!-- Actual Printed Page 125 Card -->
+        <div class="relative w-full h-full rounded-2xl bg-white border border-[#E5DFD2] shadow-[0_14px_36px_rgba(15,76,69,0.09)] overflow-hidden">
+          <img
+            src="/pages-webp/13.webp"
+            alt="দু’আর নির্যাস বইয়ের ১২৫ নম্বর পৃষ্ঠা — দু’আর নাম, আরবি, বাংলা উচ্চারণ ও অর্থের নমুনা"
+            width="2550"
+            height="3301"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-contain block"
+          />
+
+          <!-- Pastel Mildliner-style soft highlight washes + curved leader arrows -->
+          <svg
+            viewBox="0 0 750 971"
+            class="pointer-events-none absolute inset-0 w-full h-full"
+            aria-hidden="true"
+          >
+            <!-- Soft pastel highlight bands over Dua #1's 4 parts (multiply blend keeps ink crisp black) -->
+            <rect x="216" y="99" width="318" height="38" rx="8" fill="#F59E0B" fill-opacity="0.085" style="mix-blend-mode: multiply;" />
+            <rect x="58" y="220" width="634" height="138" rx="12" fill="#0F6E66" fill-opacity="0.045" style="mix-blend-mode: multiply;" />
+            <rect x="54" y="365" width="642" height="62" rx="10" fill="#EA580C" fill-opacity="0.055" style="mix-blend-mode: multiply;" />
+            <rect x="58" y="437" width="630" height="124" rx="8" fill="#15803D" fill-opacity="0.03" stroke="#15803D" stroke-opacity="0.18" stroke-width="1.5" />
+
+            <!-- Arrow 1: Pill 1 (top-left) -> Title ("ঘুম থেকে ওঠার পর যা পড়বেন") -->
+            <g fill="none" stroke="#D97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+              <path d="M 72 70 C 82 108, 146 118, 207 118" stroke-dasharray="4.5 3.5" />
+              <path d="M 196 110 L 208 118 L 196 126" />
+              <circle cx="215" cy="118" r="3.4" fill="#D97706" stroke="none" class="anatomy-dot anatomy-dot-1" />
+            </g>
+
+            <!-- Arrow 2: Pill 2 (upper-right) -> Arabic Dua #1 -->
+            <g fill="none" stroke="#0F6E66" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+              <path d="M 585 175 C 452 175, 428 192, 428 216" stroke-dasharray="4.5 3.5" />
+              <path d="M 420 206 L 428 217 L 436 206" />
+              <circle cx="428" cy="223" r="3.4" fill="#0F6E66" stroke="none" class="anatomy-dot anatomy-dot-2" />
+            </g>
+
+            <!-- Arrow 3: Pill 3 (mid-left) -> Pure Bengali Pronunciation -->
+            <g fill="none" stroke="#C2410C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+              <path d="M 28 340 C 10 372, 22 385, 49 384" stroke-dasharray="4.5 3.5" />
+              <path d="M 39 377 L 50 384 L 39 391" />
+              <circle cx="56" cy="384" r="3.4" fill="#C2410C" stroke="none" class="anatomy-dot anatomy-dot-3" />
+            </g>
+
+            <!-- Arrow 4: Pill 4 (lower-right) -> Bengali Meaning & Reference Box -->
+            <g fill="none" stroke="#15803D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+              <path d="M 585 606 C 452 606, 430 589, 430 567" stroke-dasharray="4.5 3.5" />
+              <path d="M 422 577 L 430 566 L 438 577" />
+              <circle cx="430" cy="560" r="3.4" fill="#15803D" stroke="none" class="anatomy-dot anatomy-dot-4" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Pill 1: দু’আর নাম (Overhanging top-left margin) -->
+        <div
+          class="anatomy-pill anatomy-pill-1 absolute z-10 flex items-center gap-1.5 rounded-full bg-[#FFFDF6] border border-[#F2CC74] pl-1.5 pr-2.5 py-1 shadow-[0_5px_14px_rgba(180,83,9,0.11)]"
+          style="top: 2.7%; left: -3.2%;"
+        >
+          <span class="w-[18px] h-[18px] rounded-full bg-[#D97706] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 leading-none">
+            ১
+          </span>
+          <span class="text-[clamp(11.5px,3.2vw,13.5px)] font-bold text-[#78350F] whitespace-nowrap leading-none">
+            দু’আর নাম
+          </span>
+        </div>
+
+        <!-- Pill 2: মূল আরবি দু’আ (Overhanging upper-right margin) -->
+        <div
+          class="anatomy-pill anatomy-pill-2 absolute z-10 flex items-center gap-1.5 rounded-full bg-[#F3FBF9] border border-[#96D3CB] pl-1.5 pr-2.5 py-1 shadow-[0_5px_14px_rgba(15,110,102,0.11)]"
+          style="top: 15.1%; right: -3.2%;"
+        >
+          <span class="w-[18px] h-[18px] rounded-full bg-[#0F6E66] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 leading-none">
+            ২
+          </span>
+          <span class="text-[clamp(11.5px,3.2vw,13.5px)] font-bold text-[#004D45] whitespace-nowrap leading-none">
+            মূল আরবি দু’আ
+          </span>
+        </div>
+
+        <!-- Pill 3: বিশুদ্ধ বাংলা উচ্চারণ (Overhanging mid-left margin) -->
+        <div
+          class="anatomy-pill anatomy-pill-3 absolute z-10 flex items-center gap-1.5 rounded-full bg-[#FFF7F3] border border-[#F9B491] pl-1.5 pr-2.5 py-1 shadow-[0_5px_14px_rgba(194,65,12,0.11)]"
+          style="top: 30.2%; left: -3.2%;"
+        >
+          <span class="w-[18px] h-[18px] rounded-full bg-[#C2410C] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 leading-none">
+            ৩
+          </span>
+          <span class="text-[clamp(11px,3.1vw,13.5px)] font-bold text-[#7C2D12] whitespace-nowrap leading-none">
+            বিশুদ্ধ বাংলা উচ্চারণ
+          </span>
+        </div>
+
+        <!-- Pill 4: সহজ বাংলা অর্থ (Overhanging lower-right margin) -->
+        <div
+          class="anatomy-pill anatomy-pill-4 absolute z-10 flex items-center gap-1.5 rounded-full bg-[#F4FBF6] border border-[#9EDBB2] pl-1.5 pr-2.5 py-1 shadow-[0_5px_14px_rgba(21,128,61,0.11)]"
+          style="top: 59.8%; right: -3.2%;"
+        >
+          <span class="w-[18px] h-[18px] rounded-full bg-[#15803D] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 leading-none">
+            ৪
+          </span>
+          <span class="text-[clamp(11.5px,3.2vw,13.5px)] font-bold text-[#14532D] whitespace-nowrap leading-none">
+            সহজ বাংলা অর্থ
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- DESKTOP EDITORIAL SPREAD (>= 1024px)                                -->
+    <!-- Untouched central book page + 4 spacious side margin callouts       -->
+    <!-- =================================================================== -->
+    <div class="hidden lg:block max-w-[900px] mx-auto">
+      <div class="relative aspect-[1370/971] w-full select-none">
+        <!-- Central Book Page (x = 0..750 inside -310..1060 => left 22.63%, width 54.74%) -->
+        <div
+          class="absolute top-0 bottom-0"
+          style="left: 22.63%; width: 54.74%;"
+        >
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 rounded-2xl bg-[#F4EFE4] border border-[#DFD7C6] -rotate-[1.1deg] translate-x-2 translate-y-2 shadow-xs"
+          ></div>
+          <div class="relative w-full h-full rounded-2xl bg-white border border-[#E5DFD2] shadow-[0_18px_45px_rgba(15,76,69,0.10)] overflow-hidden">
+            <img
+              src="/pages-webp/13.webp"
+              alt="দু’আর নির্যাস বইয়ের ১২৫ নম্বর পৃষ্ঠা — দু’আর নাম, আরবি, বাংলা উচ্চারণ ও অর্থের নমুনা"
+              width="2550"
+              height="3301"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-contain block"
+            />
+          </div>
+        </div>
+
+        <!-- Full-stage SVG overlay for pastel washes + sweeping curved leader lines -->
+        <svg
+          viewBox="-310 0 1370 971"
+          class="pointer-events-none absolute inset-0 w-full h-full z-10"
+          aria-hidden="true"
+        >
+          <!-- Soft pastel washes over Dua #1 -->
+          <rect x="216" y="99" width="318" height="38" rx="8" fill="#F59E0B" fill-opacity="0.085" style="mix-blend-mode: multiply;" />
+          <rect x="58" y="220" width="634" height="138" rx="12" fill="#0F6E66" fill-opacity="0.045" style="mix-blend-mode: multiply;" />
+          <rect x="54" y="365" width="642" height="62" rx="10" fill="#EA580C" fill-opacity="0.055" style="mix-blend-mode: multiply;" />
+          <rect x="58" y="437" width="630" height="124" rx="8" fill="#15803D" fill-opacity="0.03" stroke="#15803D" stroke-opacity="0.18" stroke-width="1.5" />
+
+          <!-- Desktop Curve 1: Left Card 1 -> Title -->
+          <g fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+            <path d="M -30 118 C 58 102, 130 126, 206 118" stroke-dasharray="5 3.5" />
+            <path d="M 195 110 L 207 118 L 195 126" />
+            <circle cx="215" cy="118" r="3.8" fill="#D97706" stroke="none" class="anatomy-dot anatomy-dot-1" />
+          </g>
+
+          <!-- Desktop Curve 2: Right Card 2 -> Arabic Dua -->
+          <g fill="none" stroke="#0F6E66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+            <path d="M 780 264 C 746 250, 724 264, 700 264" stroke-dasharray="5 3.5" />
+            <path d="M 711 256 L 699 264 L 711 272" />
+            <circle cx="691" cy="264" r="3.8" fill="#0F6E66" stroke="none" class="anatomy-dot anatomy-dot-2" />
+          </g>
+
+          <!-- Desktop Curve 3: Left Card 3 -> Bengali Pronunciation -->
+          <g fill="none" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+            <path d="M -30 388 C 4 398, 24 384, 48 384" stroke-dasharray="5 3.5" />
+            <path d="M 37 376 L 49 384 L 37 392" />
+            <circle cx="56" cy="384" r="3.8" fill="#C2410C" stroke="none" class="anatomy-dot anatomy-dot-3" />
+          </g>
+
+          <!-- Desktop Curve 4: Right Card 4 -> Bengali Meaning & Reference -->
+          <g fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+            <path d="M 780 500 C 746 512, 724 500, 700 500" stroke-dasharray="5 3.5" />
+            <path d="M 711 492 L 699 500 L 711 508" />
+            <circle cx="690" cy="500" r="3.8" fill="#15803D" stroke="none" class="anatomy-dot anatomy-dot-4" />
+          </g>
+        </svg>
+
+        <!-- Desktop Callout Card 1 (Left, y = 12.15%) -->
+        <div
+          class="anatomy-pill anatomy-pill-1 absolute left-0 -translate-y-1/2 z-20 rounded-xl bg-[#FFFDF6] border border-[#F2CC74] px-3.5 py-2.5 shadow-[0_8px_20px_rgba(180,83,9,0.08)]"
+          style="top: 12.15%; width: 20.6%;"
+        >
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#D97706] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+              ১
+            </span>
+            <span class="text-base font-bold text-[#78350F] leading-snug">
+              দু’আর নাম ও সময়
+            </span>
+          </div>
+          <p class="text-xs text-[#92400E]/85 m-0 mt-1 leading-snug">
+            কখন বা কোন পরিস্থিতিতে পড়বেন
+          </p>
+        </div>
+
+        <!-- Desktop Callout Card 2 (Right, y = 27.19%) -->
+        <div
+          class="anatomy-pill anatomy-pill-2 absolute right-0 -translate-y-1/2 z-20 rounded-xl bg-[#F3FBF9] border border-[#96D3CB] px-3.5 py-2.5 shadow-[0_8px_20px_rgba(15,110,102,0.08)]"
+          style="top: 27.19%; width: 20.6%;"
+        >
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#0F6E66] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+              ২
+            </span>
+            <span class="text-base font-bold text-[#004D45] leading-snug">
+              মূল আরবি দু’আ
+            </span>
+          </div>
+          <p class="text-xs text-[#0F6E66] m-0 mt-1 leading-snug">
+            বড় ও পরিষ্কার হরফে আরবি টেক্সট
+          </p>
+        </div>
+
+        <!-- Desktop Callout Card 3 (Left, y = 39.96%) -->
+        <div
+          class="anatomy-pill anatomy-pill-3 absolute left-0 -translate-y-1/2 z-20 rounded-xl bg-[#FFF7F3] border border-[#F9B491] px-3.5 py-2.5 shadow-[0_8px_20px_rgba(194,65,12,0.08)]"
+          style="top: 39.96%; width: 20.6%;"
+        >
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#C2410C] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+              ৩
+            </span>
+            <span class="text-base font-bold text-[#7C2D12] leading-snug">
+              বিশুদ্ধ বাংলা উচ্চারণ
+            </span>
+          </div>
+          <p class="text-xs text-[#9A3412]/90 m-0 mt-1 leading-snug">
+            সহজে ও শুদ্ধভাবে পড়ার উচ্চারণ
+          </p>
+        </div>
+
+        <!-- Desktop Callout Card 4 (Right, y = 51.49%) -->
+        <div
+          class="anatomy-pill anatomy-pill-4 absolute right-0 -translate-y-1/2 z-20 rounded-xl bg-[#F4FBF6] border border-[#9EDBB2] px-3.5 py-2.5 shadow-[0_8px_20px_rgba(21,128,61,0.08)]"
+          style="top: 51.49%; width: 20.6%;"
+        >
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#15803D] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+              ৪
+            </span>
+            <span class="text-base font-bold text-[#14532D] leading-snug">
+              সহজ বাংলা অর্থ ও সূত্র
+            </span>
+          </div>
+          <p class="text-xs text-[#166534]/90 m-0 mt-1 leading-snug">
+            সহজ অনুবাদ ও নির্ভরযোগ্য রেফারেন্স
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Calm, soft sequential focus pulse (1 -> 2 -> 3 -> 4) over an 8s cycle */
+  @keyframes softPillGlow {
+    0%, 22%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    10% {
+      transform: translateY(-1.5px) scale(1.025);
+    }
+  }
+
+  @keyframes softDotPulse {
+    0%, 24%, 100% {
+      opacity: 0.75;
+      transform: scale(1);
+    }
+    10% {
+      opacity: 1;
+      transform: scale(1.45);
+    }
+  }
+
+  .anatomy-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: softDotPulse 8s ease-in-out infinite;
+  }
+
+  @media (max-width: 1023px) {
+    .anatomy-pill {
+      animation: softPillGlow 8s ease-in-out infinite;
+    }
+  }
+
+  .anatomy-pill-1, .anatomy-dot-1 { animation-delay: 0s; }
+  .anatomy-pill-2, .anatomy-dot-2 { animation-delay: 2s; }
+  .anatomy-pill-3, .anatomy-dot-3 { animation-delay: 4s; }
+  .anatomy-pill-4, .anatomy-dot-4 { animation-delay: 6s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anatomy-pill,
+    .anatomy-dot {
+      animation: none !important;
+    }
+  }
+</style>

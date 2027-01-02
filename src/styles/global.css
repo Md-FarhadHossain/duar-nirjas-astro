@@ -133,61 +133,34 @@ body {
   filter: drop-shadow(0 2px 6px rgba(0, 87, 78, 0.18));
 }
 
-/* Sleek 3-Tier Horizontal Offer Rows (1, 2, 3 Copies) */
-.pkg-row-card {
-  position: relative;
+/* Ultra-Sleek 5-Box Horizontal Copy Selector (১ | ২ | ৩ | ৪ | ৫) */
+.qty-pill-btn {
+  height: 44px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  width: 100%;
-  padding: 0.7rem 0.85rem;
-  border-radius: 11px;
-  border: 1.5px solid #D8E3DF;
+  justify-content: center;
+  border-radius: 9px;
+  border: 1.5px solid #D1DDD9;
   background: #FFFFFF;
+  color: #111827;
   cursor: pointer;
-  text-align: left;
-  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease, transform 100ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 90ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.pkg-row-card:hover {
-  border-color: #0F6E66;
-}
-
-.pkg-row-card:active {
-  transform: scale(0.992);
-}
-
-.pkg-row-card[data-selected="true"] {
-  border-color: #16A34A;
-  background-color: #F0FDF4;
-  box-shadow: 0 0 0 1px #16A34A, 0 4px 12px rgba(22, 163, 74, 0.1);
-}
-
-.pkg-radio-ring {
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  border: 2px solid #9CA3AF;
-  background-color: #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: border-color 140ms ease;
-}
-
-.pkg-row-card[data-selected="true"] .pkg-radio-ring {
+.qty-pill-btn:hover {
   border-color: #16A34A;
 }
 
-.pkg-row-card[data-selected="true"] .pkg-radio-ring::after {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
+.qty-pill-btn:active {
+  transform: scale(0.95);
+}
+
+.qty-pill-btn[data-selected="true"] {
+  border-color: #16A34A;
   background-color: #16A34A;
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
 }
 
 /* Conversion Funnel Bundle Cards (Gold highlight matching book cartouche!) */

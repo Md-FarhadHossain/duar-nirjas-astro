@@ -14,6 +14,7 @@ import {
   calculateOfferPricing,
   formatBdt,
   getActivePackages,
+  toBengaliDigits,
 } from '@/lib/offerConfig';
 
 const activePackages = getActivePackages();
@@ -305,7 +306,7 @@ const defaultPricing = calculateOfferPricing();
     <!-- ===================================================================== -->
     <!-- SECTION 6 — EXACT CARBON-COPY OLD ORDER FORM (#order)                 -->
     <!-- ===================================================================== -->
-    <section id="order" class="bg-gray-100 px-2 shadow-2xl border relative">
+    <section id="order" class="bg-gray-100 px-2 shadow-2xl border relative font-display">
       <div
         id="duplicate-order-modal"
         hidden
@@ -403,73 +404,44 @@ const defaultPricing = calculateOfferPricing();
             id="billing_address_1"
           />
 
-          <!-- Sleek 3-Tier Horizontal Copy Selector (1, 2, 3 Copies) -->
-          <div class="w-full pt-1">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="text-lg sm:text-xl font-bold text-gray-900">কত কপি নিতে চান?</span>
+          <!-- Ultra-Simple 5-Box Horizontal Copy Selector (১ | ২ | ৩ | ৪ | ৫) -->
+          <div class="w-full pt-0.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-lg sm:text-xl font-bold text-gray-900">কপি সংখ্যা:</span>
+              <span
+                id="qty-top-badge"
+                class="text-xs sm:text-sm font-extrabold text-[#15803D] bg-[#ECFDF5] border border-[#BBF7D0] px-2.5 py-0.5 rounded-full"
+              >
+                ২+ কপিতে ডেলিভারি ফ্রি!
+              </span>
             </div>
 
-            <div class="grid grid-cols-1 gap-2.5">
+            <div class="grid grid-cols-5 gap-2">
               {activePackages.map((pkg) => (
                 <button
                   type="button"
-                  class="pkg-row-card"
+                  class="qty-pill-btn"
                   data-select-package={pkg.id}
                   data-selected={pkg.id === OFFER_CONFIG.defaultPackageId ? 'true' : 'false'}
                   aria-pressed={pkg.id === OFFER_CONFIG.defaultPackageId ? 'true' : 'false'}
+                  aria-label={`${toBengaliDigits(pkg.quantity)} কপি — ${formatBdt(pkg.price)}`}
                 >
-                  <!-- Left: Radio + Package Title + Inline Offer Badge + Psychological Subline -->
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="pkg-radio-ring" aria-hidden="true"></span>
-                    <div class="min-w-0">
-                      <div class="flex flex-wrap items-center gap-1.5 leading-tight">
-                        <span class="text-[17px] sm:text-lg font-extrabold text-gray-900 whitespace-nowrap">
-                          {pkg.shortTitle}
-                        </span>
-                        {pkg.badge && (
-                          <span
-                            class={`text-[11px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap leading-none ${
-                              pkg.badgeType === 'best'
-                                ? 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]'
-                                : 'bg-[#DCFCE7] text-[#15803D] border border-[#BBF7D0]'
-                            }`}
-                          >
-                            {pkg.badge}
-                          </span>
-                        )}
-                      </div>
-                      <p
-                        class={`text-[12.5px] sm:text-sm m-0 mt-0.5 leading-snug ${
-                          pkg.freeDelivery ? 'text-[#0F6E66] font-semibold' : 'text-gray-500 font-medium'
-                        }`}
-                      >
-                        {pkg.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <!-- Right: Price + Honest Compare Anchor / Delivery Note -->
-                  <div class="text-right shrink-0 pl-1">
-                    <div
-                      class={`text-xl sm:text-2xl font-extrabold leading-none ${
-                        pkg.freeDelivery ? 'text-[#00574E]' : 'text-gray-900'
-                      }`}
-                    >
-                      {formatBdt(pkg.price)}
-                    </div>
-                    {pkg.compareTotal ? (
-                      <div class="text-xs text-gray-400 line-through font-medium leading-none mt-1">
-                        {formatBdt(pkg.compareTotal)}
-                      </div>
-                    ) : pkg.priceSubnote ? (
-                      <div class="text-[11px] text-gray-500 font-medium leading-none mt-1 whitespace-nowrap">
-                        {pkg.priceSubnote}
-                      </div>
-                    ) : null}
-                  </div>
+                  <span class="font-display text-2xl sm:text-[26px] font-normal leading-none">
+                    {toBengaliDigits(pkg.quantity)}
+                  </span>
                 </button>
               ))}
             </div>
+
+            <!-- Slim Highlighted Free-Delivery / Savings Bar right beneath the 5 boxes -->
+            <button
+              id="qty-savings-nudge"
+              type="button"
+              data-upgrade-to="copy-2"
+              class="font-sans mt-2.5 w-full text-center rounded-lg border-2 border-[#F59E0B] bg-[#FEF3C7]/85 hover:bg-[#FDE68A]/80 px-3 py-2 text-[15px] sm:text-base font-extrabold text-[#78350F] shadow-2xs transition-colors cursor-pointer"
+            >
+              🎁 ২ কপি নিলেই <span class="text-[#15803D] underline decoration-2 underline-offset-2">ডেলিভারি চার্জ ফ্রি!</span>
+            </button>
 
             {OFFER_CONFIG.stickerAddonEnabled && (
               <label
@@ -493,7 +465,6 @@ const defaultPricing = calculateOfferPricing();
 
           <!-- EXACT CARBON-COPY Delivery Charge Section -->
           <div class="w-full">
-            <h3 class="text-2xl font-semibold mb-4 text-gray-900">Delivery (ডেলিভারি চার্জ)</h3>
             <div class="flex items-center justify-between p-4 border rounded-lg text-xl bg-green-50 border-green-500 shadow-sm ring-1 ring-green-500">
               <div class="flex items-center space-x-3">
                 <span class="h-6 w-6 rounded-full border-2 border-green-600 flex items-center justify-center shrink-0" aria-hidden="true">

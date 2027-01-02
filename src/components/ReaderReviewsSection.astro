@@ -3,7 +3,6 @@ import {
   BOOK_INFO,
   READER_COMMENT_REVIEWS,
   READER_REVIEW_PHOTOS,
-  type ReaderCommentReview,
 } from '@/lib/offerConfig';
 
 // Top strip: first 3 shown on mobile (first 5 on sm+), plus the "+৩৫ আরও ছবি" trigger tile
@@ -14,14 +13,6 @@ const remainingGalleryPhotos = READER_REVIEW_PHOTOS.slice(6);
 
 const initialComments = READER_COMMENT_REVIEWS.filter((r) => r.initiallyVisible);
 const extraComments = READER_COMMENT_REVIEWS.filter((r) => !r.initiallyVisible);
-
-const avatarToneClasses: Record<ReaderCommentReview['avatarTone'], string> = {
-  teal: 'bg-[#E6F4F1] text-[#00574E] border-[#B8DFD8]',
-  amber: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]',
-  emerald: 'bg-[#DCFCE7] text-[#166534] border-[#BBF7D0]',
-  rose: 'bg-[#FCE7F3] text-[#9D174D] border-[#FBCFE8]',
-  slate: 'bg-[#E0F2FE] text-[#075985] border-[#BAE6FD]',
-};
 ---
 
 <section
@@ -191,23 +182,30 @@ const avatarToneClasses: Record<ReaderCommentReview['avatarTone'], string> = {
           <!-- Comment Author Header -->
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2.5 min-w-0">
-              <div
-                class={`w-9 h-9 rounded-full border font-extrabold text-sm flex items-center justify-center shrink-0 ${avatarToneClasses[review.avatarTone]}`}
-                aria-hidden="true"
-              >
-                {review.initials}
-              </div>
+              <img
+                src={review.avatarSrc}
+                alt={review.name}
+                width="40"
+                height="40"
+                loading="lazy"
+                decoding="async"
+                class="w-10 h-10 rounded-full object-cover border border-[#CFE2DD] shrink-0 bg-gray-100"
+              />
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 leading-tight">
                   <span class="font-bold text-[15px] sm:text-base text-gray-900">
                     {review.name}
                   </span>
                   <span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#15803D] bg-[#ECFDF5] border border-[#BBF7D0] px-1.5 py-0.5 rounded-full leading-none">
-                    ✓ ভেরিফাইড
+                    ✓ Verified
                   </span>
                 </div>
                 <div class="text-xs text-gray-500 leading-tight mt-0.5">
-                  {review.location} &bull; {review.meta}
+                  {review.location} &bull;{' '}
+                  <span class="font-display font-semibold text-gray-700 text-[13px]">
+                    {review.meta.split(' ')[0]}
+                  </span>{' '}
+                  {review.meta.split(' ').slice(1).join(' ')}
                 </div>
               </div>
             </div>
@@ -218,7 +216,7 @@ const avatarToneClasses: Record<ReaderCommentReview['avatarTone'], string> = {
           </div>
 
           <!-- Comment Text -->
-          <p class="text-[15px] sm:text-base text-gray-700 leading-relaxed m-0 mb-2.5">
+          <p class="font-display font-normal text-[17px] sm:text-lg text-gray-800 leading-relaxed m-0 mb-2.5">
             {review.text}
           </p>
 
@@ -252,23 +250,30 @@ const avatarToneClasses: Record<ReaderCommentReview['avatarTone'], string> = {
             <article class="bg-[#FCFDFD] rounded-2xl border border-[#DCE7E4] p-3.5 sm:p-4 shadow-[0_2px_8px_rgba(0,87,78,0.03)]">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <div
-                    class={`w-9 h-9 rounded-full border font-extrabold text-sm flex items-center justify-center shrink-0 ${avatarToneClasses[review.avatarTone]}`}
-                    aria-hidden="true"
-                  >
-                    {review.initials}
-                  </div>
+                  <img
+                    src={review.avatarSrc}
+                    alt={review.name}
+                    width="40"
+                    height="40"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-10 h-10 rounded-full object-cover border border-[#CFE2DD] shrink-0 bg-gray-100"
+                  />
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5 leading-tight">
                       <span class="font-bold text-[15px] sm:text-base text-gray-900">
                         {review.name}
                       </span>
                       <span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#15803D] bg-[#ECFDF5] border border-[#BBF7D0] px-1.5 py-0.5 rounded-full leading-none">
-                        ✓ ভেরিফাইড
+                        ✓ Verified
                       </span>
                     </div>
                     <div class="text-xs text-gray-500 leading-tight mt-0.5">
-                      {review.location} &bull; {review.meta}
+                      {review.location} &bull;{' '}
+                      <span class="font-display font-semibold text-gray-700 text-[13px]">
+                        {review.meta.split(' ')[0]}
+                      </span>{' '}
+                      {review.meta.split(' ').slice(1).join(' ')}
                     </div>
                   </div>
                 </div>
@@ -278,7 +283,7 @@ const avatarToneClasses: Record<ReaderCommentReview['avatarTone'], string> = {
                 </div>
               </div>
 
-              <p class="text-[15px] sm:text-base text-gray-700 leading-relaxed m-0 mb-2.5">
+              <p class="font-display font-normal text-[17px] sm:text-lg text-gray-800 leading-relaxed m-0 mb-2.5">
                 {review.text}
               </p>
 

@@ -323,7 +323,7 @@ export const OFFER_CONFIG = {
       freeDelivery: true,
       subtitle: 'ফ্রি ডেলিভারিসহ ৳১৫০ সাশ্রয়',
       gifts: [],
-      enabled: false,
+      enabled: true,
     },
     {
       id: 'copy-5',
@@ -337,7 +337,7 @@ export const OFFER_CONFIG = {
       freeDelivery: true,
       subtitle: 'ফ্রি ডেলিভারিসহ ৳২০০ সাশ্রয়',
       gifts: [],
-      enabled: false,
+      enabled: true,
     },
   ] as OfferPackage[],
 
@@ -544,8 +544,7 @@ export const READER_REVIEW_PHOTOS: ReaderReviewPhoto[] = [
 export interface ReaderCommentReview {
   id: string;
   name: string;
-  initials: string;
-  avatarTone: 'teal' | 'amber' | 'emerald' | 'rose' | 'slate';
+  avatarSrc: string;
   location: string;
   meta: string;
   text: string;
@@ -561,8 +560,7 @@ export const READER_COMMENT_REVIEWS: ReaderCommentReview[] = [
   {
     id: 'rev-1',
     name: 'মাহমুদুল হাসান',
-    initials: 'মা',
-    avatarTone: 'teal',
+    avatarSrc: '/reviewer/review-2.jpg',
     location: 'ঢাকা',
     meta: '১ কপি নিয়েছেন',
     text: 'আলহামদুলিল্লাহ, বইটা হাতে পেয়েই সকাল-সন্ধ্যা আর ঘুমের দু’আগুলোতে স্টিকি নোট লাগিয়ে রেখেছি। আরবি হরফের নিচে বিশুদ্ধ বাংলা উচ্চারণ আর সহজ অর্থ থাকায় প্রতিদিন নিয়মিত পড়তে খুব সুবিধা হচ্ছে।',
@@ -575,8 +573,7 @@ export const READER_COMMENT_REVIEWS: ReaderCommentReview[] = [
   {
     id: 'rev-2',
     name: 'তানভীর আহমেদ',
-    initials: 'তা',
-    avatarTone: 'amber',
+    avatarSrc: '/reviewer/review-3.jpg',
     location: 'চট্টগ্রাম',
     meta: '২ কপি নিয়েছেন',
     text: 'নিজের জন্য আর আম্মুর জন্য ২ কপি অর্ডার করেছিলাম, ফ্রি ডেলিভারিতে খুব দ্রুত হাতে পেয়েছি। বইটির ছাপা ও ফন্ট এত পরিষ্কার যে আম্মুও চশমা দিয়ে অনায়াসে পড়তে পারছেন।',
@@ -589,8 +586,7 @@ export const READER_COMMENT_REVIEWS: ReaderCommentReview[] = [
   {
     id: 'rev-3',
     name: 'ফাতেমা আক্তার',
-    initials: 'ফা',
-    avatarTone: 'rose',
+    avatarSrc: '/reviewer/review-7.jpg',
     location: 'সিলেট',
     meta: '১ কপি নিয়েছেন',
     text: 'ঘুমের আগে মোবাইলে সময় নষ্ট না করে এখন পড়ার টেবিলে ও বিছানার পাশেই বইটা রাখি। ঘুম ভাঙা থেকে শুরু করে সারাদিনের প্রয়োজনীয় মাসনূন দু’আগুলো এক মলাটে খুব সুন্দরভাবে গোছানো আছে।',
@@ -603,8 +599,7 @@ export const READER_COMMENT_REVIEWS: ReaderCommentReview[] = [
   {
     id: 'rev-4',
     name: 'রাশেদুল ইসলাম',
-    initials: 'রা',
-    avatarTone: 'emerald',
+    avatarSrc: '/reviewer/review-4.jpg',
     location: 'রাজশাহী',
     meta: '৩ কপি নিয়েছেন',
     text: 'পরিবারের সবার জন্য ৩ কপির প্যাকেজটা নিয়েছি। প্রতিটি দু’আর সাথে নির্ভরযোগ্য হাদিসের সূত্র থাকায় নিশ্চিন্তে আমল করা যায়। উপহার দেওয়ার মতো দারুণ একটি বই।',
@@ -617,8 +612,7 @@ export const READER_COMMENT_REVIEWS: ReaderCommentReview[] = [
   {
     id: 'rev-5',
     name: 'নাঈমুর রহমান',
-    initials: 'না',
-    avatarTone: 'slate',
+    avatarSrc: '/reviewer/review-5.jpg',
     location: 'খুলনা',
     meta: '২ কপি নিয়েছেন',
     text: 'অফিসের ডেস্কে এক কপি আর বাসায় এক কপি রেখেছি। কাজের ফাঁকে বা নামাজের পর অল্প সময়ে যিকিরগুলো দেখে নেওয়ার জন্য এই সাইজের পেপারব্যাক বইটি একদম পারফেক্ট।',
